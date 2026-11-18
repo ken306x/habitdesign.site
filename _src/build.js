@@ -396,7 +396,7 @@ function members() {
   const cohortsLabel = field(m.cohortsLabel, e.cohortsLabel);
   const rosterLink = field(m.rosterLink, e.rosterLink);
   const YT_COHORT = "https://www.youtube.com/watch?v=m2w2z6OWzWc&list=PL-nkSu8lcYNIOwtkxR-JukGe7BJTISdum";
-  const cohorts = ["2025", "2024", "2023"].map((y) => {
+  const cohorts = ["2026", "2025", "2024", "2023"].map((y) => {
     if (y === "2024") {
       const jaCap = `2024${esc(m.cohortSuffix)}（<a href="${YT_COHORT}" target="_blank" rel="noopener">${YT_ICON}#HABITUS2025</a>）`;
       const enCap = `2024${esc(e.cohortSuffix)}（<a href="${YT_COHORT}" target="_blank" rel="noopener">${YT_ICON}#HABITUS2025</a>）`;
