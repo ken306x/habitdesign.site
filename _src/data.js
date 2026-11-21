@@ -196,6 +196,7 @@ window.LAB_DATA = {
       researchmapUrl: "https://researchmap.jp/kenohta",
       filters: ["すべて", "論文", "受賞", "講演", "著書"],
       items: [
+        { cat: "論文", year: "2026/11/16", venue: "情報処理学会論文誌コンシューマ・デバイス＆システム（CDS）Vol.16 No.3, pp.1-10（推薦研究論文）", title: "地域の健康増進事例を活用した習慣化事業支援システム構築のための LLM 情報抽出・検証手法", authors: "太田 賢" },
         { cat: "論文", year: "2026/3/6", venue: "情報処理学会 第88回全国大会", title: "教育支援 AI チャットボットの実践事例ナレッジベースの構築", authors: "太田 賢" },
         { cat: "受賞", year: "2026/1/30", venue: "内閣官房主催 イチBizアワード2025", title: "協賛企業賞 2件（国際航業様・ゼンリン様）「Otoneマップ―音を集めて作る、新しい地図―」", authors: "太田研究室 B チーム（武部ゆう, 武山千夏, 大川朋華, 矢吹尭弘）", url: "https://g-idea.go.jp/2025/winner/" },
         { cat: "論文", year: "2026/1/15", venue: "情報処理学会論文誌 Vol.67", title: "大規模言語モデルを用いた健康習慣化事業の事例データ管理フレームワークの構築", authors: "太田 賢", url: "https://cir.nii.ac.jp/crid/1390025485943800704" },
@@ -224,6 +225,7 @@ window.LAB_DATA = {
       moreLabel: "ニュース一覧へ",
       pageLead: "受賞・発表・地域連携などの最新情報。カテゴリで絞り込めます。",
       items: [
+        { date: "2026.11.16", tags: ["研究"], body: "情報処理学会論文誌コンシューマ・デバイス＆システム（CDS）に推薦研究論文「地域の健康増進事例を活用した習慣化事業支援システム構築のための LLM 情報抽出・検証手法」が掲載されました。" },
         { date: "2026.03.06", tags: ["研究"], body: "情報処理学会 第88回全国大会で「教育支援 AI チャットボットの実践事例ナレッジベースの構築」を発表しました。" },
         { date: "2026.02.20", tags: ["研究室"], body: "#HABITUS2025 宮城大学卒業研究制作展＠メディアテークにて習慣化デザイン研究を展示しました。" },
         { date: "2026.01.30", tags: ["研究室", "表彰"], body: "内閣官房主催 イチBizアワード2025 にて、太田研究室 B チームが協賛企業賞2件（国際航業様・ゼンリン様）を受賞しました。" },
@@ -508,6 +510,7 @@ window.LAB_DATA = {
       researchmapUrl: "https://researchmap.jp/kenohta",
       filters: ["All", "Paper", "Award", "Talk", "Book"],
       items: [
+        { cat: "Paper", year: "2026/11/16", venue: "IPSJ TCDS Vol.16 No.3, pp.1-10 (Recommended Paper)", title: "LLM-based Information Extraction and Verification Method for a Habit Project Support System Using Health Promotion Cases", authors: "K. Ohta" },
         { cat: "Paper", year: "2026/3/6", venue: "IPSJ 88th National Convention", title: "Building a case knowledge base for educational AI chatbots", authors: "K. Ohta" },
         { cat: "Award", year: "2026/1/30", venue: "Ichi-Biz Award 2025 (Cabinet Secretariat)", title: "Two partner-company awards (Kokusai Kogyo, Zenrin) — “Otone Map: A New Map Built from Sound”", authors: "Ohta Lab Team B (Y. Takebe, C. Takeyama, T. Okawa, T. Yabuki)", url: "https://g-idea.go.jp/2025/winner/" },
         { cat: "Paper", year: "2026/1/15", venue: "IPSJ Journal Vol.67", title: "An LLM-based case-data management framework for health habit programs", authors: "K. Ohta", url: "https://cir.nii.ac.jp/crid/1390025485943800704" },
@@ -536,6 +539,7 @@ window.LAB_DATA = {
       moreLabel: "All news",
       pageLead: "Latest awards, talks and community work. Filter by category.",
       items: [
+        { date: "2026.11.16", tags: ["Research"], body: "Our recommended paper on LLM-based information extraction and verification for a habit-program support system using health-promotion cases appeared in IPSJ TCDS Vol.16 No.3." },
         { date: "2026.03.06", tags: ["Research"], body: "Presented “Building a case knowledge base for educational AI chatbots” at IPSJ's 88th National Convention." },
         { date: "2026.02.20", tags: ["Lab"], body: "Exhibited habit-design research at #HABITUS2025, the Miyagi University graduation exhibition @ Mediatheque." },
         { date: "2026.01.30", tags: ["Lab", "Award"], body: "Ohta Lab Team B won two partner-company awards (Kokusai Kogyo, Zenrin) at the Cabinet Secretariat's Ichi-Biz Award 2025." },
