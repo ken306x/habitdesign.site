@@ -127,7 +127,7 @@ window.LAB_DATA = {
     },
     /* メンバー一覧ページ（/ohtalab/members.html）。
        卒業生は卒業論文・予稿集の確定タイトル、現4年（current）は最新の予稿のタイトル、
-       3年（upcoming）は氏名のみで「テーマ検討中」。 */
+       3年（upcoming）は「テーマ検討中」。 */
     membersPage: {
       num: "04",
       kicker: "Members",
@@ -145,7 +145,7 @@ window.LAB_DATA = {
       themeLabel: "テーマ",
       cohorts: [
         {
-          year: "2026", upcoming: true,
+          year: "2026", photo: "members-2026.jpg", upcoming: true,
           label: "2026年度配属（3年）",
           people: [
             { name: "上原 央子", theme: "テーマ検討中" },
@@ -474,7 +474,7 @@ window.LAB_DATA = {
       themeLabel: "Topic",
       cohorts: [
         {
-          year: "2026", upcoming: true,
+          year: "2026", photo: "members-2026.jpg", upcoming: true,
           label: "2026 cohort (3rd year)",
           people: [
             { name: "Hiroko Uehara", theme: "Topic to be decided" },
