@@ -164,7 +164,7 @@ window.LAB_DATA = {
           people: [
             { name: "有馬 千晴", theme: "音声フィードバックによるスマホ利用抑制と集中支援システム ―自律支援的口調と統制的口調の比較―" },
             { name: "大川 朋華", theme: "先延ばしの原因に応じたアドバイスを提供するタスク管理アプリケーションの開発" },
-            { name: "佐々木 大悟", theme: "ジャーナリングにおける心理的コスト低減に向けた生成AIガイド手法の提案 ―選択肢提示が書きやすさと内省の深さに与える影響―" },
+            { name: "佐々木 大悟", theme: "選択肢提示型ジャーナリング支援アプリの開発と評価 ―書きやすさと内省の深さの検証―" },
             { name: "田畑 響", theme: "生活空間画像への配置とアバター動画実演による習慣化アドバイス提示手法提案 ―快適な目覚めを対象として―" },
             { name: "矢吹 尭弘", theme: "実在する街の360度映像を用いた足踏み型擬似散歩システムの開発と運動体験評価" },
           ],
@@ -493,7 +493,7 @@ window.LAB_DATA = {
           people: [
             { name: "Chiharu Arima", theme: "A voice-feedback system for curbing smartphone use and supporting focus: comparing autonomy-supportive and controlling tones" },
             { name: "Tomoka Okawa", theme: "A task-management app that gives advice based on the causes of procrastination" },
-            { name: "Daigo Sasaki", theme: "A generative-AI guide to lower the psychological cost of journaling: effects of offering choices on ease of writing and depth of reflection" },
+            { name: "Daigo Sasaki", theme: "Development and evaluation of a choice-based journaling support app: examining ease of writing and depth of reflection" },
             { name: "Hibiki Tabata", theme: "Presenting habit-building advice through placement in images of living spaces and avatar video demonstrations: the case of waking up comfortably" },
             { name: "Takahiro Yabuki", theme: "A step-in-place virtual walking system using 360-degree video of real towns, and an evaluation of the exercise experience" },
           ],
