@@ -127,7 +127,7 @@ window.LAB_DATA = {
     },
     /* メンバー一覧ページ（/ohtalab/members.html）。
        卒業生は卒業論文・予稿集の確定タイトル、現4年（current）は最新の予稿のタイトル、
-       3年（upcoming）は氏名のみで「テーマ検討中」。英語版の3年は、読みを確認できるまで漢字のまま載せる。 */
+       3年（upcoming）は氏名のみで「テーマ検討中」。 */
     membersPage: {
       num: "04",
       kicker: "Members",
@@ -477,14 +477,14 @@ window.LAB_DATA = {
           year: "2026", upcoming: true,
           label: "2026 cohort (3rd year)",
           people: [
-            { name: "上原 央子", theme: "Topic to be decided" },
-            { name: "加藤 温", theme: "Topic to be decided" },
-            { name: "小竹 心姫", theme: "Topic to be decided" },
-            { name: "鈴木 彩花", theme: "Topic to be decided" },
-            { name: "髙橋 拳得", theme: "Topic to be decided" },
-            { name: "早坂 有結", theme: "Topic to be decided" },
-            { name: "原 宏志郎", theme: "Topic to be decided" },
-            { name: "細川 優介", theme: "Topic to be decided" },
+            { name: "Hiroko Uehara", theme: "Topic to be decided" },
+            { name: "Nodoka Kato", theme: "Topic to be decided" },
+            { name: "Kokomi Kotake", theme: "Topic to be decided" },
+            { name: "Ayaka Suzuki", theme: "Topic to be decided" },
+            { name: "Gentoku Takahashi", theme: "Topic to be decided" },
+            { name: "Ayu Hayasaka", theme: "Topic to be decided" },
+            { name: "Koshiro Hara", theme: "Topic to be decided" },
+            { name: "Yusuke Hosokawa", theme: "Topic to be decided" },
           ],
         },
         {
