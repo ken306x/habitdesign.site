@@ -1371,12 +1371,6 @@ function myplus10PageBody() {
   ];
   const funCards = fun.map((f) => { const t = field(f[0], f[1]), d = fieldJ(f[2], f[3]); return `<div class="fun-card reveal"><span class="method-ic" aria-hidden="true">${f[4]}</span><span class="fun-t"${t.attr}>${t.v}</span><span class="fun-d"${d.attr}>${d.v}</span></div>`; }).join("");
 
-  // chatbot + contact
-  const coachLabel = field("AIコーチに相談", "Ask the AI coach");
-  const coachBody = fieldJ("目標設定やプランづくりは、ウォーキングAIコーチ（チャットボット）にも相談できます。", "You can also consult the walking AI coach (chatbot) for goals and plans.");
-  const coachBtn = field("AIコーチを開く（外部）→", "Open the AI coach (external) →");
-  const mailBtn = field("メールで問い合わせる →", "Email us →");
-
   // references
   const refLabel = field("参考文献", "References");
   const refs = [
@@ -1496,14 +1490,6 @@ function myplus10PageBody() {
   <section class="section"><div class="wrap">
     <div class="block-label"${funLabel.attr}>${funLabel.v}</div>
     <div class="fun-grid">${funCards}</div>
-  </div></section>
-  <section class="section section-cta"><div class="wrap">
-    <div class="block-label on-dark"${coachLabel.attr}>${coachLabel.v}</div>
-    <p class="sec-lead"${coachBody.attr}>${coachBody.v}</p>
-    <div class="hero-cta" style="margin-top:1.4rem">
-      <a class="btn btn-accent" href="https://udify.app/chatbot/c6gRgj2Hwiy2M22U" target="_blank" rel="noopener"${coachBtn.attr}>${coachBtn.v}</a>
-      <a class="btn btn-ghost" href="mailto:${esc(JA.access.mail)}"${mailBtn.attr}>${mailBtn.v}</a>
-    </div>
   </div></section>
   <section class="section"><div class="wrap wrap-narrow">
     <div class="block-label"${refLabel.attr}>${refLabel.v}</div>
