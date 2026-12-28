@@ -14,6 +14,7 @@ const ASSET_VER = (function () {
   const parts = [
     path.join(SITE, "css", "site.css"),
     path.join(SITE, "js", "site.js"),
+    path.join(SITE, "js", "line.js"),
     path.join(__dirname, "data.js"),
     path.join(__dirname, "news-data.js"),
     path.join(__dirname, "daily.js"),
@@ -849,32 +850,41 @@ function hubFooter() {
 </footer>`;
 }
 
-function hubHero() {
-  const eyebrow = field("HABIT DESIGN LAB — 習慣化デザインラボ", "HABIT DESIGN LAB");
-  const titleHtml = `<span class="hero-line"><span class="u">小さな習慣から、</span></span><span class="hero-line accent"><span class="u">未来を変える。</span></span>`;
-  const titleEn = `<span class="hero-line"><span class="u">From small habits,</span></span><span class="hero-line accent"><span class="u">we change the future.</span></span>`;
-  const title = field(titleHtml, titleEn, true);
-  const lead = fieldJ(
-    "「やりたい」「やめたい」を、AI・データ・行動科学で“続く仕組み”に変える。それが習慣化デザインです。宮城大学 太田賢研究室を中心に、研究・教育から、企業・自治体との社会実装までをつなぐポータルです。共同研究や査読論文の成果を、暮らしや現場で役立つ形にしていきます。",
-    "Turning what you want to start or stop into systems that last, with AI, data and behavioral science. That's habit design. Centered on Ohta Lab (Miyagi University), this portal connects research and education with real-world work for companies and local governments, turning joint research and peer-reviewed findings into things that help in everyday life and on the ground.");
-  const cta1 = field("依頼・連携のご相談 →", "Work with us →");
-  const cta2 = field("活動・実績を見る →", "See our work →");
-  const imgs = ["/assets/hero-walk.jpg", "/assets/hero-study.jpg", "/assets/hero-food.jpg", "/assets/hero-sleep.jpg", "/assets/hero-phones.jpg", "/assets/hero-plan.jpg"];
-  const slides = imgs.map((src, i) => `<div class="hero-slide${i === 0 ? " active" : ""}" style="background-image:url(${src})"></div>`).join("");
-  return `<section class="hero hero-editorial">
-  <div class="hero-hybrid" id="heroHybrid">
-    <div class="hero-layer on" data-layer="photos"><div class="hero-slides" id="heroSlides" aria-hidden="true">${slides}</div></div>
-    <div class="hero-layer" data-layer="geometric"><canvas class="hero-anim" id="heroAnim" aria-hidden="true"></canvas></div>
-  </div>
-  <div class="hero-ed-overlay"><div class="hero-inner">
-    <div class="eyebrow eyebrow-light">${LABMARK(18, true)} <span${eyebrow.attr}>${eyebrow.v}</span></div>
-    <h1 class="hero-h reveal"${title.attr}>${title.v}</h1>
-    <p class="hero-lead reveal"${lead.attr}>${lead.v}</p>
-    <div class="hero-cta reveal">
-      <a class="btn btn-accent" href="#contact"${cta1.attr}>${cta1.v}</a>
-      <a class="btn btn-ghost" href="#activities"${cta2.attr}>${cta2.v}</a>
-    </div>
-  </div></div>
+/* top story — one line that changes shape over 8 screens. Drawing and dragging live in js/line.js.
+   Each .ln-s must keep exactly two children (heading, bottom block): line.js puts the drawing between them. */
+function hubLine() {
+  const el = (tag, ja, en, attrs = "") => { const f = field(ja, en, true); return `<${tag}${attrs}${f.attr}>${f.v}</${tag}>`; };
+  const link = (href, ja, en) => el("a", ja, en, ` href="${href}"`);
+  const go = (...links) => `<div class="ln-go">${links.join("")}</div>`;
+  const live = (id) => `<p class="ln-lab" id="${id}"></p>`;
+  const scenes = [
+    [["小さな習慣から、<br>未来を変える。", "From small habits,<br>we change the future."],
+      el("p", "人がなぜ始められず、なぜ続かないのか。その仕組みを調べて、続けられる方法をつくっています。<br>宮城大学 太田賢研究室", "Why is it hard to start, and hard to keep going? We study how habits work and design ways to keep them up.<br>Ohta Lab, Miyagi University")
+      + go(link("#contact", "依頼・連携の相談", "Work with us"), link("#activities", "活動と実績", "Our work"))],
+    [["毎日のくり返しが、<br>人をつくります。", "What you do every day<br>makes you who you are."],
+      el("p", "外側の線が今日で、内側の線はこれまでの毎日です。似た一日を重ねて、その人の形ができていきます。点を動かすと、今日をたどれます。", "The outer line is today, and the inner lines are the days before it. Similar days add up and shape a person. Move the dot to follow today.")],
+    [["この円が1日で、<br>オレンジが10分です。", "This circle is one day.<br>The orange is 10 minutes."],
+      el("p", "1日には、10分が144回あります。そのうちの1回を変えることから始めます。オレンジの線を回すと、時間を選べます。", "A day has 144 blocks of 10 minutes. Start by changing one of them. Turn the orange line to choose a time.")],
+    [["今の小さな選択で、<br>行き先が変わります。", "A small choice today<br>changes where you end up."],
+      live("lnFork") + el("p", "今日の違いはわずかでも、先へ行くと大きく離れます。点を少しだけ上下に動かしてみてください。", "Today's difference is slight, but the paths move far apart later on. Try moving the dot a little up or down.")],
+    [["始められないのは、<br>坂が高いからです。", "It is hard to start<br>when the hill is high."],
+      live("lnHill") + el("p", "行動を小さくすると、坂は低くなります。坂の上の丸を下げてみてください。", "A smaller action makes a lower hill. Try pulling down the circle at the top.")
+      + go(link("/myplus10.html", "10分から始める", "Start with 10 minutes"))],
+    [["続かない理由は、<br>からみ合っています。", "The reasons we stop<br>are tangled together."],
+      el("p", "意志の強さだけでは決まりません。理由を押すと、ほどき方が出ます。", "It does not depend on willpower alone. Tap a reason to see a way to untangle it.")
+      + `<div class="ln-why" id="lnWhy"></div>` + go(link("/science.html", "習慣化の科学を読む", "Read the science of habits"))],
+    [["続けていくと、一気に<br>伸びる時が来ます。", "Keep going, and one day<br>growth takes off."],
+      live("lnGrow") + el("p", "はじめは、成果がなかなか見えません。点を右へ動かしてみてください。", "At first, results are hard to see. Try moving the dot to the right.")
+      + el("p", "変化のしかたを表したイメージです。時期は人によって違います。", "This is an illustration of how change can happen. The timing differs from person to person.", ` class="ln-sm"`)],
+    [["次の10分から、<br>始められます。", "You can start with<br>your next 10 minutes."],
+      `<p id="lnAct"></p>` + go(link("#contact", "相談する", "Contact us"), link("/ohtalab/", "研究室を見る", "Visit the lab"), link("#news", "ニュースを見る", "See the news"))],
+  ];
+  const html = scenes.map(([h, body], i) => { const t = i ? "h2" : "h1"; return `<div class="ln-s">${el(t, h[0], h[1])}<div>${body}</div></div>`; }).join("\n  ");
+  return `<section class="ln" id="line">
+  <canvas class="ln-canvas" id="lnCanvas" aria-hidden="true"></canvas>
+  ${html}
+  <div class="ln-clock" id="lnClock" aria-hidden="true"><b></b><span></span></div>
+  <div class="ln-knob" id="lnKnob" role="slider" tabindex="0"></div>
 </section>`;
 }
 
@@ -2326,7 +2336,7 @@ function todayBand() {
 }
 
 function hubBody() {
-  return [hubHero(), hubProofBar(), hubNews(), noteBand(), todayBand(), hubAbout(), hubScience(), hubActivities(), hubContact()].join("\n");
+  return [hubLine(), hubProofBar(), hubNews(), noteBand(), todayBand(), hubAbout(), hubScience(), hubActivities(), hubContact()].join("\n");
 }
 
 /* ---- page wrapper ---------------------------------------------------- */
@@ -2339,7 +2349,7 @@ function gaSnippet() {
   return `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});</script>`;
 }
-function page({ title, desc, bodyHtml, navHtml, footerHtml, canonical = "https://habitdesign.site/", ogImage = "https://habitdesign.site/assets/lab-atmosphere.jpg", jsonld = null, crumbName = null }) {
+function page({ title, desc, bodyHtml, navHtml, footerHtml, canonical = "https://habitdesign.site/", ogImage = "https://habitdesign.site/assets/lab-atmosphere.jpg", jsonld = null, crumbName = null, script = null }) {
   const ROOT = "https://habitdesign.site/";
   const ORG_ID = ROOT + "#org";
   const lds = [];
@@ -2391,7 +2401,8 @@ ${footerHtml}
 </div>
 <script src="/js/i18n.js?v=${ASSET_VER}"></script>
 <script src="/js/daily.js?v=${ASSET_VER}"></script>
-<script src="/js/site.js?v=${ASSET_VER}"></script>
+<script src="/js/site.js?v=${ASSET_VER}"></script>${script ? `
+<script src="${script}?v=${ASSET_VER}"></script>` : ""}
 </body>
 </html>`;
 }
@@ -2441,6 +2452,7 @@ const hubPage = page({
   ogImage: "https://habitdesign.site/assets/people-crossing.jpg",
   navHtml: hubNav(true), footerHtml: hubFooter(),
   bodyHtml: hubBody(),
+  script: "/js/line.js",
 });
 const sciencePage = page({
   title: "習慣化の科学と技術 — 習慣化デザインラボ",
@@ -2645,7 +2657,7 @@ const SITEMAP_URLS = [
   ["https://habitdesign.site/ohtalab/admissions.html", "monthly", "0.7"],
   ["https://habitdesign.site/ohtalab/news.html", "weekly", "0.5"],
 ];
-const SITEMAP_LASTMOD = "2026-07-14";
+const SITEMAP_LASTMOD = "2026-12-28";
 fs.writeFileSync(path.join(SITE, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   SITEMAP_URLS.map(([u, f, p]) => `  <url><loc>${u}</loc><lastmod>${SITEMAP_LASTMOD}</lastmod><changefreq>${f}</changefreq><priority>${p}</priority></url>`).join("\n") +

@@ -24,6 +24,7 @@
     try { localStorage.setItem("hdl-lang", lang); } catch (e) {}
     if (window.__renderDaily) window.__renderDaily(lang);
     if (window.__renderMyp) window.__renderMyp(lang);
+    if (window.__renderLine) window.__renderLine(lang);
   }
   var saved = "ja";
   try { saved = localStorage.getItem("hdl-lang") || "ja"; } catch (e) {}

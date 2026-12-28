@@ -337,7 +337,7 @@ img.project-shot{width:100%;height:auto;display:block;border-radius:5px;box-shad
 .news{list-style:none}
 .news-item{display:grid;grid-template-columns:130px 1fr;gap:1.4rem;padding:1.3rem 0;border-top:1px solid var(--hair)}
 .news-item:last-child{border-bottom:1px solid var(--hair)}
-@media (max-width:600px){.news-item{grid-template-columns:1fr;gap:.5rem}}
+@media (max-width:600px){.news-item{grid-template-columns:minmax(0,1fr);gap:.5rem}}
 .news-date{font-family:var(--font-mono);font-size:.82rem;color:var(--muted);padding-top:.15rem}
 .news-tags{display:flex;gap:.4rem;margin-bottom:.5rem;flex-wrap:wrap}
 .news-body p{font-size:.98rem;line-height:1.65}
@@ -555,6 +555,8 @@ html:not(.js) .reveal{opacity:1!important;transform:none!important}
 @media (max-width:1080px){
   .nav-burger{display:flex}
   .nav-cta{display:none}
+  .nav-right{margin-left:auto}
+  .lang{white-space:nowrap}
   .nav.menu-open{background:var(--nav-bg);-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
   .nav-links{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;gap:0;margin:0;
     background:var(--nav-bg);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);
@@ -578,14 +580,19 @@ html:not(.js) .reveal{opacity:1!important;transform:none!important}
 .students-note,.faq-q span,.faq-a,.pub-title,.news-body p{
   word-break:keep-all;overflow-wrap:normal;
 }
+/* on phones a long phrase may still be wider than the column: break it there instead of overflowing */
+@media (max-width:760px){
+  .sec-title,.sec-lead,.page-h,.page-lead,.vision-h,.vision-body,.approach-h,.approach-body,.why-h,.why-body,
+  .proc-step h4,.proc-step p,.students-note,.faq-q span,.faq-a,.pub-title,.news-body p{overflow-wrap:anywhere}
+}
 
 /* ── hub (portal) specifics ─────────────────────────────────────────── */
 .nav-portal{color:var(--accent)}
 .nav-portal:hover{color:var(--accent-strong)}
 .more-link-muted{color:var(--muted);font-family:var(--font-mono);font-size:.86rem;letter-spacing:.03em;cursor:default}
 .hub-join-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem}
-@media (max-width:760px){.hub-join-grid{grid-template-columns:1fr}}
-.hub-join-grid .join-card{background:var(--surface);box-shadow:inset 0 0 0 1px var(--hair)}
+@media (max-width:760px){.hub-join-grid{grid-template-columns:minmax(0,1fr)}}
+.hub-join-grid .join-card{overflow-wrap:anywhere;background:var(--surface);box-shadow:inset 0 0 0 1px var(--hair)}
 .contact-proof{margin-top:1.6rem;font-size:.84rem;color:var(--muted);line-height:1.7;padding-left:1em;border-left:3px solid var(--accent)}
 
 /* /work-with-us page */
@@ -889,3 +896,35 @@ a.res-title:hover{color:var(--accent);text-decoration:underline;text-underline-o
 .photo-record img,.profile-photo img,.roster-photo,.pi-photo{
   filter:saturate(.82) contrast(.95) brightness(1.02)}
 .photo-record::after{box-shadow:inset 0 0 30px rgba(90,72,40,.16)}
+
+/* ── top story: one line, 8 screens (js/line.js draws and sets --ln-*) ──
+   The canvas, clock and knob are fixed; line.js moves the canvas away after the last screen. */
+:root{--ln-bg:#fff;--ln-ink:#15171c;--ln-ac:#e2480f}
+html:has(.ln){scroll-snap-type:y proximity}
+.app:has(.ln) .nav{position:fixed;left:0;right:0}
+.ln{position:relative;z-index:0;background:var(--ln-bg);color:var(--ln-ink);font:400 16px/1.8 var(--font-jp),'Hiragino Sans',sans-serif;font-feature-settings:"palt";letter-spacing:.03em;-webkit-tap-highlight-color:transparent}
+.ln-canvas{position:fixed;top:0;left:0;width:100%;height:max(100vh,560px);height:max(100lvh,560px);pointer-events:none}
+.ln-s{position:relative;min-height:max(100vh,560px);min-height:max(100svh,560px);scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:space-between;
+  padding:clamp(82px,13vh,130px) max(7vw,24px) clamp(30px,6vh,60px);max-width:1200px;margin:auto}
+.ln-s p{max-width:26em}
+html[lang=en] .ln-s p{max-width:34em}
+.app[data-font] .ln h1,.app[data-font] .ln h2{font-family:inherit;font-weight:500;font-size:clamp(28px,min(7.8vw,5.2vh),60px);line-height:1.5;letter-spacing:.04em;word-break:keep-all;text-wrap:initial}
+html[lang=en] .app[data-font] .ln h1,html[lang=en] .app[data-font] .ln h2{letter-spacing:0;font-size:clamp(25px,min(7.2vw,5.2vh),60px);line-height:1.35}
+.ln-go{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:10px}
+.ln-go a{font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:7px}
+.ln-lab{font-size:22px;font-weight:700;line-height:1.5;margin-bottom:6px;min-height:1.5em}
+.ln-sm{font-size:14px;opacity:.8;margin-top:4px}
+.ln-why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px;max-width:440px}
+.ln-why button{min-height:48px;border:1.5px solid currentColor;border-radius:24px;background:none;color:inherit;font-family:inherit;font-weight:700;font-size:15px;line-height:1.3;padding:4px 8px;cursor:pointer}
+.ln-why button[aria-pressed=true]{background:var(--ln-ink);color:var(--ln-bg)}
+.ln-knob{position:fixed;z-index:2;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;touch-action:none;cursor:grab;outline-offset:-10px;visibility:hidden}
+.ln-clock{position:fixed;z-index:1;transform:translate(-50%,-50%);text-align:center;pointer-events:none;width:210px;line-height:1.6;font-size:15px;opacity:0}
+.ln-clock b{display:block;font-weight:400;font-size:clamp(40px,13vw,60px);line-height:1.15;letter-spacing:0;font-variant-numeric:tabular-nums}
+.ln-clock span{word-break:keep-all}
+.ln h1,.ln h2,.ln-knob{user-select:none;-webkit-user-select:none}
+.ln :focus-visible{outline:2px solid var(--ln-ac);outline-offset:4px}
+/* while the story is on screen the menu bar has no background and follows its colours */
+.on-line .nav{--text:var(--ln-ink);--muted:var(--ln-ink);--accent:var(--ln-ac);--border:color-mix(in srgb,var(--ln-ink) 28%,transparent);--surface:transparent;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.on-line.ln-dark .nav .labmark{filter:invert(1)}
+.on-line .nav.menu-open,.on-line .nav.menu-open .nav-links{background:var(--ln-bg)}
+.on-line .back-to-top{opacity:0;pointer-events:none}

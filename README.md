@@ -7,13 +7,14 @@
 
 ```
 site/
-├── index.html          # トップ（ヒーロー〜アクセスの1ページ構成）
+├── index.html          # トップ（1本の線の8画面 → ニュース・活動・依頼の1ページ構成）
 ├── publications.html   # 業績・受賞アーカイブ（カテゴリ絞り込み）
 ├── admissions.html     # 配属希望の方へ（WHY・進め方・機材・FAQ・CTA）
 ├── news.html           # ニュースアーカイブ（タグ絞り込み・全53件）
 ├── css/site.css        # 全スタイル（デザイントークン + コンポーネント）
 ├── js/
 │   ├── i18n.js         # JA/EN 辞書（自動生成。直接編集しない）
+│   ├── line.js         # トップの「1本の線」の描画と操作（文章は build.js の hubLine）
 │   └── site.js         # ランタイム（言語切替・ナビ・スクロール演出・フィルタ・FAQ）
 ├── assets/             # 写真・動画・システム画面（Web向けに圧縮済み）
 ├── CNAME               # GitHub Pages 独自ドメイン設定（habitdesign.site）
@@ -46,7 +47,8 @@ site/
 
 - 配色: Daylight（明るい背景）+ アクセント Ember `#e6863c`（習慣化デザインカラー）
 - フォント: Zen Kaku Gothic New（和文）/ Schibsted Grotesk（欧文）/ Space Mono（ラベル・数字）
-- ヒーロー: ライフスタイル写真スライドショー ⇄ 幾何アニメーション（hybrid）。`prefers-reduced-motion` 尊重。
+- トップ: 1本の線が8画面で形を変える。色は見ている時刻で変わる。`prefers-reduced-motion` では線を揺らさない。
+- 研究室ページのヒーロー: ライフスタイル写真スライドショー ⇄ 幾何アニメーション（hybrid）。`prefers-reduced-motion` 尊重。
 - ロゴ: 右肩上がりの3列グリッド（習慣トラッカー × 成長）
 - 言語: JA既定 / EN切替（localStorage保持）
 

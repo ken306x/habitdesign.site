@@ -18,13 +18,13 @@
 <meta property="og:image" content="https://habitdesign.site/assets/people-crossing.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://habitdesign.site/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=b7fa05d2">
-<link rel="alternate icon" href="/favicon.ico?v=b7fa05d2" sizes="any">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=b7fa05d2">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=882ccdd2">
+<link rel="alternate icon" href="/favicon.ico?v=882ccdd2" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=882ccdd2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=b7fa05d2">
+<link rel="stylesheet" href="/css/site.css?v=882ccdd2">
 </head>
 <body>
 <div class="app" id="top" data-scheme="light" data-font="mincho">
@@ -40,95 +40,93 @@
   </div>
 </header>
 <main>
-<section class="hero hero-editorial">
-  <div class="hero-hybrid" id="heroHybrid">
-    <div class="hero-layer on" data-layer="photos"><div class="hero-slides" id="heroSlides" aria-hidden="true"><div class="hero-slide active" style="background-image:url(/assets/hero-walk.jpg)"></div><div class="hero-slide" style="background-image:url(/assets/hero-study.jpg)"></div><div class="hero-slide" style="background-image:url(/assets/hero-food.jpg)"></div><div class="hero-slide" style="background-image:url(/assets/hero-sleep.jpg)"></div><div class="hero-slide" style="background-image:url(/assets/hero-phones.jpg)"></div><div class="hero-slide" style="background-image:url(/assets/hero-plan.jpg)"></div></div></div>
-    <div class="hero-layer" data-layer="geometric"><canvas class="hero-anim" id="heroAnim" aria-hidden="true"></canvas></div>
-  </div>
-  <div class="hero-ed-overlay"><div class="hero-inner">
-    <div class="eyebrow eyebrow-light"><span class="labmark" style="width:18px;height:18px" aria-hidden="true"><img src="/logo-mark-white.svg" alt="" style="display:block;width:100%;height:100%;object-fit:contain"></span> <span data-i18n="t635">HABIT DESIGN LAB — 習慣化デザインラボ</span></div>
-    <h1 class="hero-h reveal" data-i18n="t636" data-i18n-html><span class="hero-line"><span class="u">小さな習慣から、</span></span><span class="hero-line accent"><span class="u">未来を変える。</span></span></h1>
-    <p class="hero-lead reveal" data-i18n="t637" data-i18n-html>「やりたい」<wbr>「やめたい」<wbr>を、<wbr>AI・<wbr>データ・<wbr>行動科学で“続く仕組み”に変える。<wbr>それが習慣化デザインです。<wbr>宮城大学 太田賢研究室を<wbr>中心に、<wbr>研究・<wbr>教育から、<wbr>企業・<wbr>自治体との社会実装まで<wbr>を<wbr>つなぐポータルです。<wbr>共同研究や査読論文の成果を、<wbr>暮らしや現場で役立つ形にしていきます。</p>
-    <div class="hero-cta reveal">
-      <a class="btn btn-accent" href="#contact" data-i18n="t638">依頼・連携のご相談 →</a>
-      <a class="btn btn-ghost" href="#activities" data-i18n="t639">活動・実績を見る →</a>
-    </div>
-  </div></div>
+<section class="ln" id="line">
+  <canvas class="ln-canvas" id="lnCanvas" aria-hidden="true"></canvas>
+  <div class="ln-s"><h1 data-i18n="t650" data-i18n-html>小さな習慣から、<br>未来を変える。</h1><div><p data-i18n="t635" data-i18n-html>人がなぜ始められず、なぜ続かないのか。その仕組みを調べて、続けられる方法をつくっています。<br>宮城大学 太田賢研究室</p><div class="ln-go"><a href="#contact" data-i18n="t636" data-i18n-html>依頼・連携の相談</a><a href="#activities" data-i18n="t637" data-i18n-html>活動と実績</a></div></div></div>
+  <div class="ln-s"><h2 data-i18n="t651" data-i18n-html>毎日のくり返しが、<br>人をつくります。</h2><div><p data-i18n="t638" data-i18n-html>外側の線が今日で、内側の線はこれまでの毎日です。似た一日を重ねて、その人の形ができていきます。点を動かすと、今日をたどれます。</p></div></div>
+  <div class="ln-s"><h2 data-i18n="t652" data-i18n-html>この円が1日で、<br>オレンジが10分です。</h2><div><p data-i18n="t639" data-i18n-html>1日には、10分が144回あります。そのうちの1回を変えることから始めます。オレンジの線を回すと、時間を選べます。</p></div></div>
+  <div class="ln-s"><h2 data-i18n="t653" data-i18n-html>今の小さな選択で、<br>行き先が変わります。</h2><div><p class="ln-lab" id="lnFork"></p><p data-i18n="t640" data-i18n-html>今日の違いはわずかでも、先へ行くと大きく離れます。点を少しだけ上下に動かしてみてください。</p></div></div>
+  <div class="ln-s"><h2 data-i18n="t654" data-i18n-html>始められないのは、<br>坂が高いからです。</h2><div><p class="ln-lab" id="lnHill"></p><p data-i18n="t641" data-i18n-html>行動を小さくすると、坂は低くなります。坂の上の丸を下げてみてください。</p><div class="ln-go"><a href="/myplus10.html" data-i18n="t642" data-i18n-html>10分から始める</a></div></div></div>
+  <div class="ln-s"><h2 data-i18n="t655" data-i18n-html>続かない理由は、<br>からみ合っています。</h2><div><p data-i18n="t643" data-i18n-html>意志の強さだけでは決まりません。理由を押すと、ほどき方が出ます。</p><div class="ln-why" id="lnWhy"></div><div class="ln-go"><a href="/science.html" data-i18n="t644" data-i18n-html>習慣化の科学を読む</a></div></div></div>
+  <div class="ln-s"><h2 data-i18n="t656" data-i18n-html>続けていくと、一気に<br>伸びる時が来ます。</h2><div><p class="ln-lab" id="lnGrow"></p><p data-i18n="t645" data-i18n-html>はじめは、成果がなかなか見えません。点を右へ動かしてみてください。</p><p class="ln-sm" data-i18n="t646" data-i18n-html>変化のしかたを表したイメージです。時期は人によって違います。</p></div></div>
+  <div class="ln-s"><h2 data-i18n="t657" data-i18n-html>次の10分から、<br>始められます。</h2><div><p id="lnAct"></p><div class="ln-go"><a href="#contact" data-i18n="t647" data-i18n-html>相談する</a><a href="/ohtalab/" data-i18n="t648" data-i18n-html>研究室を見る</a><a href="#news" data-i18n="t649" data-i18n-html>ニュースを見る</a></div></div></div>
+  <div class="ln-clock" id="lnClock" aria-hidden="true"><b></b><span></span></div>
+  <div class="ln-knob" id="lnKnob" role="slider" tabindex="0"></div>
 </section>
 <section class="proof-band" aria-label="これまでの取り組み">
   <div class="wrap proof-in">
-    <span class="proof-label" data-i18n="t640">これまでの取り組み</span>
-    <ul class="proof-items"><li class="proof-chip" data-i18n="t641">学会での受賞・招待講演</li><li class="proof-chip" data-i18n="t642">査読付き論文の発表</li><li class="proof-chip" data-i18n="t643">習慣化を専門とする企業との共同研究</li><li class="proof-chip" data-i18n="t644">企業・自治体との社会実装</li></ul>
+    <span class="proof-label" data-i18n="t658">これまでの取り組み</span>
+    <ul class="proof-items"><li class="proof-chip" data-i18n="t659">学会での受賞・招待講演</li><li class="proof-chip" data-i18n="t660">査読付き論文の発表</li><li class="proof-chip" data-i18n="t661">習慣化を専門とする企業との共同研究</li><li class="proof-chip" data-i18n="t662">企業・自治体との社会実装</li></ul>
   </div>
 </section>
 <section id="news" class="section section-alt">
   <div class="wrap">
-    <div class="sec-eyebrow"><span class="sec-num">—</span><span class="sec-kicker" data-i18n="t645">News</span></div>
-    <h2 class="sec-title reveal" data-i18n="t646" data-i18n-html>最新ニュース</h2>
-    <ul class="news"><li class="news-item reveal" data-tags="研究"><time class="news-date">2026.11.16</time><div class="news-body"><div class="news-tags"><span class="tag tag-line" data-i18n="t648">研究</span></div><p data-i18n="t647" data-i18n-html>情報処理学会論文誌コンシューマ・<wbr>デバイス＆システム<wbr>（CDS）<wbr>に推薦研究論文<wbr>「地域の健康増進事例を<wbr>活用した習慣化事業支援システム構築のための LLM 情報抽出・<wbr>検証手法」<wbr>が掲載されました。</p></div></li><li class="news-item reveal" data-tags="研究"><time class="news-date">2026.09.02</time><div class="news-body"><div class="news-tags"><span class="tag tag-line" data-i18n="t650">研究</span></div><p data-i18n="t649" data-i18n-html>習慣化コンサルティング株式会社の1分習慣LINE<wbr>「マイ・<wbr>ベビーステップ」<wbr>（ベビステちゃん<wbr>「1分習慣」<wbr>応援公式LINE）<wbr>の公開ダッシュボードで、<wbr>利用状況の配信を<wbr>開始しました。<wbr>太田研究室は行動データの分析とダッシュボードの開発で協力しています。</p><div style="margin-top:.5rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="more-link" href="https://babystep.habitdesign.site" target="_blank" rel="noopener" data-i18n="t651">ダッシュボードを見る →</a></div></div></li><li class="news-item reveal" data-tags="研究"><time class="news-date">2026.06.25</time><div class="news-body"><div class="news-tags"><span class="tag tag-line" data-i18n="t653">研究</span></div><p data-i18n="t652" data-i18n-html>情報処理学会DICOMOシンポジウム2026にて、<wbr>株式会社インテックとの共同研究<wbr>「スマート家電を<wbr>活用した環境介入型運動習慣支援サービスの提案とそのユーザー受容性：横断的アンケート調査」<wbr>を<wbr>発表しました。</p></div></li></ul>
-    <div class="more-row reveal"><a class="more-link" href="/ohtalab/news.html" data-i18n="t654">ニュース一覧 →</a></div>
+    <div class="sec-eyebrow"><span class="sec-num">—</span><span class="sec-kicker" data-i18n="t663">News</span></div>
+    <h2 class="sec-title reveal" data-i18n="t664" data-i18n-html>最新ニュース</h2>
+    <ul class="news"><li class="news-item reveal" data-tags="研究"><time class="news-date">2026.11.16</time><div class="news-body"><div class="news-tags"><span class="tag tag-line" data-i18n="t666">研究</span></div><p data-i18n="t665" data-i18n-html>情報処理学会論文誌コンシューマ・<wbr>デバイス＆システム<wbr>（CDS）<wbr>に推薦研究論文<wbr>「地域の健康増進事例を<wbr>活用した習慣化事業支援システム構築のための LLM 情報抽出・<wbr>検証手法」<wbr>が掲載されました。</p></div></li><li class="news-item reveal" data-tags="研究"><time class="news-date">2026.09.02</time><div class="news-body"><div class="news-tags"><span class="tag tag-line" data-i18n="t668">研究</span></div><p data-i18n="t667" data-i18n-html>習慣化コンサルティング株式会社の1分習慣LINE<wbr>「マイ・<wbr>ベビーステップ」<wbr>（ベビステちゃん<wbr>「1分習慣」<wbr>応援公式LINE）<wbr>の公開ダッシュボードで、<wbr>利用状況の配信を<wbr>開始しました。<wbr>太田研究室は行動データの分析とダッシュボードの開発で協力しています。</p><div style="margin-top:.5rem;display:flex;gap:.6rem;flex-wrap:wrap"><a class="more-link" href="https://babystep.habitdesign.site" target="_blank" rel="noopener" data-i18n="t669">ダッシュボードを見る →</a></div></div></li><li class="news-item reveal" data-tags="研究"><time class="news-date">2026.06.25</time><div class="news-body"><div class="news-tags"><span class="tag tag-line" data-i18n="t671">研究</span></div><p data-i18n="t670" data-i18n-html>情報処理学会DICOMOシンポジウム2026にて、<wbr>株式会社インテックとの共同研究<wbr>「スマート家電を<wbr>活用した環境介入型運動習慣支援サービスの提案とそのユーザー受容性：横断的アンケート調査」<wbr>を<wbr>発表しました。</p></div></li></ul>
+    <div class="more-row reveal"><a class="more-link" href="/ohtalab/news.html" data-i18n="t672">ニュース一覧 →</a></div>
   </div>
 </section>
 <section class="note-band">
   <div class="wrap note-band-in">
     <div class="note-band-text">
-      <div class="sec-eyebrow"><span class="sec-kicker">note</span><span class="note-account" data-i18n="t658">太田賢｜習慣化デザイン</span></div>
-      <h2 class="note-title reveal" data-i18n="t655" data-i18n-html>続く仕組みの実験ノート</h2>
-      <p class="note-lead reveal" data-i18n="t656" data-i18n-html>習慣化を<wbr>研究しながら、<wbr>自分自身の<wbr>「続かない」<wbr>を<wbr>実験しています。<wbr>うまくいかなかった方法も含めて、<wbr>noteで連載中です。</p>
+      <div class="sec-eyebrow"><span class="sec-kicker">note</span><span class="note-account" data-i18n="t676">太田賢｜習慣化デザイン</span></div>
+      <h2 class="note-title reveal" data-i18n="t673" data-i18n-html>続く仕組みの実験ノート</h2>
+      <p class="note-lead reveal" data-i18n="t674" data-i18n-html>習慣化を<wbr>研究しながら、<wbr>自分自身の<wbr>「続かない」<wbr>を<wbr>実験しています。<wbr>うまくいかなかった方法も含めて、<wbr>noteで連載中です。</p>
     </div>
     <div class="note-band-cta reveal">
-      <a class="btn btn-accent" href="https://note.com/ohta_ken" target="_blank" rel="noopener" data-i18n="t657">noteで読む →</a>
+      <a class="btn btn-accent" href="https://note.com/ohta_ken" target="_blank" rel="noopener" data-i18n="t675">noteで読む →</a>
     </div>
   </div>
 </section>
 <section class="section today-band">
   <div class="wrap today-grid">
     <div class="today-card">
-      <div class="block-label" data-i18n="t659">今年の歩み</div>
+      <div class="block-label" data-i18n="t677">今年の歩み</div>
       <div class="year-grid" id="yearGrid" aria-hidden="true"></div>
       <p class="year-count" id="yearCountdown"></p>
     </div>
     <div class="today-card">
-      <div class="block-label" data-i18n="t660">今日のひとこと</div>
+      <div class="block-label" data-i18n="t678">今日のひとこと</div>
       <blockquote class="daily-quote"><p id="dailyQuote"></p><cite id="dailyQuoteSrc"></cite></blockquote>
-      <div class="daily-plus10"><span class="dp-label" data-i18n="t661">今日のプラス10</span><p id="dailyPlus10"></p></div>
+      <div class="daily-plus10"><span class="dp-label" data-i18n="t679">今日のプラス10</span><p id="dailyPlus10"></p></div>
     </div>
   </div>
 </section>
 <section id="about" class="section">
   <div class="wrap">
-    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">01</span><span class="sec-kicker" data-i18n="t662">About</span></div>
-      <h2 class="sec-title reveal" data-i18n="t663" data-i18n-html>習慣化デザインとは</h2>
-      <p class="sec-lead reveal" data-i18n="t664" data-i18n-html>習慣化デザインは、<wbr>AI やデータ、<wbr>行動科学を<wbr>使って、<wbr>自分や他の人の行動パターンを<wbr>意識的に作り変える方法です。<wbr>意志や根性ではなく、<wbr>デジタルとデータ、<wbr>デザインの力で人を<wbr>動かします。</p></header>
-    <div class="levels"><div class="level reveal"><div class="level-bar" aria-hidden="true"><span class="on"></span><span class=""></span><span class=""></span></div><div class="level-tag" data-i18n="t665" data-i18n-html>科学的基盤</div><div class="level-en">Science</div><p data-i18n="t666" data-i18n-html>AI・<wbr>データ分析と行動科学に基づき、<wbr>続く仕組みを<wbr>設計する。</p></div><div class="level reveal"><div class="level-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span class=""></span></div><div class="level-tag" data-i18n="t667" data-i18n-html>個人に寄り添う</div><div class="level-en">Personal</div><p data-i18n="t668" data-i18n-html>一人ひとりに合わせ、<wbr>無理なく続けられるよう支援する。</p></div><div class="level reveal"><div class="level-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></div><div class="level-tag" data-i18n="t669" data-i18n-html>多角的に学ぶ</div><div class="level-en">Open</div><p data-i18n="t670" data-i18n-html>世界の研究・<wbr>アプリ・<wbr>書籍・<wbr>社会実装の知見を<wbr>集約・<wbr>紹介する。</p></div></div>
+    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">01</span><span class="sec-kicker" data-i18n="t680">About</span></div>
+      <h2 class="sec-title reveal" data-i18n="t681" data-i18n-html>習慣化デザインとは</h2>
+      <p class="sec-lead reveal" data-i18n="t682" data-i18n-html>習慣化デザインは、<wbr>AI やデータ、<wbr>行動科学を<wbr>使って、<wbr>自分や他の人の行動パターンを<wbr>意識的に作り変える方法です。<wbr>意志や根性ではなく、<wbr>デジタルとデータ、<wbr>デザインの力で人を<wbr>動かします。</p></header>
+    <div class="levels"><div class="level reveal"><div class="level-bar" aria-hidden="true"><span class="on"></span><span class=""></span><span class=""></span></div><div class="level-tag" data-i18n="t683" data-i18n-html>科学的基盤</div><div class="level-en">Science</div><p data-i18n="t684" data-i18n-html>AI・<wbr>データ分析と行動科学に基づき、<wbr>続く仕組みを<wbr>設計する。</p></div><div class="level reveal"><div class="level-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span class=""></span></div><div class="level-tag" data-i18n="t685" data-i18n-html>個人に寄り添う</div><div class="level-en">Personal</div><p data-i18n="t686" data-i18n-html>一人ひとりに合わせ、<wbr>無理なく続けられるよう支援する。</p></div><div class="level reveal"><div class="level-bar" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></div><div class="level-tag" data-i18n="t687" data-i18n-html>多角的に学ぶ</div><div class="level-en">Open</div><p data-i18n="t688" data-i18n-html>世界の研究・<wbr>アプリ・<wbr>書籍・<wbr>社会実装の知見を<wbr>集約・<wbr>紹介する。</p></div></div>
   </div>
 </section>
 <section id="science" class="section section-alt">
   <div class="wrap">
-    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">02</span><span class="sec-kicker" data-i18n="t671">Science &amp; Technology</span></div>
-      <h2 class="sec-title reveal" data-i18n="t672" data-i18n-html>習慣化の科学と技術</h2>
-      <p class="sec-lead reveal" data-i18n="t673" data-i18n-html>習慣化を<wbr>支える理論から、<wbr>行動科学×デジタルの実践・<wbr>研究まで。<wbr>5つのテーマで体系的に紹介します。</p></header>
-    <div class="theme-chips"><a class="theme-chip reveal" href="/science.html#sci-1"><span class="theme-chip-n">01</span><span data-i18n="t674">なぜ「習慣」なのか</span></a><a class="theme-chip reveal" href="/science.html#sci-2"><span class="theme-chip-n">02</span><span data-i18n="t675">習慣の科学</span></a><a class="theme-chip reveal" href="/science.html#sci-3"><span class="theme-chip-n">03</span><span data-i18n="t676">習慣化デザイン</span></a><a class="theme-chip reveal" href="/science.html#sci-4"><span class="theme-chip-n">04</span><span data-i18n="t677">続ける技術</span></a><a class="theme-chip reveal" href="/science.html#sci-5"><span class="theme-chip-n">05</span><span data-i18n="t678">テクノロジーと研究</span></a></div>
-    <div class="more-row reveal sci-more-row"><a class="more-link" href="/science.html" data-i18n="t679">科学と手法をくわしく見る →</a><a class="more-link" href="/books.html" data-i18n="t680">習慣化の本 →</a><a class="more-link" href="/apps.html" data-i18n="t681">習慣化アプリ →</a></div>
+    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">02</span><span class="sec-kicker" data-i18n="t689">Science &amp; Technology</span></div>
+      <h2 class="sec-title reveal" data-i18n="t690" data-i18n-html>習慣化の科学と技術</h2>
+      <p class="sec-lead reveal" data-i18n="t691" data-i18n-html>習慣化を<wbr>支える理論から、<wbr>行動科学×デジタルの実践・<wbr>研究まで。<wbr>5つのテーマで体系的に紹介します。</p></header>
+    <div class="theme-chips"><a class="theme-chip reveal" href="/science.html#sci-1"><span class="theme-chip-n">01</span><span data-i18n="t692">なぜ「習慣」なのか</span></a><a class="theme-chip reveal" href="/science.html#sci-2"><span class="theme-chip-n">02</span><span data-i18n="t693">習慣の科学</span></a><a class="theme-chip reveal" href="/science.html#sci-3"><span class="theme-chip-n">03</span><span data-i18n="t694">習慣化デザイン</span></a><a class="theme-chip reveal" href="/science.html#sci-4"><span class="theme-chip-n">04</span><span data-i18n="t695">続ける技術</span></a><a class="theme-chip reveal" href="/science.html#sci-5"><span class="theme-chip-n">05</span><span data-i18n="t696">テクノロジーと研究</span></a></div>
+    <div class="more-row reveal sci-more-row"><a class="more-link" href="/science.html" data-i18n="t697">科学と手法をくわしく見る →</a><a class="more-link" href="/books.html" data-i18n="t698">習慣化の本 →</a><a class="more-link" href="/apps.html" data-i18n="t699">習慣化アプリ →</a></div>
   </div>
 </section>
 <section id="activities" class="section">
   <div class="wrap">
-    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">03</span><span class="sec-kicker" data-i18n="t682">Activities</span></div>
-      <h2 class="sec-title reveal" data-i18n="t683" data-i18n-html>習慣化デザインの活動</h2>
-      <p class="sec-lead reveal" data-i18n="t684" data-i18n-html>研究室での研究・<wbr>教育から、<wbr>地域・<wbr>社会人向けの実践まで。<wbr>習慣化デザインに関わる取り組みを<wbr>紹介します。</p></header>
-    <div class="projects"><div class="project reveal"><span class="tag tag-accent" data-i18n="t685">研究・教育</span><h3>太田賢研究室</h3><p data-i18n="t686" data-i18n-html>AI とデザインで習慣を<wbr>研究する宮城大学の研究室。<wbr>研究テーマ・<wbr>学生の研究・<wbr>配属案内はこちら。</p><a class="more-link" href="/ohtalab/" data-i18n="t687">研究室サイトへ →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t688">事業支援 / AI</span><h3>習慣化事業支援システム</h3><p data-i18n="t689" data-i18n-html>全国で展開される運動・<wbr>健康増進の習慣化事業を<wbr>対象に、<wbr>AIで事例を<wbr>分析し、<wbr>地域の特性に合った事業デザインを<wbr>支援するシステムを<wbr>研究・<wbr>開発しています。<wbr>関連研究は情報処理学会DICOMO2025シンポジウムで優秀論文賞を<wbr>受賞しました。</p><a class="more-link" href="/case-habit-business.html" data-i18n="t690">くわしく見る →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t691">リカレント教育 / 自治体連携</span><h3>DDX学習支援システム</h3><p data-i18n="t692" data-i18n-html>宮城大学<wbr>（宮城県受託事業）<wbr>による社会人向け DX 人材育成プログラム<wbr>「Downstream から<wbr>学ぶ DX」<wbr>に、<wbr>科目推薦チャットボットを<wbr>含む学習支援システムを<wbr>構築・<wbr>提供。<wbr>学びの習慣化を<wbr>支援しています。</p><a class="more-link" href="https://myuddx.jp" target="_blank" rel="noopener" data-i18n="t693">MYU DDX へ →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t694">地域・まちづくり</span><h3>泉パークタウン共創</h3><p data-i18n="t695" data-i18n-html>三菱地所グループ<wbr>（泉パークタウンサービス）<wbr>と連携し、<wbr>地域コミュニティの活性化や住民の行動・<wbr>習慣づくりを<wbr>データとデジタルで支援。<wbr>共創ミーティングや、<wbr>デジタル回覧板アプリ<wbr>「まちひろば」<wbr>などに取り組んでいます。</p><a class="more-link" href="/case-izumi.html" data-i18n="t696">くわしく見る →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t697">実践 / 自治体連携</span><h3>#マイプラス10</h3><p data-i18n="t698" data-i18n-html>ウォーキングなど<wbr>「プラス10」<wbr>の小さな行動から<wbr>始める習慣づくり。<wbr>福井県のウォーキング事業<wbr>「はぴウォーク2024」<wbr>でも活用されました。</p><a class="more-link" href="/myplus10.html" data-i18n="t699">くわしく見る →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t700">共同研究</span><h3>運動習慣化アプリの共同研究</h3><p data-i18n="t701" data-i18n-html>習慣化を<wbr>専門とする習慣化コンサルティング株式会社と、<wbr>運動習慣化を<wbr>支援するアプリを<wbr>共同研究。<wbr>IF-THENプラン最適化の手法を<wbr>開発し、<wbr>情報処理学会論文誌<wbr>（CDS, 2025）<wbr>に査読付き論文として発表しました。</p><a class="more-link" href="/case-walking-app.html" data-i18n="t702">くわしく見る →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t703">地域・データ活用</span><h3>祭りデザインラボ</h3><p data-i18n="t704" data-i18n-html>地域のお祭りを<wbr>人流ビッグデータ<wbr>（モバイル空間統計）<wbr>で分析し、<wbr>課題解決と価値創造を<wbr>考える取り組み。<wbr>高校生向けの探究・<wbr>アントレプレナーシップ教育の教材としても活用されています。</p><a class="more-link" href="/case-matsuri.html" data-i18n="t705">くわしく見る →</a></div></div>
+    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">03</span><span class="sec-kicker" data-i18n="t700">Activities</span></div>
+      <h2 class="sec-title reveal" data-i18n="t701" data-i18n-html>習慣化デザインの活動</h2>
+      <p class="sec-lead reveal" data-i18n="t702" data-i18n-html>研究室での研究・<wbr>教育から、<wbr>地域・<wbr>社会人向けの実践まで。<wbr>習慣化デザインに関わる取り組みを<wbr>紹介します。</p></header>
+    <div class="projects"><div class="project reveal"><span class="tag tag-accent" data-i18n="t703">研究・教育</span><h3>太田賢研究室</h3><p data-i18n="t704" data-i18n-html>AI とデザインで習慣を<wbr>研究する宮城大学の研究室。<wbr>研究テーマ・<wbr>学生の研究・<wbr>配属案内はこちら。</p><a class="more-link" href="/ohtalab/" data-i18n="t705">研究室サイトへ →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t706">事業支援 / AI</span><h3>習慣化事業支援システム</h3><p data-i18n="t707" data-i18n-html>全国で展開される運動・<wbr>健康増進の習慣化事業を<wbr>対象に、<wbr>AIで事例を<wbr>分析し、<wbr>地域の特性に合った事業デザインを<wbr>支援するシステムを<wbr>研究・<wbr>開発しています。<wbr>関連研究は情報処理学会DICOMO2025シンポジウムで優秀論文賞を<wbr>受賞しました。</p><a class="more-link" href="/case-habit-business.html" data-i18n="t708">くわしく見る →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t709">リカレント教育 / 自治体連携</span><h3>DDX学習支援システム</h3><p data-i18n="t710" data-i18n-html>宮城大学<wbr>（宮城県受託事業）<wbr>による社会人向け DX 人材育成プログラム<wbr>「Downstream から<wbr>学ぶ DX」<wbr>に、<wbr>科目推薦チャットボットを<wbr>含む学習支援システムを<wbr>構築・<wbr>提供。<wbr>学びの習慣化を<wbr>支援しています。</p><a class="more-link" href="https://myuddx.jp" target="_blank" rel="noopener" data-i18n="t711">MYU DDX へ →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t712">地域・まちづくり</span><h3>泉パークタウン共創</h3><p data-i18n="t713" data-i18n-html>三菱地所グループ<wbr>（泉パークタウンサービス）<wbr>と連携し、<wbr>地域コミュニティの活性化や住民の行動・<wbr>習慣づくりを<wbr>データとデジタルで支援。<wbr>共創ミーティングや、<wbr>デジタル回覧板アプリ<wbr>「まちひろば」<wbr>などに取り組んでいます。</p><a class="more-link" href="/case-izumi.html" data-i18n="t714">くわしく見る →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t715">実践 / 自治体連携</span><h3>#マイプラス10</h3><p data-i18n="t716" data-i18n-html>ウォーキングなど<wbr>「プラス10」<wbr>の小さな行動から<wbr>始める習慣づくり。<wbr>福井県のウォーキング事業<wbr>「はぴウォーク2024」<wbr>でも活用されました。</p><a class="more-link" href="/myplus10.html" data-i18n="t717">くわしく見る →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t718">共同研究</span><h3>運動習慣化アプリの共同研究</h3><p data-i18n="t719" data-i18n-html>習慣化を<wbr>専門とする習慣化コンサルティング株式会社と、<wbr>運動習慣化を<wbr>支援するアプリを<wbr>共同研究。<wbr>IF-THENプラン最適化の手法を<wbr>開発し、<wbr>情報処理学会論文誌<wbr>（CDS, 2025）<wbr>に査読付き論文として発表しました。</p><a class="more-link" href="/case-walking-app.html" data-i18n="t720">くわしく見る →</a></div><div class="project reveal"><span class="tag tag-accent" data-i18n="t721">地域・データ活用</span><h3>祭りデザインラボ</h3><p data-i18n="t722" data-i18n-html>地域のお祭りを<wbr>人流ビッグデータ<wbr>（モバイル空間統計）<wbr>で分析し、<wbr>課題解決と価値創造を<wbr>考える取り組み。<wbr>高校生向けの探究・<wbr>アントレプレナーシップ教育の教材としても活用されています。</p><a class="more-link" href="/case-matsuri.html" data-i18n="t723">くわしく見る →</a></div></div>
   </div>
 </section>
 <section id="contact" class="section section-alt">
   <div class="wrap">
-    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">05</span><span class="sec-kicker" data-i18n="t706">Work with us</span></div>
-      <h2 class="sec-title reveal" data-i18n="t707" data-i18n-html>依頼・<wbr>連携のご相談</h2>
-      <p class="sec-lead reveal" data-i18n="t708" data-i18n-html>取材・<wbr>登壇・<wbr>共同研究・<wbr>監修など、<wbr>習慣化デザインに関するご相談を<wbr>お受けしています。<wbr>下のご依頼内容を<wbr>選ぶと、<wbr>件名入りのメールが開きます。<wbr>学生の見学・<wbr>配属のご相談もどうぞ。</p></header>
-    <div class="hub-join-grid"><div class="join-card reveal"><div class="aud-for" data-i18n="t709" data-i18n-html>取材・<wbr>コメント・<wbr>寄稿</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem" data-i18n="t710" data-i18n-html>メディア取材、<wbr>専門家コメント、<wbr>記事の寄稿・<wbr>監修。</p><a class="more-link" href="mailto:otak@myu.ac.jp?subject=%E3%80%90%E5%8F%96%E6%9D%90%E3%83%BB%E5%AF%84%E7%A8%BF%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%80%91" data-i18n="t711">メールで相談 →</a></div><div class="join-card reveal"><div class="aud-for" data-i18n="t712" data-i18n-html>登壇・<wbr>講演</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem" data-i18n="t713" data-i18n-html>企業・<wbr>自治体・<wbr>学会向けの講演<wbr>（習慣化／AIと行動変容／DX・<wbr>リスキリング）<wbr>。</p><a class="more-link" href="mailto:otak@myu.ac.jp?subject=%E3%80%90%E8%AC%9B%E6%BC%94%E3%83%BB%E7%99%BB%E5%A3%87%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%80%91" data-i18n="t714">メールで相談 →</a></div><div class="join-card reveal"><div class="aud-for" data-i18n="t715" data-i18n-html>共同研究・<wbr>産学連携</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem" data-i18n="t716" data-i18n-html>行動変容・<wbr>ヘルスケア・<wbr>地域連携の共同研究や実証実験。</p><a class="more-link" href="mailto:otak@myu.ac.jp?subject=%E3%80%90%E5%85%B1%E5%90%8C%E7%A0%94%E7%A9%B6%E3%83%BB%E9%80%A3%E6%90%BA%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%80%91" data-i18n="t717">メールで相談 →</a></div><div class="join-card reveal"><div class="aud-for" data-i18n="t718" data-i18n-html>監修・<wbr>アドバイザリー・<wbr>執筆</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem" data-i18n="t719" data-i18n-html>サービス・<wbr>事業の監修、<wbr>アドバイザリー、<wbr>執筆のご相談。</p><a class="more-link" href="mailto:otak@myu.ac.jp?subject=%E3%80%90%E7%9B%A3%E4%BF%AE%E3%83%BB%E5%9F%B7%E7%AD%86%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%80%91" data-i18n="t720">メールで相談 →</a></div><div class="join-card reveal"><div class="aud-for" data-i18n="t721" data-i18n-html>学生の方へ</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem" data-i18n="t722" data-i18n-html>研究室の見学・<wbr>配属など、<wbr>お気軽にご相談ください。</p><a class="more-link" href="/ohtalab/admissions.html" data-i18n="t723">配属案内を見る →</a></div></div>
-    <div class="more-row reveal" style="margin-top:1.4rem"><a class="more-link" href="/work-with-us.html" data-i18n="t725">依頼・連携の詳細と進め方を見る →</a></div>
-    <p class="contact-proof reveal" data-i18n="t724" data-i18n-html>登壇実績：情報処理学会DICOMO2025シンポジウム 招待講演、<wbr>NTTドコモ東北支社、<wbr>仙台金融経済懇話会 ほか／連携：三菱地所グループ・<wbr>NTT東日本・<wbr>NTTドコモ・<wbr>インテック・<wbr>福井県。</p>
-    <p class="fineprint reveal"><span data-i18n="t726">メール：</span><a class="ai-link" href="mailto:otak@myu.ac.jp">otak@myu.ac.jp</a></p>
+    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">05</span><span class="sec-kicker" data-i18n="t724">Work with us</span></div>
+      <h2 class="sec-title reveal" data-i18n="t725" data-i18n-html>依頼・<wbr>連携のご相談</h2>
+      <p class="sec-lead reveal" data-i18n="t726" data-i18n-html>取材・<wbr>登壇・<wbr>共同研究・<wbr>監修など、<wbr>習慣化デザインに関するご相談を<wbr>お受けしています。<wbr>下のご依頼内容を<wbr>選ぶと、<wbr>件名入りのメールが開きます。<wbr>学生の見学・<wbr>配属のご相談もどうぞ。</p></header>
+    <div class="hub-join-grid"><div class="join-card reveal"><div class="aud-for" data-i18n="t727" data-i18n-html>取材・<wbr>コメント・<wbr>寄稿</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem" data-i18n="t728" data-i18n-html>メディア取材、<wbr>専門家コメント、<wbr>記事の寄稿・<wbr>監修。</p><a class="more-link" href="mailto:otak@myu.ac.jp?subject=%E3%80%90%E5%8F%96%E6%9D%90%E3%83%BB%E5%AF%84%E7%A8%BF%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%80%91" data-i18n="t729">メールで相談 →</a></div><div class="join-card reveal"><div class="aud-for" data-i18n="t730" data-i18n-html>登壇・<wbr>講演</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem" data-i18n="t731" data-i18n-html>企業・<wbr>自治体・<wbr>学会向けの講演<wbr>（習慣化／AIと行動変容／DX・<wbr>リスキリング）<wbr>。</p><a class="more-link" href="mailto:otak@myu.ac.jp?subject=%E3%80%90%E8%AC%9B%E6%BC%94%E3%83%BB%E7%99%BB%E5%A3%87%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%80%91" data-i18n="t732">メールで相談 →</a></div><div class="join-card reveal"><div class="aud-for" data-i18n="t733" data-i18n-html>共同研究・<wbr>産学連携</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem" data-i18n="t734" data-i18n-html>行動変容・<wbr>ヘルスケア・<wbr>地域連携の共同研究や実証実験。</p><a class="more-link" href="mailto:otak@myu.ac.jp?subject=%E3%80%90%E5%85%B1%E5%90%8C%E7%A0%94%E7%A9%B6%E3%83%BB%E9%80%A3%E6%90%BA%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%80%91" data-i18n="t735">メールで相談 →</a></div><div class="join-card reveal"><div class="aud-for" data-i18n="t736" data-i18n-html>監修・<wbr>アドバイザリー・<wbr>執筆</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem" data-i18n="t737" data-i18n-html>サービス・<wbr>事業の監修、<wbr>アドバイザリー、<wbr>執筆のご相談。</p><a class="more-link" href="mailto:otak@myu.ac.jp?subject=%E3%80%90%E7%9B%A3%E4%BF%AE%E3%83%BB%E5%9F%B7%E7%AD%86%E3%81%AE%E3%81%94%E7%9B%B8%E8%AB%87%E3%80%91" data-i18n="t738">メールで相談 →</a></div><div class="join-card reveal"><div class="aud-for" data-i18n="t739" data-i18n-html>学生の方へ</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem" data-i18n="t740" data-i18n-html>研究室の見学・<wbr>配属など、<wbr>お気軽にご相談ください。</p><a class="more-link" href="/ohtalab/admissions.html" data-i18n="t741">配属案内を見る →</a></div></div>
+    <div class="more-row reveal" style="margin-top:1.4rem"><a class="more-link" href="/work-with-us.html" data-i18n="t743">依頼・連携の詳細と進め方を見る →</a></div>
+    <p class="contact-proof reveal" data-i18n="t742" data-i18n-html>登壇実績：情報処理学会DICOMO2025シンポジウム 招待講演、<wbr>NTTドコモ東北支社、<wbr>仙台金融経済懇話会 ほか／連携：三菱地所グループ・<wbr>NTT東日本・<wbr>NTTドコモ・<wbr>インテック・<wbr>福井県。</p>
+    <p class="fineprint reveal"><span data-i18n="t744">メール：</span><a class="ai-link" href="mailto:otak@myu.ac.jp">otak@myu.ac.jp</a></p>
   </div>
 </section>
 </main>
@@ -143,8 +141,9 @@
 </footer>
 <button class="back-to-top" id="backToTop" type="button" aria-label="ページの先頭へ戻る"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
 </div>
-<script src="/js/i18n.js?v=b7fa05d2"></script>
-<script src="/js/daily.js?v=b7fa05d2"></script>
-<script src="/js/site.js?v=b7fa05d2"></script>
+<script src="/js/i18n.js?v=882ccdd2"></script>
+<script src="/js/daily.js?v=882ccdd2"></script>
+<script src="/js/site.js?v=882ccdd2"></script>
+<script src="/js/line.js?v=882ccdd2"></script>
 </body>
 </html>
