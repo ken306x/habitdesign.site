@@ -126,7 +126,8 @@ window.LAB_DATA = {
       account: "太田賢｜習慣化デザイン",
     },
     /* メンバー一覧ページ（/ohtalab/members.html）。
-       卒業生は卒業論文・予稿集の確定タイトル、現4年は検討中のため領域キーワードのみ。 */
+       卒業生は卒業論文・予稿集の確定タイトル、現4年（current）は最新の予稿のタイトル、
+       3年（upcoming）は氏名のみで「テーマ検討中」。 */
     membersPage: {
       num: "04",
       kicker: "Members",
@@ -137,20 +138,35 @@ window.LAB_DATA = {
       grads: [
         { name: "舛井 道晴", role: "博士後期課程", theme: "地域の健康と食習慣を支援するプラットフォームの構築" },
       ],
+      upcomingLabel: "これから卒業研究に取り組む学生（3年）",
       currentLabel: "卒業研究に取り組み中（4年）",
-      currentNote: "テーマは検討中のため、取り組んでいる領域を示しています。確定した論文タイトルは卒業後に掲載します。",
+      currentNote: "予稿のタイトルを掲載しています。卒業論文のタイトルは変わることがあるため、確定したものを卒業後に掲載します。",
       alumniLabel: "卒業研究アーカイブ",
       themeLabel: "テーマ",
       cohorts: [
         {
+          year: "2026", upcoming: true,
+          label: "2026年度配属（3年）",
+          people: [
+            { name: "上原 央子", theme: "テーマ検討中" },
+            { name: "加藤 温", theme: "テーマ検討中" },
+            { name: "小竹 心姫", theme: "テーマ検討中" },
+            { name: "鈴木 彩花", theme: "テーマ検討中" },
+            { name: "髙橋 拳得", theme: "テーマ検討中" },
+            { name: "早坂 有結", theme: "テーマ検討中" },
+            { name: "原 宏志郎", theme: "テーマ検討中" },
+            { name: "細川 優介", theme: "テーマ検討中" },
+          ],
+        },
+        {
           year: "2025", photo: "members-2025.jpg", current: true,
           label: "2025年度配属（4年）",
           people: [
-            { name: "有馬 千晴", theme: "スマホ使用の抑制と集中支援" },
-            { name: "大川 朋華", theme: "先延ばしの改善" },
-            { name: "佐々木 大悟", theme: "生成AI × メンタルヘルスの習慣化" },
-            { name: "田畑 響", theme: "習慣づくりのアドバイス提示" },
-            { name: "矢吹 尭弘", theme: "地域回遊とまちの魅力の発見" },
+            { name: "有馬 千晴", theme: "音声フィードバックによるスマホ利用抑制と集中支援システム ―自律支援的口調と統制的口調の比較―" },
+            { name: "大川 朋華", theme: "先延ばしの原因に応じたアドバイスを提供するタスク管理アプリケーションの開発" },
+            { name: "佐々木 大悟", theme: "選択肢提示型ジャーナリング支援アプリの開発と評価 ―書きやすさと内省の深さの検証―" },
+            { name: "田畑 響", theme: "生活空間での自己アバター実演による習慣化アドバイス提示手法 ―快適な目覚めを対象として―" },
+            { name: "矢吹 尭弘", theme: "実在する街の360度映像を用いた足踏み型擬似散歩システムの開発と運動体験評価" },
           ],
         },
         {
@@ -451,20 +467,35 @@ window.LAB_DATA = {
       grads: [
         { name: "Michiharu Masui", role: "Ph.D. student", theme: "Building a platform to support community health and eating habits" },
       ],
+      upcomingLabel: "Preparing for their theses (3rd year)",
       currentLabel: "Working on their theses (4th year)",
-      currentNote: "Topics are still being decided, so the areas they are working on are shown. Final thesis titles will be listed after graduation.",
+      currentNote: "Titles are from their extended abstracts and may change. Final thesis titles will be listed after graduation.",
       alumniLabel: "Thesis archive",
       themeLabel: "Topic",
       cohorts: [
         {
+          year: "2026", upcoming: true,
+          label: "2026 cohort (3rd year)",
+          people: [
+            { name: "Hiroko Uehara", theme: "Topic to be decided" },
+            { name: "Nodoka Kato", theme: "Topic to be decided" },
+            { name: "Kokomi Kotake", theme: "Topic to be decided" },
+            { name: "Ayaka Suzuki", theme: "Topic to be decided" },
+            { name: "Gentoku Takahashi", theme: "Topic to be decided" },
+            { name: "Ayu Hayasaka", theme: "Topic to be decided" },
+            { name: "Koshiro Hara", theme: "Topic to be decided" },
+            { name: "Yusuke Hosokawa", theme: "Topic to be decided" },
+          ],
+        },
+        {
           year: "2025", photo: "members-2025.jpg", current: true,
           label: "2025 cohort (4th year)",
           people: [
-            { name: "Chiharu Arima", theme: "Curbing smartphone use and supporting focus" },
-            { name: "Tomoka Okawa", theme: "Overcoming procrastination" },
-            { name: "Daigo Sasaki", theme: "Generative AI × mental-health habits" },
-            { name: "Hibiki Tabata", theme: "How habit-building advice is presented" },
-            { name: "Takahiro Yabuki", theme: "Neighborhood exploration and discovering local appeal" },
+            { name: "Chiharu Arima", theme: "A voice-feedback system for curbing smartphone use and supporting focus: comparing autonomy-supportive and controlling tones" },
+            { name: "Tomoka Okawa", theme: "A task-management app that gives advice based on the causes of procrastination" },
+            { name: "Daigo Sasaki", theme: "Development and evaluation of a choice-based journaling support app: examining ease of writing and depth of reflection" },
+            { name: "Hibiki Tabata", theme: "Presenting habit-building advice through self-avatar demonstrations in living spaces: the case of waking up comfortably" },
+            { name: "Takahiro Yabuki", theme: "A step-in-place virtual walking system using 360-degree video of real towns, and an evaluation of the exercise experience" },
           ],
         },
         {
