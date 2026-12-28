@@ -1132,6 +1132,9 @@ function methodIcon(i) {
 
 /* cross-links between the science / books / apps pages */
 function resourceLinks(current) {
+  return `<section class="section"><div class="wrap">${resourceLinksInner(current)}</div></section>`;
+}
+function resourceLinksInner(current) {
   const all = [
     { key: "science", href: "/science.html", t: "習慣化の科学と技術", tEn: "Science & methods", d: "なぜ続くのか、どう続けるか。理論と続けるための手法。", dEn: "Why habits work and how to keep them — theory and methods." },
     { key: "books", href: "/books.html", t: "習慣化の本", tEn: "Books", d: "テーマ別に選んだ、習慣化に役立つ書籍。", dEn: "Curated books on habits, by theme." },
@@ -1139,7 +1142,7 @@ function resourceLinks(current) {
   ].filter((x) => x.key !== current);
   const label = field("あわせて見る", "Explore more");
   const cards = all.map((x) => { const t = fieldJ(x.t, x.tEn), d = fieldJ(x.d, x.dEn); return `<a class="res-next-card reveal" href="${x.href}"><div><h3${t.attr}>${t.v}</h3><p${d.attr}>${d.v}</p></div><span class="res-next-go" aria-hidden="true">→</span></a>`; }).join("");
-  return `<section class="section"><div class="wrap"><div class="block-label"${label.attr}>${label.v}</div><div class="res-next">${cards}</div></div></section>`;
+  return `<div class="block-label"${label.attr}>${label.v}</div><div class="res-next">${cards}</div>`;
 }
 
 /* 続けるための手法 — named, practical methods */
@@ -1311,7 +1314,7 @@ function myplus10PageBody() {
   const back = field("← 習慣化デザインラボ", "← Habit Design Lab");
   const kicker = field("My Plus 10", "My Plus 10");
   const title = fieldJ("#マイプラス10", "#MyPlus10");
-  const lead = fieldJ("「今より10分多く動く」から始める、歩く習慣づくり。厚生労働省の＋10（プラス・テン）をベースに、無理なく続けるコツを紹介します。", "Build a walking habit by simply moving “10 minutes more” — based on Japan's MHLW “+10” guidance.");
+  const lead = fieldJ("今より10分多く動くことから、歩く習慣をつくるページです。きっかけと行動を選ぶと、自分のプランを作れます。", "Build a walking habit by simply moving “10 minutes more.” Choose a cue and an action to make your own plan.");
 
   // ＋10 + benefits
   const whatLabel = field("＋10（プラス・テン）とは", "What is “+10”?");
@@ -1323,16 +1326,16 @@ function myplus10PageBody() {
   // 5 steps (walking-specific)
   const stepsLabel = field("はじめかた（5ステップ）", "How to start (5 steps)");
   const steps = [
-    ["プラン例から広げる", "Get ideas", "IF-THENの具体例から、自分に合う形を見つける。", "Find what fits you from IF-THEN examples."],
-    ["目標とプランを決める", "Set a plan", "期限（30日・年末など）を決め、生活に合うプランに。", "Set a deadline and a plan that fits your life."],
-    ["見える所に貼る", "Make it visible", "手帳・冷蔵庫・スマホ壁紙・リマインダーに。", "On your planner, fridge, phone wallpaper or reminders."],
-    ["実行する", "Do it", "1分でもOK。かんたん/きほん/やるきの3段階で。", "Even 1 minute counts — use easy / basic / ambitious tiers."],
-    ["振り返る", "Reflect", "週末に確認。楽しめているか、時間帯は合っているか。", "Review weekly — is it enjoyable? Is the timing right?"],
+    ["プラン例から広げる", "Get ideas", "「〜したら、〜する」というIF-⁠THENの例を見て、自分に合う形を見つけます。", "Find what fits you from IF-⁠THEN examples."],
+    ["目標とプランを決める", "Set a plan", "30日や年末などの期限を決め、生活に合うプランにします。", "Set a deadline and a plan that fits your life."],
+    ["見える所に貼る", "Make it visible", "手帳や冷蔵庫に貼ったり、スマホの壁紙やリマインダーに入れたりします。", "On your planner, fridge, phone wallpaper or reminders."],
+    ["実行する", "Do it", "1分だけでもかまいません。3段階のプランから、その日に合うものを選びます。", "Even 1 minute counts. Pick whichever of the three tiers suits the day."],
+    ["振り返る", "Reflect", "週末に、楽しめているか、時間帯が合っているかを確認します。", "Review weekly — is it enjoyable? Is the timing right?"],
   ];
-  const stepHtml = steps.map((s, i) => { const t = fieldJ(s[0], s[1]), d = fieldJ(s[2], s[3]); return `<div class="step-card reveal"><span class="step-n">${i + 1}</span><h4${t.attr}>${t.v}</h4><p${d.attr}>${d.v}</p></div>`; }).join("");
+  const stepHtml = steps.map((s, i) => { const t = fieldJ(s[0], s[1]), d = fieldJ(s[2], s[3]); return `<li><span class="step-n" aria-hidden="true">${i + 1}</span><div><h4${t.attr}>${t.v}</h4><p${d.attr}>${d.v}</p></div></li>`; }).join("");
 
   // IF-THEN examples
-  const ifLabel = field("IF-THEN プラン例", "IF-THEN plan examples");
+  const ifLabel = field("プラン例を10個見る", "See 10 example plans");
   const ifThen = [
     "朝に顔を洗ったら、10分公園ウォーキングに出かける",
     "建物内を移動する時は、エレベーターより階段を選ぶ",
@@ -1363,11 +1366,11 @@ function myplus10PageBody() {
   const planLabel = field("3段階のプランで続けやすく", "Three tiers to keep going");
   const tierIcon = (n) => { const bars = [[5, 14, 6], [11, 10, 10], [17, 6, 14]].map((b, k) => `<rect x="${b[0]}" y="${b[1]}" width="4" height="${b[2]}" rx="1.2" fill="currentColor"${k < n ? "" : ' opacity="0.28"'}/>`).join(""); return `<svg viewBox="0 0 24 24" aria-hidden="true">${bars}</svg>`; };
   const plans = [
-    ["かんたんプラン", "Easy", "やる気が出ない・時間がない日に。例：家の周りを5分。", "For low-energy days. e.g. 5 min around the house.", 1],
-    ["きほんプラン", "Basic", "毎日続けられるレベル。例：10分ウォーキング。", "Your daily baseline. e.g. a 10-min walk.", 2],
-    ["やるきプラン", "Ambitious", "余裕がある日に。例：20分＋階段。", "For days with extra energy. e.g. 20 min + stairs.", 3],
+    ["かんたんプラン", "Easy", "やる気が出ない日や時間がない日は、家の周りを5分歩きます。", "On low-energy or busy days, walk 5 min around the house.", 1],
+    ["きほんプラン", "Basic", "毎日続けられる量として、10分歩きます。", "As your daily baseline, take a 10-min walk.", 2],
+    ["やるきプラン", "Ambitious", "余裕がある日は、20分歩いて階段も使います。", "On days with extra energy, walk 20 min and take the stairs.", 3],
   ];
-  const planCards = plans.map((p) => { const t = fieldJ(p[0], p[1]), d = fieldJ(p[2], p[3]); return `<div class="method-card reveal"><span class="method-ic" aria-hidden="true">${tierIcon(p[4])}</span><h3${t.attr}>${t.v}</h3><p${d.attr}>${d.v}</p></div>`; }).join("");
+  const planCards = plans.map((p) => { const t = fieldJ(p[0], p[1]), d = fieldJ(p[2], p[3]); return `<li><span class="method-ic" aria-hidden="true">${tierIcon(p[4])}</span><div><h4${t.attr}>${t.v}</h4><p${d.attr}>${d.v}</p></div></li>`; }).join("");
 
   // fun ideas
   const funLabel = field("楽しく続けるアイデア", "Make it fun");
@@ -1378,7 +1381,7 @@ function myplus10PageBody() {
     ["ごほうび", "Reward", "カフェやデザートでごほうび", "Treat yourself with a café or dessert", SV(`<rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M12 8v12"/><path d="M19 12v6.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 18.5V12"/><path d="M12 8S10.5 3.5 8 4.2 7 8 7 8z"/><path d="M12 8s1.5-4.5 4-3.8S17 8 17 8z"/>`)],
     ["写真", "Photos", "花や鳥、空の写真を撮る", "Snap photos of flowers, birds, the sky", SV(`<path d="M14.5 5h-5L7.5 7.5h-3A1.5 1.5 0 0 0 3 9v9a1.5 1.5 0 0 0 1.5 1.5h15A1.5 1.5 0 0 0 21 18V9a1.5 1.5 0 0 0-1.5-1.5h-3z"/><circle cx="12" cy="13" r="3.2"/>`)],
   ];
-  const funCards = fun.map((f) => { const t = field(f[0], f[1]), d = fieldJ(f[2], f[3]); return `<div class="fun-card reveal"><span class="method-ic" aria-hidden="true">${f[4]}</span><span class="fun-t"${t.attr}>${t.v}</span><span class="fun-d"${d.attr}>${d.v}</span></div>`; }).join("");
+  const funCards = fun.map((f) => { const t = field(f[0], f[1]), d = fieldJ(f[2], f[3]); return `<div class="fun-card"><span class="method-ic" aria-hidden="true">${f[4]}</span><div><span class="fun-t"${t.attr}>${t.v}</span><span class="fun-d"${d.attr}>${d.v}</span></div></div>`; }).join("");
 
   // references
   const refLabel = field("参考文献", "References");
@@ -1395,22 +1398,12 @@ function myplus10PageBody() {
     : `<li>${esc(r[0])}</li>`).join("");
 
   // photo hero
-  const heroCta = field("今日も＋10する →", "Do my +10 today →");
+  const heroCta = field("自分のプランをつくる →", "Make my plan →");
   const nextTip = field("次のヒント →", "Next tip →");
 
-  // 「今日の＋10」streak tracker
-  const trkLabel = field("今日の＋10", "Today's +10");
-  const trkLead = fieldJ("「できた」を1日1回タップするだけ。7日間の連続記録が、続けるはずみになります。", "Just tap “done” once a day. A 7-day streak gives you momentum to keep going.");
-  const trkBtn = field("今日、＋10できた！", "I did my +10 today!");
-  const trkDone = field("今日はクリア！おつかれさまでした", "Done for today — nice work!");
-  const trkNote = field("記録はこの端末にのみ保存されます（サーバー送信なし）", "Saved only on this device — nothing is sent to a server.");
-  const dayLabels = ["月", "火", "水", "木", "金", "土", "日"];
-  const dayLabelsEn = ["M", "T", "W", "T", "F", "S", "S"];
-  const trkCells = dayLabels.map((d, i) => `<div class="trk-cell"><span class="trk-dot" data-i="${i}" aria-hidden="true"></span><span class="trk-day" data-i-ja="${d}" data-i-en="${dayLabelsEn[i]}">${d}</span></div>`).join("");
-
   // IF-THEN plan builder
-  const bldLabel = field("自分のIF-THENプランをつくる", "Build your own IF-THEN plan");
-  const bldLead = fieldJ("「いつ・どこで」と「何をするか」を組み合わせるだけ。具体的に決めるほど、行動に移りやすくなります（実行意図）。", "Pair a “when / where” with a “what to do.” The more specific, the easier to act — that's an implementation intention.");
+  const bldLabel = field("自分のIF-⁠THENプランをつくる", "Build your own IF-THEN plan");
+  const bldLead = fieldJ("「いつ・どこで」と「何をするか」を選んで組み合わせます。具体的に決めておくと、行動に移りやすくなります。この決め方を「実行意図」といいます。", "Pair a “when / where” with a “what to do.” The more specific, the easier to act — that's an implementation intention.");
   const cueOpts = [
     ["朝、顔を洗ったら", "After washing my face in the morning"],
     ["昼休みになったら", "When my lunch break starts"],
@@ -1448,14 +1441,16 @@ function myplus10PageBody() {
       <div class="sec-eyebrow"><span class="sec-num">04</span><span class="sec-kicker"${kicker.attr}>${kicker.v}</span></div>
       <h1 class="myp-hero-h"${title.attr}>${title.v}</h1>
       <p class="myp-hero-lead"${lead.attr}>${lead.v}</p>
-      <div class="hero-cta"><a class="btn btn-accent" href="#tracker"${heroCta.attr}>${heroCta.v}</a></div>
+      <div class="hero-cta"><a class="btn btn-accent" href="#plan"${heroCta.attr}>${heroCta.v}</a></div>
     </div>
   </section>
-  <section class="section"><div class="wrap myp-grid">
+  <section class="section myp-sec"><div class="wrap myp-grid">
     <div class="myp-what">
-      <div class="block-label"${whatLabel.attr}>${whatLabel.v}</div>
+      <h2 class="myp-h"${whatLabel.attr}>${whatLabel.v}</h2>
       <p class="sci-body"${whatBody.attr}>${whatBody.v}</p>
-      <div class="sci-tags" style="margin-top:1rem">${benefitChips}</div>
+      <div class="sci-tags">${benefitChips}</div>
+      <h3 class="myp-h3"${planLabel.attr}>${planLabel.v}</h3>
+      <ul class="myp-rows">${planCards}</ul>
     </div>
     <div class="today-card walk-tip">
       <div class="block-label"${tipLabel.attr}>${tipLabel.v}</div>
@@ -1463,48 +1458,33 @@ function myplus10PageBody() {
       <button type="button" id="walkTipNext" class="tip-next"${nextTip.attr}>${nextTip.v}</button>
     </div>
   </div></section>
-  <section id="tracker" class="section section-alt"><div class="wrap wrap-narrow">
-    <div class="block-label"${trkLabel.attr}>${trkLabel.v}</div>
-    <p class="sec-lead"${trkLead.attr}>${trkLead.v}</p>
-    <div class="trk-card">
-      <div class="trk-week" id="trkWeek">${trkCells}</div>
-      <p class="trk-streak" id="trkStreak" aria-live="polite"></p>
-      <button type="button" id="trkBtn" class="btn btn-accent trk-btn" data-ja-do="${esc(trkBtn.v)}" data-en-do="${esc("I did my +10 today!")}" data-ja-done="${esc(trkDone.v)}" data-en-done="${esc("Done for today — nice work!")}"${trkBtn.attr}>${trkBtn.v}</button>
-      <p class="trk-note"${trkNote.attr}>${trkNote.v}</p>
-    </div>
-  </div></section>
-  <section class="section"><div class="wrap">
-    <div class="block-label"${stepsLabel.attr}>${stepsLabel.v}</div>
-    <div class="step-cards">${stepHtml}</div>
-  </div></section>
-  <section class="section section-alt"><div class="wrap">
-    <div class="block-label"${ifLabel.attr}>${ifLabel.v}</div>
-    <ul class="ifthen-list">${ifItems}</ul>
-    <div class="block-label" style="margin-top:2.8rem"${bldLabel.attr}>${bldLabel.v}</div>
+  <section id="plan" class="section section-alt myp-sec"><div class="wrap">
+    <h2 class="myp-h"${bldLabel.attr}>${bldLabel.v}</h2>
     <p class="sec-lead"${bldLead.attr}>${bldLead.v}</p>
-    <div class="bld-card">
-      <div class="bld-row">
-        <label class="bld-field"><span class="bld-tag"${bldCue.attr}>${bldCue.v}</span>
-          <select id="bldCue" class="bld-select">${cueOptHtml}</select></label>
-        <span class="bld-conj" data-ja="→" data-en="→">→</span>
-        <label class="bld-field"><span class="bld-tag"${bldAct.attr}>${bldAct.v}</span>
-          <select id="bldAct" class="bld-select">${actOptHtml}</select></label>
+    <div class="myp-plan">
+      <div class="bld-card">
+        <div class="bld-row">
+          <label class="bld-field"><span class="bld-tag"${bldCue.attr}>${bldCue.v}</span>
+            <select id="bldCue" class="bld-select">${cueOptHtml}</select></label>
+          <label class="bld-field"><span class="bld-tag"${bldAct.attr}>${bldAct.v}</span>
+            <select id="bldAct" class="bld-select">${actOptHtml}</select></label>
+        </div>
+        <p class="bld-out" id="bldOut" aria-live="polite"></p>
+        <button type="button" id="bldCopy" class="btn btn-ghost bld-copy" data-ja="${esc(bldCopy.v)}" data-en="${esc("Copy plan")}" data-ja-done="コピーしました" data-en-done="Copied"${bldCopy.attr}>${bldCopy.v}</button>
+        <details class="myp-more"><summary><span${ifLabel.attr}>${ifLabel.v}</span></summary><ul class="ifthen-list">${ifItems}</ul></details>
       </div>
-      <p class="bld-out" id="bldOut" aria-live="polite"></p>
-      <button type="button" id="bldCopy" class="btn btn-ghost bld-copy" data-ja="${esc(bldCopy.v)}" data-en="${esc("Copy plan")}" data-ja-done="コピーしました" data-en-done="Copied"${bldCopy.attr}>${bldCopy.v}</button>
+      <div class="myp-steps">
+        <h3 class="myp-h3"${stepsLabel.attr}>${stepsLabel.v}</h3>
+        <ol class="myp-rows">${stepHtml}</ol>
+      </div>
     </div>
-    <div class="block-label" style="margin-top:2.8rem"${planLabel.attr}>${planLabel.v}</div>
-    <div class="method-grid">${planCards}</div>
   </div></section>
-  <section class="section"><div class="wrap">
-    <div class="block-label"${funLabel.attr}>${funLabel.v}</div>
+  <section class="section myp-sec"><div class="wrap">
+    <h2 class="myp-h"${funLabel.attr}>${funLabel.v}</h2>
     <div class="fun-grid">${funCards}</div>
-  </div></section>
-  <section class="section"><div class="wrap wrap-narrow">
-    <div class="block-label"${refLabel.attr}>${refLabel.v}</div>
-    <ul class="ref-list">${refItems}</ul>
-  </div></section>
-  ${resourceLinks("")}`;
+    ${resourceLinksInner("")}
+    <details class="myp-more"><summary><span${refLabel.attr}>${refLabel.v}</span></summary><ul class="ref-list">${refItems}</ul></details>
+  </div></section>`;
 }
 
 /* speaking themes with icons — shared by work-with-us and profile */
@@ -1776,7 +1756,7 @@ function caseWalkingAppPageBody() {
   <section class="section section-alt"><div class="wrap wrap-narrow">
     <div class="block-label"${impLabel.attr}>${impLabel.v}</div>
     <p class="sci-body" style="margin-top:.8rem"${impBody.attr}>${impBody.v}</p>
-    <div class="hero-cta" style="margin-top:1.2rem"><a class="btn btn-accent" href="/myplus10.html#tracker"${impBtn.attr}>${impBtn.v}</a></div>
+    <div class="hero-cta" style="margin-top:1.2rem"><a class="btn btn-accent" href="/myplus10.html#plan"${impBtn.attr}>${impBtn.v}</a></div>
   </div></section>
   <section class="section"><div class="wrap wrap-narrow">
     <div class="block-label">参考文献</div>
@@ -2202,7 +2182,7 @@ function columnArticleBody(a) {
   <section class="section"><div class="wrap wrap-narrow col-body">${paras}
     <div class="more-row reveal" style="margin-top:2rem;display:flex;flex-wrap:wrap;gap:1rem 1.6rem">
       ${noteHtml}
-      <a class="more-link" href="/myplus10.html#tracker"${tryLabel.attr}>${tryLabel.v}</a>
+      <a class="more-link" href="/myplus10.html#plan"${tryLabel.attr}>${tryLabel.v}</a>
       <a class="more-link" href="/science.html"${sciLabel.attr}>${sciLabel.v}</a>
     </div>
   </div></section>`;
@@ -2490,7 +2470,7 @@ const appsPage = page({
 });
 const myplus10Page = page({
   title: "#マイプラス10 — 歩く習慣づくり｜習慣化デザインラボ",
-  desc: "「今より10分多く動く」から始める歩く習慣づくり。厚生労働省の＋10をベースに、はじめ方の5ステップ、IF-THENプラン例、3段階プラン、楽しく続けるアイデア、今日のウォーキングのヒントを紹介します。",
+  desc: "「今より10分多く動く」から始める歩く習慣づくり。厚生労働省の＋10をベースに、IF-THENプランを自分でつくるコーナー、はじめ方の5ステップ、3段階プラン、楽しく続けるアイデア、今日のウォーキングのヒントを紹介します。",
   canonical: "https://habitdesign.site/myplus10.html",
   ogImage: "https://habitdesign.site/assets/hero-walk.jpg",
   navHtml: hubNav(), footerHtml: hubFooter(),
