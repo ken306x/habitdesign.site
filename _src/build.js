@@ -1459,7 +1459,7 @@ function myplus10PageBody() {
     </div>
     <div class="today-card walk-tip">
       <div class="block-label"${tipLabel.attr}>${tipLabel.v}</div>
-      <p id="walkTip" class="walk-tip-text"></p>
+      <div id="walkTip" class="walk-tip-text" lang="ja"></div>
       <button type="button" id="walkTipNext" class="tip-next"${nextTip.attr}>${nextTip.v}</button>
     </div>
   </div></section>

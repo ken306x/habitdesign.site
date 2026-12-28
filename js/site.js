@@ -107,7 +107,40 @@
     var wnow = new Date();
     var wstart = new Date(wnow.getFullYear(), 0, 1);
     var tipIx = Math.floor((wnow - wstart) / 86400000) % tips.length;
-    var showTip = function () { walkTip.textContent = tips[tipIx % tips.length]; };
+    var tipEl = function (tag, cls, text) {
+      var el = document.createElement(tag);
+      if (cls) el.className = cls;
+      if (text) el.textContent = text;
+      return el;
+    };
+    // "・🪥 きっかけ→行動" → icon / cue / action (icon and arrow are optional)
+    var tipItem = function (text) {
+      var li = tipEl("li"), sp = text.indexOf(" ");
+      if (sp > 0) li.appendChild(tipEl("span", "tip-ic", text.slice(0, sp))).setAttribute("aria-hidden", "true");
+      var body = li.appendChild(tipEl("span", "tip-body")), parts = text.slice(sp + 1).split("→");
+      body.appendChild(tipEl("span", "", parts[0]));
+      if (parts[1]) body.appendChild(tipEl("span", "tip-act", "→ " + parts[1]));
+      return li;
+    };
+    // line markup is documented above walkTips in _src/daily.js
+    var showTip = function () {
+      var lines = tips[tipIx % tips.length].split("\n"), list = null;
+      walkTip.textContent = "";
+      lines.forEach(function (line, i) {
+        var mark = line.charAt(0);
+        if (mark === "・") {
+          if (!list) list = walkTip.appendChild(tipEl("ul", "tip-list"));
+          list.appendChild(tipItem(line.slice(1)));
+          return;
+        }
+        list = null;
+        if (mark === "■") walkTip.appendChild(tipEl("p", "tip-head", line.slice(1)));
+        else if (mark === "#") {
+          var tags = walkTip.appendChild(tipEl("p", "tip-tags"));
+          line.split(" ").forEach(function (t) { tags.appendChild(tipEl("span", "", t)); });
+        } else walkTip.appendChild(tipEl("p", i === 0 ? "tip-lead" : "", line));
+      });
+    };
     showTip();
     var tipNext = document.getElementById("walkTipNext");
     if (tipNext) tipNext.addEventListener("click", function () {
