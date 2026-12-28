@@ -429,7 +429,7 @@ function members() {
 
 /* ---- MEMBERS PAGE (/ohtalab/members.html) ----------------------------
    配属生の氏名と卒業研究テーマの一覧。正準ソースは data.js の membersPage。
-   現4年はテーマ検討中のため領域キーワードのみを出す（current: true）。 */
+   現4年（current: true）は予稿のタイトル、3年（upcoming: true）は氏名と「テーマ検討中」を出す。 */
 function roster(people, enPeople) {
   return people.map((p, i) => {
     const ep = enPeople[i];
@@ -455,31 +455,40 @@ function membersPageBody() {
   const grads = roster(m.grads, e.grads);
   const current = m.cohorts.find((c) => c.current);
   const enCurrent = e.cohorts.find((c) => c.current);
-  const alumni = m.cohorts.filter((c) => !c.current);
+  const upcoming = m.cohorts.find((c) => c.upcoming);
+  const enUpcoming = e.cohorts.find((c) => c.upcoming);
+  const isAlumni = (c) => !c.current && !c.upcoming;
+  const alumni = m.cohorts.filter(isAlumni);
+  const enAlumni = e.cohorts.filter(isAlumni);
 
   const cohortBlock = (c, ec) => {
     const label = field(c.label, ec.label);
+    const photo = c.photo ? `<img class="roster-photo" src="/assets/${c.photo}?v=${ASSET_VER}" alt="${esc(c.label)}" loading="lazy">` : "";
     return `<div class="roster-cohort reveal">
       <div class="roster-head">
         <h3 class="roster-year"${label.attr}>${label.v}</h3>
-        <img class="roster-photo" src="/assets/${c.photo}?v=${ASSET_VER}" alt="${esc(c.label)}" loading="lazy">
+        ${photo}
       </div>
       <ul class="roster">${roster(c.people, ec.people)}</ul>
     </div>`;
   };
   const currentLabel = field(m.currentLabel, e.currentLabel);
+  const upcomingLabel = field(m.upcomingLabel, e.upcomingLabel);
 
   return `<section class="section" style="padding-top:2rem">
   <div class="wrap">
     <div class="block-label"${gradLabel.attr}>${gradLabel.v}</div>
     <ul class="roster">${grads}</ul>
 
+    <div class="block-label"${upcomingLabel.attr}>${upcomingLabel.v}</div>
+    ${cohortBlock(upcoming, enUpcoming)}
+
     <div class="block-label"${currentLabel.attr}>${currentLabel.v}</div>
     <p class="roster-note"${currentNote.attr}>${currentNote.v}</p>
     ${cohortBlock(current, enCurrent)}
 
     <div class="block-label"${alumniLabel.attr}>${alumniLabel.v}</div>
-    ${alumni.map((c, i) => cohortBlock(c, e.cohorts.filter((x) => !x.current)[i])).join("\n")}
+    ${alumni.map((c, i) => cohortBlock(c, enAlumni[i])).join("\n")}
 
     <div class="more-row" style="margin-top:2.4rem">
       <span${joinLead.attr}>${joinLead.v}</span>
