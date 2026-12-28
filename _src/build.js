@@ -2001,7 +2001,8 @@ function caseHabitBusinessPageBody() {
   const rLabel = field("成果", "Results");
   const rBody = fieldJ("関連研究「地域の運動・健康増進事例を活用した習慣化事業支援システム」は、情報処理学会DICOMO2025シンポジウムで優秀論文賞を受賞しました。", "The related study, “A habit-program support system using regional health-promotion cases,” won the Best Paper Award at the IPSJ DICOMO 2025 Symposium.");
   // peer-reviewed publication
-  const pubLabel = field("関連論文", "Publication");
+  const pubLabel = field("関連論文", "Publications");
+  const pubNewBody = fieldJ("太田 賢「地域の健康増進事例を活用した習慣化事業支援システム構築のための LLM 情報抽出・検証手法」情報処理学会論文誌コンシューマ・デバイス＆システム（CDS）, 16(3), pp.1–10, 2026年11月（推薦研究論文）.", "Ken Ohta, “LLM-based Information Extraction and Verification Method for a Habit Project Support System Using Health Promotion Cases,” IPSJ TCDS, 16(3), pp.1–10, Nov. 2026 (Recommended Paper).");
   const pubBody = fieldJ("太田 賢「大規模言語モデルを用いた健康習慣化事業の事例データ管理フレームワークの構築」情報処理学会論文誌, 67(1), pp.2–11, 2026年1月.", "Ken Ohta, “An LLM-based case-data management framework for health-habit programs,” IPSJ Journal, 67(1), pp.2–11, Jan. 2026.");
   const pubLink = field("論文情報を見る（researchmap）→", "View the paper (researchmap) →");
   // funding (JSPS KAKENHI)
@@ -2044,6 +2045,7 @@ function caseHabitBusinessPageBody() {
     <div class="block-label"${rLabel.attr}>${rLabel.v}</div>
     <p class="sci-body" style="margin-top:.8rem"${rBody.attr}>${rBody.v}</p>
     <div class="block-label" style="margin-top:2.4rem"${pubLabel.attr}>${pubLabel.v}</div>
+    <p class="sci-body" style="margin-top:.8rem"${pubNewBody.attr}>${pubNewBody.v}</p>
     <p class="sci-body" style="margin-top:.8rem"${pubBody.attr}>${pubBody.v}</p>
     <div class="more-row reveal" style="margin-top:.6rem"><a class="more-link" href="https://researchmap.jp/kenohta/published_papers/52129220" target="_blank" rel="noopener"${pubLink.attr}>${pubLink.v}</a></div>
     <div class="block-label" style="margin-top:2.4rem"${fundLabel.attr}>${fundLabel.v}</div>
