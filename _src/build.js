@@ -132,6 +132,7 @@ const NOTE_URL = "https://note.com/ohta_ken";
 const FOOTER_NAV = [
   { key: "fnhLearn", ja: "習慣化を知る", en: "Learn", links: [
     { href: "/science.html", key: "fnScience", ja: "習慣化の科学", en: "The Science" },
+    { href: "/why.html", key: "fnWhy", ja: "続かない理由", en: "Why habits do not last" },
     { href: "/books.html", key: "fnBooks", ja: "習慣化の本", en: "Books" },
     { href: "/apps.html", key: "fnApps", ja: "習慣化アプリ", en: "Apps" },
     { href: "/column.html", key: "fnColumn", ja: "コラム", en: "Column" },
@@ -807,14 +808,14 @@ function admissionsBody() {
 function hubNav(onHub = false) {
   const brandName = field("習慣化デザインラボ", "Habit Design Lab");
   const items = [
-    { id: "about", ja: "習慣化デザインとは", en: "What it is" },
-    { id: "science", ja: "科学と技術", en: "Science" },
+    { href: "/science.html", ja: "習慣化の科学", en: "Science" },
+    { href: "/why.html", ja: "続かない理由", en: "Why habits fail" },
     { id: "activities", ja: "活動", en: "Activities" },
     { id: "news", ja: "ニュース", en: "News" },
     { id: "contact", ja: "依頼・連携", en: "Work with us" },
   ];
   // on the hub, in-page anchors with scroll-spy; on sub-pages, jump back to the hub section
-  const links = items.map((it) => { const l = field(it.ja, it.en); const href = onHub ? `#${it.id}` : `/#${it.id}`; const spy = onHub ? ` data-spy="${it.id}"` : ""; return `<a class="nav-link" href="${href}"${l.attr}${spy}>${l.v}</a>`; }).join("");
+  const links = items.map((it) => { const l = field(it.ja, it.en); const href = it.href || (onHub ? `#${it.id}` : `/#${it.id}`); const spy = onHub && it.id ? ` data-spy="${it.id}"` : ""; return `<a class="nav-link" href="${href}"${l.attr}${spy}>${l.v}</a>`; }).join("");
   const labLink = field("研究室", "Ohta Lab");
   const labCta = field("依頼・連携のご相談", "Work with us");
   const ctaHref = onHub ? "#contact" : "/#contact";
@@ -832,7 +833,7 @@ function hubNav(onHub = false) {
 </header>`;
 }
 
-function hubFooter() {
+function hubFooter(sitemap = true) {
   const brandName = field("習慣化デザインラボ", "Habit Design Lab");
   const uni = field("宮城大学 事業構想学群 太田賢研究室", "Ohta Lab, School of Project Design, Miyagi University");
   const cp = field("© 2026 習慣化デザインラボ（宮城大学 太田賢研究室）", "© 2026 Habit Design Lab / Ohta Lab, Miyagi University");
@@ -841,7 +842,7 @@ function hubFooter() {
   const colLink = field("コラム", "Column");
   return `<footer class="footer footer-block">
   <div class="wrap">
-    ${footerNav()}
+    ${sitemap ? footerNav() : ""}
     <div class="footer-in">
     <div class="footer-brand">${LABMARK(28)}<div><div class="f-lab"${brandName.attr}>${brandName.v}</div><div class="f-uni"${uni.attr}>${uni.v}</div></div></div>
     <div class="footer-meta"><div${cp.attr}>${cp.v}</div><div class="footer-links"><a class="more-link" href="/column.html"${colLink.attr}>${colLink.v}</a><a class="more-link" href="/ohtalab/"${labLink.attr}>${labLink.v}</a><a class="more-link" href="/privacy.html"${privLink.attr}>${privLink.v}</a></div></div>
@@ -850,9 +851,10 @@ function hubFooter() {
 </footer>`;
 }
 
-/* top story — one line that changes shape over 8 screens. Drawing and dragging live in js/line.js.
+/* one line that changes shape screen by screen. Drawing and dragging live in js/line.js.
+   LINE_SCENES keys are the shape numbers in line.js; a page picks the ones it needs, in order.
    Each .ln-s must keep exactly two children (heading, bottom block): line.js puts the drawing between them. */
-function hubLine() {
+function lineStory(order) {
   const el = (tag, ja, en, attrs = "") => { const f = field(ja, en, true); return `<${tag}${attrs}${f.attr}>${f.v}</${tag}>`; };
   const link = (href, ja, en) => el("a", ja, en, ` href="${href}"`);
   const go = (...links) => `<div class="ln-go">${links.join("")}</div>`;
@@ -860,7 +862,7 @@ function hubLine() {
   const scenes = [
     [["小さな習慣から、<br>未来を変える。", "From small habits,<br>we change the future."],
       el("p", "人がなぜ始められず、なぜ続かないのか。その仕組みを調べて、続けられる方法をつくっています。<br>宮城大学 太田賢研究室", "Why is it hard to start, and hard to keep going? We study how habits work and design ways to keep them up.<br>Ohta Lab, Miyagi University")
-      + go(link("#contact", "依頼・連携の相談", "Work with us"), link("#activities", "活動と実績", "Our work"))],
+      + go(link("#news", "ニュースと活動", "News and work"), link("#contact", "依頼・連携の相談", "Work with us"))],
     [["毎日のくり返しが、<br>人をつくります。", "What you do every day<br>makes you who you are."],
       el("p", "外側の線が今日で、内側の線はこれまでの毎日です。似た一日を重ねて、その人の形ができていきます。点を動かすと、今日をたどれます。", "The outer line is today, and the inner lines are the days before it. Similar days add up and shape a person. Move the dot to follow today.")],
     [["この円が1日で、<br>オレンジが10分です。", "This circle is one day.<br>The orange is 10 minutes."],
@@ -868,18 +870,18 @@ function hubLine() {
     [["今の小さな選択で、<br>行き先が変わります。", "A small choice today<br>changes where you end up."],
       live("lnFork") + el("p", "今日の違いはわずかでも、先へ行くと大きく離れます。点を少しだけ上下に動かしてみてください。", "Today's difference is slight, but the paths move far apart later on. Try moving the dot a little up or down.")],
     [["始められないのは、<br>坂が高いからです。", "It is hard to start<br>when the hill is high."],
-      live("lnHill") + el("p", "行動を小さくすると、坂は低くなります。坂の上の丸を下げてみてください。", "A smaller action makes a lower hill. Try pulling down the circle at the top.")
-      + go(link("/myplus10.html", "10分から始める", "Start with 10 minutes"))],
+      live("lnHill") + el("p", "行動を小さくすると、坂は低くなります。坂の上の丸を下げてみてください。", "A smaller action makes a lower hill. Try pulling down the circle at the top.")],
     [["続かない理由は、<br>からみ合っています。", "The reasons we stop<br>are tangled together."],
       el("p", "意志の強さだけでは決まりません。理由を押すと、ほどき方が出ます。", "It does not depend on willpower alone. Tap a reason to see a way to untangle it.")
       + `<div class="ln-why" id="lnWhy"></div>` + go(link("/science.html", "習慣化の科学を読む", "Read the science of habits"))],
     [["続けていくと、一気に<br>伸びる時が来ます。", "Keep going, and one day<br>growth takes off."],
       live("lnGrow") + el("p", "はじめは、成果がなかなか見えません。点を右へ動かしてみてください。", "At first, results are hard to see. Try moving the dot to the right.")
-      + el("p", "変化のしかたを表したイメージです。時期は人によって違います。", "This is an illustration of how change can happen. The timing differs from person to person.", ` class="ln-sm"`)],
+      + el("p", "変化のしかたを表したイメージです。時期は人によって違います。", "This is an illustration of how change can happen. The timing differs from person to person.", ` class="ln-sm"`)
+      + go(link("/myplus10.html", "10分から始める", "Start with 10 minutes"), link("/", "トップページへ戻る", "Back to the top page"))],
     [["次の10分から、<br>始められます。", "You can start with<br>your next 10 minutes."],
-      `<p id="lnAct"></p>` + go(link("#contact", "相談する", "Contact us"), link("/ohtalab/", "研究室を見る", "Visit the lab"), link("#news", "ニュースを見る", "See the news"))],
+      `<p id="lnAct"></p>` + go(link("/myplus10.html", "10分から始める", "Start with 10 minutes"), link("/why.html", "続かない理由を読む", "Why habits do not last"))],
   ];
-  const html = scenes.map(([h, body], i) => { const t = i ? "h2" : "h1"; return `<div class="ln-s">${el(t, h[0], h[1])}<div>${body}</div></div>`; }).join("\n  ");
+  const html = order.map((n, i) => { const [h, body] = scenes[n], t = i ? "h2" : "h1"; return `<div class="ln-s" data-scene="${n}">${el(t, h[0], h[1])}<div>${body}</div></div>`; }).join("\n  ");
   return `<section class="ln" id="line">
   <canvas class="ln-canvas" id="lnCanvas" aria-hidden="true"></canvas>
   ${html}
@@ -888,39 +890,7 @@ function hubLine() {
 </section>`;
 }
 
-/* proof bar — early, text-only credibility signals for decision-makers (facts only) */
-function hubProofBar() {
-  const label = field("これまでの取り組み", "Our work so far");
-  const items = [
-    ["学会での受賞・招待講演", "Awards & invited talks"],
-    ["査読付き論文の発表", "Peer-reviewed publications"],
-    ["習慣化を専門とする企業との共同研究", "Joint research with a habit-focused company"],
-    ["企業・自治体との社会実装", "Real-world work with companies & local governments"],
-  ];
-  const chips = items.map((it) => { const f = field(it[0], it[1]); return `<li class="proof-chip"${f.attr}>${f.v}</li>`; }).join("");
-  return `<section class="proof-band" aria-label="${esc(label.v)}">
-  <div class="wrap proof-in">
-    <span class="proof-label"${label.attr}>${label.v}</span>
-    <ul class="proof-items">${chips}</ul>
-  </div>
-</section>`;
-}
 
-/* latest news on the hub — newest 3, reusing the ohtalab news markup */
-function hubNews() {
-  const kicker = field("News", "News");
-  const title = fieldJ("最新ニュース", "Latest news");
-  const items = NEWS.slice(0, 3).map((it) => newsItem(it)).join("");
-  const more = field("ニュース一覧 →", "All news →");
-  return `<section id="news" class="section section-alt">
-  <div class="wrap">
-    <div class="sec-eyebrow"><span class="sec-num">—</span><span class="sec-kicker"${kicker.attr}>${kicker.v}</span></div>
-    <h2 class="sec-title reveal"${title.attr}>${title.v}</h2>
-    <ul class="news">${items}</ul>
-    <div class="more-row reveal"><a class="more-link" href="/ohtalab/news.html"${more.attr}>${more.v}</a></div>
-  </div>
-</section>`;
-}
 
 function hubAbout() {
   const kicker = field("About", "About");
@@ -940,7 +910,7 @@ function hubAbout() {
   }).join("");
   return `<section id="about" class="section">
   <div class="wrap">
-    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">01</span><span class="sec-kicker"${kicker.attr}>${kicker.v}</span></div>
+    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">—</span><span class="sec-kicker"${kicker.attr}>${kicker.v}</span></div>
       <h2 class="sec-title reveal"${title.attr}>${title.v}</h2>
       <p class="sec-lead reveal"${lead.attr}>${lead.v}</p></header>
     <div class="levels">${cards}</div>
@@ -1038,24 +1008,6 @@ function sciFig(i) {
   }
 }
 
-function hubScience() {
-  const kicker = field("Science & Technology", "Science & Technology");
-  const title = fieldJ("習慣化の科学と技術", "The science & technology of habits");
-  const lead = fieldJ("習慣化を支える理論から、行動科学×デジタルの実践・研究まで。5つのテーマで体系的に紹介します。", "From the theory behind habits to practice and research where behavioral science meets digital — across five themes.");
-  const chips = SCIENCE_TOPICS.map((p, i) => { const f = field(p.t, p.tEn); return `<a class="theme-chip reveal" href="/science.html#sci-${i + 1}"><span class="theme-chip-n">${String(i + 1).padStart(2, "0")}</span><span${f.attr}>${f.v}</span></a>`; }).join("");
-  const more = field("科学と手法をくわしく見る →", "Science & methods →");
-  const moreBooks = field("習慣化の本 →", "Books →");
-  const moreApps = field("習慣化アプリ →", "Apps →");
-  return `<section id="science" class="section section-alt">
-  <div class="wrap">
-    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">02</span><span class="sec-kicker"${kicker.attr}>${kicker.v}</span></div>
-      <h2 class="sec-title reveal"${title.attr}>${title.v}</h2>
-      <p class="sec-lead reveal"${lead.attr}>${lead.v}</p></header>
-    <div class="theme-chips">${chips}</div>
-    <div class="more-row reveal sci-more-row"><a class="more-link" href="/science.html"${more.attr}>${more.v}</a><a class="more-link" href="/books.html"${moreBooks.attr}>${moreBooks.v}</a><a class="more-link" href="/apps.html"${moreApps.attr}>${moreApps.v}</a></div>
-  </div>
-</section>`;
-}
 
 /* /science.html — engaging detail page: stat band + alternating hook + figure blocks */
 function hubSciencePageBody() {
@@ -1093,6 +1045,7 @@ function hubSciencePageBody() {
     <div class="sci-stats reveal">${statBand}</div>
   </div>
 </section>
+${hubAbout()}
 <section class="section"><div class="wrap sci-detail-list">${blocks}</div></section>
 ${sciMethods()}
 ${sciReferences()}
@@ -2165,7 +2118,9 @@ function columnIndexPageBody() {
     <h1 class="page-h"${title.attr}>${title.v}</h1>
     <p class="page-lead"${lead.attr}>${lead.v}</p>
   </div></section>
-  <section class="section"><div class="wrap wrap-narrow"><div class="col-list">${cards}</div></div></section>`;
+  <section class="section"><div class="wrap wrap-narrow"><div class="col-list">${cards}</div></div></section>
+${noteBand()}
+${todayBand()}`;
 }
 function columnArticleBody(a) {
   const back = field("← コラム一覧", "← All columns");
@@ -2251,68 +2206,7 @@ function privacyPageBody() {
   </div></section>`;
 }
 
-function hubActivities() {
-  const kicker = field("Activities", "Activities");
-  const title = fieldJ("習慣化デザインの活動", "Our activities");
-  const lead = fieldJ("研究室での研究・教育から、地域・社会人向けの実践まで。習慣化デザインに関わる取り組みを紹介します。", "From lab research and education to community and adult-learning practice — the activities behind habit design.");
-  const acts = [
-    { tag: "研究・教育", tagEn: "Research / Edu", title: "太田賢研究室", body: "AI とデザインで習慣を研究する宮城大学の研究室。研究テーマ・学生の研究・配属案内はこちら。", bodyEn: "The Miyagi University lab researching habits with AI and design. Themes, student work and admissions.", href: "/ohtalab/", link: "研究室サイトへ", linkEn: "Visit the lab site", ext: false },
-    { tag: "事業支援 / AI", tagEn: "Business support / AI", title: "習慣化事業支援システム", body: "全国で展開される運動・健康増進の習慣化事業を対象に、AIで事例を分析し、地域の特性に合った事業デザインを支援するシステムを研究・開発しています。関連研究は情報処理学会DICOMO2025シンポジウムで優秀論文賞を受賞しました。", bodyEn: "A system, in research and development, that uses AI to analyze health-promotion habit programs nationwide and supports designing programs suited to each region. The related study won the Best Paper Award at the IPSJ DICOMO 2025 Symposium.", href: "/case-habit-business.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
-    { tag: "リカレント教育 / 自治体連携", tagEn: "Recurrent edu / Gov", title: "DDX学習支援システム", body: "宮城大学（宮城県受託事業）による社会人向け DX 人材育成プログラム「Downstream から学ぶ DX」に、科目推薦チャットボットを含む学習支援システムを構築・提供。学びの習慣化を支援しています。", bodyEn: "For “Learning DX from Downstream,” a DX reskilling program for working adults run by Miyagi University (commissioned by Miyagi Prefecture), we built and provided a learning-support system including a course-recommendation chatbot, supporting study habits.", href: "https://myuddx.jp", link: "MYU DDX へ", linkEn: "Go to MYU DDX", ext: true },
-    { tag: "地域・まちづくり", tagEn: "Community", title: "泉パークタウン共創", body: "三菱地所グループ（泉パークタウンサービス）と連携し、地域コミュニティの活性化や住民の行動・習慣づくりをデータとデジタルで支援。共創ミーティングや、デジタル回覧板アプリ「まちひろば」などに取り組んでいます。", bodyEn: "With Mitsubishi Estate Group (Izumi Park Town Service), supporting community vitality and residents' habits through data and digital tools — co-creation meetings and the “Machihiroba” digital bulletin app.", href: "/case-izumi.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
-    { tag: "実践 / 自治体連携", tagEn: "Practice / Gov", title: "#マイプラス10", body: "ウォーキングなど「プラス10」の小さな行動から始める習慣づくり。福井県のウォーキング事業「はぴウォーク2024」でも活用されました。", bodyEn: "Habit-building from a small “plus 10” — walking and more. Used in Fukui Prefecture's “Happy Walk 2024” program.", href: "/myplus10.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
-    { tag: "共同研究", tagEn: "Joint research", title: "運動習慣化アプリの共同研究", body: "習慣化を専門とする習慣化コンサルティング株式会社と、運動習慣化を支援するアプリを共同研究。IF-THENプラン最適化の手法を開発し、情報処理学会論文誌（CDS, 2025）に査読付き論文として発表しました。", bodyEn: "Joint research with Shukanka Consulting (a habit-focused company) on an app supporting exercise habits. We developed an IF-THEN plan-optimization method, published as a peer-reviewed paper (IPSJ TCDS, 2025).", href: "/case-walking-app.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
-    { tag: "地域・データ活用", tagEn: "Data / Community", title: "祭りデザインラボ", body: "地域のお祭りを人流ビッグデータ（モバイル空間統計）で分析し、課題解決と価値創造を考える取り組み。高校生向けの探究・アントレプレナーシップ教育の教材としても活用されています。", bodyEn: "Analyzing local festivals with population big data (Mobile Spatial Statistics) to explore problem-solving and value creation — also used as teaching material for high-school inquiry and entrepreneurship programs.", href: "/case-matsuri.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
-  ];
-  const cards = acts.map((a) => {
-    const tg = field(a.tag, a.tagEn), bd = fieldJ(a.body, a.bodyEn);
-    let linkHtml = "";
-    if (a.href) { const lk = field(a.link + " →", a.linkEn + " →"); linkHtml = `<a class="more-link" href="${esc(a.href)}"${a.ext ? ' target="_blank" rel="noopener"' : ""}${lk.attr}>${lk.v}</a>`; }
-    else if (a.link) { const lk = field(a.link, a.linkEn); linkHtml = `<span class="more-link more-link-muted"${lk.attr}>${lk.v}</span>`; }
-    return `<div class="project reveal"><span class="tag tag-accent"${tg.attr}>${tg.v}</span><h3>${esc(a.title)}</h3><p${bd.attr}>${bd.v}</p>${linkHtml}</div>`;
-  }).join("");
-  return `<section id="activities" class="section">
-  <div class="wrap">
-    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">03</span><span class="sec-kicker"${kicker.attr}>${kicker.v}</span></div>
-      <h2 class="sec-title reveal"${title.attr}>${title.v}</h2>
-      <p class="sec-lead reveal"${lead.attr}>${lead.v}</p></header>
-    <div class="projects">${cards}</div>
-  </div>
-</section>`;
-}
 
-function hubContact() {
-  const mail = JA.access.mail;
-  const kicker = field("Work with us", "Work with us");
-  const title = fieldJ("依頼・連携のご相談", "Work with us");
-  const lead = fieldJ("取材・登壇・共同研究・監修など、習慣化デザインに関するご相談をお受けしています。下のご依頼内容を選ぶと、件名入りのメールが開きます。学生の見学・配属のご相談もどうぞ。", "We welcome inquiries about press, talks, joint research and advisory work in habit design. Pick a topic below to open a pre-filled email. Student visits and admissions are welcome too.");
-  const cards = [
-    { t: "取材・コメント・寄稿", tEn: "Press & writing", b: "メディア取材、専門家コメント、記事の寄稿・監修。", bEn: "Press interviews, expert comments, articles and editorial supervision.", subj: "取材・寄稿のご相談", lk: "メールで相談", lkEn: "Email us" },
-    { t: "登壇・講演", tEn: "Talks & lectures", b: "企業・自治体・学会向けの講演（習慣化／AIと行動変容／DX・リスキリング）。", bEn: "Talks for companies, governments and academia (habits / AI & behavior change / DX & reskilling).", subj: "講演・登壇のご相談", lk: "メールで相談", lkEn: "Email us" },
-    { t: "共同研究・産学連携", tEn: "Joint research", b: "行動変容・ヘルスケア・地域連携の共同研究や実証実験。", bEn: "Joint research and field trials in behavior change, healthcare and community work.", subj: "共同研究・連携のご相談", lk: "メールで相談", lkEn: "Email us" },
-    { t: "監修・アドバイザリー・執筆", tEn: "Advisory & authoring", b: "サービス・事業の監修、アドバイザリー、執筆のご相談。", bEn: "Advisory, supervision and authoring for services and projects.", subj: "監修・執筆のご相談", lk: "メールで相談", lkEn: "Email us" },
-    { t: "学生の方へ", tEn: "For students", b: "研究室の見学・配属など、お気軽にご相談ください。", bEn: "Feel free to ask about visiting the lab and admissions.", href: "/ohtalab/admissions.html", lk: "配属案内を見る", lkEn: "See admissions" },
-  ];
-  const items = cards.map((c) => {
-    const t = fieldJ(c.t, c.tEn), b = fieldJ(c.b, c.bEn), lk = field(c.lk + " →", c.lkEn + " →");
-    const href = c.href ? c.href : `mailto:${mail}?subject=${encodeURIComponent("【" + c.subj + "】")}`;
-    return `<div class="join-card reveal"><div class="aud-for"${t.attr}>${t.v}</div><p style="color:var(--muted);font-size:.9rem;line-height:1.7;margin:.5rem 0 1.1rem"${b.attr}>${b.v}</p><a class="more-link" href="${esc(href)}"${lk.attr}>${lk.v}</a></div>`;
-  }).join("");
-  const proof = fieldJ("登壇実績：情報処理学会DICOMO2025シンポジウム 招待講演、NTTドコモ東北支社、仙台金融経済懇話会 ほか／連携：三菱地所グループ・NTT東日本・NTTドコモ・インテック・福井県。", "Talks: invited lecture at IPSJ DICOMO 2025 Symposium, NTT Docomo Tohoku, and more. Partners: Mitsubishi Estate Group, NTT East, NTT Docomo, INTEC, Fukui Prefecture.");
-  const wwuLink = field("依頼・連携の詳細と進め方を見る →", "See how to work with us →");
-  const mailRow = field("メール：", "Email: ");
-  return `<section id="contact" class="section section-alt">
-  <div class="wrap">
-    <header class="sec-head"><div class="sec-eyebrow"><span class="sec-num">05</span><span class="sec-kicker"${kicker.attr}>${kicker.v}</span></div>
-      <h2 class="sec-title reveal"${title.attr}>${title.v}</h2>
-      <p class="sec-lead reveal"${lead.attr}>${lead.v}</p></header>
-    <div class="hub-join-grid">${items}</div>
-    <div class="more-row reveal" style="margin-top:1.4rem"><a class="more-link" href="/work-with-us.html"${wwuLink.attr}>${wwuLink.v}</a></div>
-    <p class="contact-proof reveal"${proof.attr}>${proof.v}</p>
-    <p class="fineprint reveal"><span${mailRow.attr}>${mailRow.v}</span><a class="ai-link" href="mailto:${esc(mail)}">${esc(mail)}</a></p>
-  </div>
-</section>`;
-}
 
 /* "今日の習慣" band — year progress grid + countdown + daily quote + daily plus-10 (all client-side, date-driven) */
 function todayBand() {
@@ -2335,8 +2229,38 @@ function todayBand() {
 </section>`;
 }
 
+/* directory under the story on the top page: news, work, contact and links to every other page */
+function hubDirectory() {
+  const a = (href, ja, en, inner = "") => { const f = field(ja, en); return `<a href="${esc(href)}"${/^http/.test(href) ? ' target="_blank" rel="noopener"' : ""}>${inner}<span${f.attr}>${f.v}</span></a>`; };
+  const block = (id, cls, ja, en, body) => { const h = field(ja, en); return `<section class="dir-b ${cls}" id="${id}"><h2${h.attr}>${h.v}</h2>${body}</section>`; };
+  const list = (rows, cls = "") => `<ul${cls ? ` class="${cls}"` : ""}>${rows.map((x) => `<li>${x}</li>`).join("")}</ul>`;
+  const news = NEWS.slice(0, 3).map((n) => { const f = field(n.ja, n.en); return `<a href="/ohtalab/news.html"><time>${esc(n.date)}</time><span class="dir-news"${f.attr}>${f.v}</span></a>`; });
+  const works = [
+    ["/myplus10.html", "#マイプラス10", "#MyPlus10", "10分から始める、歩く習慣づくり", "A walking habit that starts with 10 minutes"],
+    ["/case-habit-business.html", "習慣化事業支援システム", "Habit program support system", "全国の健康づくりの事例をAIで分析", "AI analysis of health programs across Japan"],
+    ["/case-walking-app.html", "運動習慣化アプリ", "Exercise habit app", "習慣化を専門とする企業との共同研究", "Joint research with a habit-focused company"],
+    ["/case-izumi.html", "泉パークタウン共創", "Izumi Park Town", "三菱地所グループとの地域づくり", "Community work with Mitsubishi Estate Group"],
+    ["/case-matsuri.html", "祭りデザインラボ", "Matsuri Design Lab", "地域のお祭りを人の流れのデータで分析", "Local festivals seen through crowd data"],
+    ["https://myuddx.jp", "DDX学習支援システム", "DDX learning support", "社会人がDXを学び続けるための支援", "Helping working adults keep learning DX"],
+  ].map(([h, ja, en, dja, den]) => { const d = field(dja, den), t = field(ja, en); return `<a href="${h}"${/^http/.test(h) ? ' target="_blank" rel="noopener"' : ""}><b${t.attr}>${t.v}</b><span${d.attr}>${d.v}</span></a>`; });
+  const lead = field("取材、講演、共同研究、監修の相談をメールで受けています。これまでに三菱地所グループ、NTTドコモ、福井県などと取り組んできました。", "We take inquiries by email about press, talks, joint research and advisory work. Past partners include Mitsubishi Estate Group, NTT Docomo and Fukui Prefecture.");
+  const mail = JA.access.mail, btn = field("メールで相談する", "Email us");
+  return `<div class="dir"><div class="dir-in">
+  ${block("news", "dir-n", "ニュース", "News", list(news) + `<p class="dir-more">${a("/ohtalab/news.html", "ニュース一覧", "All news")}</p>`)}
+  ${block("activities", "dir-w", "活動", "Our work", list(works))}
+  ${block("contact", "dir-c", "依頼・連携", "Work with us", `<p${lead.attr}>${lead.v}</p><p class="dir-more"><a class="btn btn-accent" href="mailto:${esc(mail)}"${btn.attr}>${btn.v}</a>${a("/work-with-us.html", "進め方と実績", "Process and track record")}</p><p class="dir-mail">${esc(mail)}</p>`)}
+  ${block("science", "dir-l", "習慣化を知る", "Learn about habits", list([
+    a("/science.html", "習慣化の科学", "The science"), a("/why.html", "続かない理由", "Why habits do not last"), a("/books.html", "習慣化の本", "Books"),
+    a("/apps.html", "習慣化アプリ", "Apps"), a("/column.html", "コラム", "Column"), a(NOTE_URL, "note連載", "note (series)")], "dir-links"))}
+  ${block("lab", "dir-r", "研究室", "The lab", list([
+    a("/ohtalab/", "太田賢研究室", "Ohta Lab"), a("/ohtalab/members.html", "配属生と卒業研究", "Students and theses"), a("/ohtalab/admissions.html", "配属希望の方へ", "Admissions"),
+    a("/ohtalab/publications.html", "業績・受賞", "Publications and awards"), a("/profile.html", "プロフィール", "About Ken Ohta")], "dir-links"))}
+</div></div>`;
+}
+
+/* top page: 4 screens of the line, then the directory */
 function hubBody() {
-  return [hubLine(), hubProofBar(), hubNews(), noteBand(), todayBand(), hubAbout(), hubScience(), hubActivities(), hubContact()].join("\n");
+  return [lineStory([0, 1, 2, 7]), hubDirectory()].join("\n");
 }
 
 /* ---- page wrapper ---------------------------------------------------- */
@@ -2450,8 +2374,18 @@ const hubPage = page({
   desc: "習慣化デザインラボ（宮城大学 太田賢研究室）。AI・データ・行動科学で、運動・学習・生活の「続けたくなる」をデザイン。研究室、#マイプラス10、リカレント教育など習慣化デザインの活動ポータル。",
   canonical: "https://habitdesign.site/",
   ogImage: "https://habitdesign.site/assets/people-crossing.jpg",
-  navHtml: hubNav(true), footerHtml: hubFooter(),
+  navHtml: hubNav(true), footerHtml: hubFooter(false),
   bodyHtml: hubBody(),
+  script: "/js/line.js",
+});
+const whyPage = page({
+  title: "続かない理由 — 習慣化デザインラボ",
+  desc: "習慣はなぜ始められず、なぜ続かないのか。坂の高さ、小さな選択、からみ合う理由、続けた先の変化を、1本の線を動かしながら確かめられるページです。",
+  canonical: "https://habitdesign.site/why.html",
+  ogImage: "https://habitdesign.site/assets/people-crossing.jpg",
+  navHtml: hubNav(), footerHtml: hubFooter(),
+  bodyHtml: lineStory([4, 3, 5, 6]),
+  crumbName: "続かない理由",
   script: "/js/line.js",
 });
 const sciencePage = page({
@@ -2573,6 +2507,7 @@ fs.writeFileSync(path.join(SITE, "js", "i18n.js"), "window.I18N=" + JSON.stringi
 fs.writeFileSync(path.join(SITE, "js", "daily.js"), fs.readFileSync(path.join(__dirname, "daily.js"), "utf8"));
 /* hub at root */
 fs.writeFileSync(path.join(SITE, "index.html"), hubPage);
+fs.writeFileSync(path.join(SITE, "why.html"), whyPage);
 fs.writeFileSync(path.join(SITE, "science.html"), sciencePage);
 fs.writeFileSync(path.join(SITE, "books.html"), booksPage);
 fs.writeFileSync(path.join(SITE, "apps.html"), appsPage);
@@ -2639,6 +2574,7 @@ fs.writeFileSync(path.join(noteDir, "index.html"), externalRedirect(NOTE_MAGAZIN
 const SITEMAP_URLS = [
   ["https://habitdesign.site/", "weekly", "1.0"],
   ["https://habitdesign.site/science.html", "monthly", "0.7"],
+  ["https://habitdesign.site/why.html", "monthly", "0.7"],
   ["https://habitdesign.site/books.html", "monthly", "0.6"],
   ["https://habitdesign.site/apps.html", "monthly", "0.6"],
   ["https://habitdesign.site/myplus10.html", "monthly", "0.6"],

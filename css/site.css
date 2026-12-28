@@ -923,8 +923,33 @@ html[lang=en] .app[data-font] .ln h1,html[lang=en] .app[data-font] .ln h2{letter
 .ln-clock span{word-break:keep-all}
 .ln h1,.ln h2,.ln-knob{user-select:none;-webkit-user-select:none}
 .ln :focus-visible{outline:2px solid var(--ln-ac);outline-offset:4px}
-/* while the story is on screen the menu bar has no background and follows its colours */
-.on-line .nav{--text:var(--ln-ink);--muted:var(--ln-ink);--accent:var(--ln-ac);--border:color-mix(in srgb,var(--ln-ink) 28%,transparent);--surface:transparent;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
-.on-line.ln-dark .nav .labmark{filter:invert(1)}
-.on-line .nav.menu-open,.on-line .nav.menu-open .nav-links{background:var(--ln-bg)}
+/* pages with the line take their colours (time of day) from the top to the footer */
+.app:has(.ln){--bg:var(--ln-bg);--text:var(--ln-ink);--muted:color-mix(in srgb,var(--ln-ink) 78%,var(--ln-bg));--accent:var(--ln-ac);--surface:transparent;
+  --border:color-mix(in srgb,var(--ln-ink) 28%,transparent);--hair:color-mix(in srgb,var(--ln-ink) 16%,transparent);transition:none}
+.app:has(.ln) .nav{background:var(--ln-bg);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.on-line .app .nav:not(.menu-open){background:none}
+.app:has(.ln) .nav.menu-open .nav-links{background:var(--ln-bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+.app:has(.ln) .btn-accent,.app:has(.ln) .btn-accent:hover{background:var(--ln-ink);color:var(--ln-bg)}
+.ln-dark .labmark{filter:invert(1)}
+.app:has(.ln) .back-to-top{background:var(--ln-bg)}
 .on-line .back-to-top{opacity:0;pointer-events:none}
+
+/* directory under the line on the top page */
+.dir{font-family:var(--font-jp),'Hiragino Sans',sans-serif;font-feature-settings:"palt";letter-spacing:.03em}
+.dir-in{max-width:1200px;margin:auto;padding:clamp(84px,8vw,100px) max(7vw,24px) 48px;display:grid;grid-template-columns:minmax(0,1fr);gap:44px}
+.dir ul{list-style:none}
+.app[data-font] .dir h2{font-family:inherit;font-size:22px;font-weight:700;line-height:1.4;margin-bottom:8px}
+.dir li a{display:block;padding:11px 0;border-top:1px solid var(--border);text-decoration:none;line-height:1.55}
+.dir li a:hover b,.dir li a:hover span{text-decoration:underline;text-underline-offset:4px}
+.dir time{display:block;font-size:13px;color:var(--muted)}
+.dir-news{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dir-w b{display:block}
+.dir-w span{font-size:14px;color:var(--muted)}
+.dir-more{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:10px}
+.dir-more a:not(.btn){font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:6px}
+.dir-mail{font-size:14px;color:var(--muted);margin-top:6px}
+.dir .dir-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+@media (min-width:860px){
+  .dir-in{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 72px;grid-template-areas:"n w" "c w" "l r"}
+  .dir-n{grid-area:n}.dir-w{grid-area:w}.dir-c{grid-area:c}.dir-l{grid-area:l}.dir-r{grid-area:r}
+}
