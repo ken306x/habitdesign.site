@@ -1380,12 +1380,6 @@ function myplus10PageBody() {
   ];
   const funCards = fun.map((f) => { const t = field(f[0], f[1]), d = fieldJ(f[2], f[3]); return `<div class="fun-card reveal"><span class="method-ic" aria-hidden="true">${f[4]}</span><span class="fun-t"${t.attr}>${t.v}</span><span class="fun-d"${d.attr}>${d.v}</span></div>`; }).join("");
 
-  // chatbot + contact
-  const coachLabel = field("AIコーチに相談", "Ask the AI coach");
-  const coachBody = fieldJ("目標設定やプランづくりは、ウォーキングAIコーチ（チャットボット）にも相談できます。", "You can also consult the walking AI coach (chatbot) for goals and plans.");
-  const coachBtn = field("AIコーチを開く（外部）→", "Open the AI coach (external) →");
-  const mailBtn = field("メールで問い合わせる →", "Email us →");
-
   // references
   const refLabel = field("参考文献", "References");
   const refs = [
@@ -1505,14 +1499,6 @@ function myplus10PageBody() {
   <section class="section"><div class="wrap">
     <div class="block-label"${funLabel.attr}>${funLabel.v}</div>
     <div class="fun-grid">${funCards}</div>
-  </div></section>
-  <section class="section section-cta"><div class="wrap">
-    <div class="block-label on-dark"${coachLabel.attr}>${coachLabel.v}</div>
-    <p class="sec-lead"${coachBody.attr}>${coachBody.v}</p>
-    <div class="hero-cta" style="margin-top:1.4rem">
-      <a class="btn btn-accent" href="https://udify.app/chatbot/c6gRgj2Hwiy2M22U" target="_blank" rel="noopener"${coachBtn.attr}>${coachBtn.v}</a>
-      <a class="btn btn-ghost" href="mailto:${esc(JA.access.mail)}"${mailBtn.attr}>${mailBtn.v}</a>
-    </div>
   </div></section>
   <section class="section"><div class="wrap wrap-narrow">
     <div class="block-label"${refLabel.attr}>${refLabel.v}</div>
@@ -2284,7 +2270,7 @@ function hubActivities() {
     { tag: "事業支援 / AI", tagEn: "Business support / AI", title: "習慣化事業支援システム", body: "全国で展開される運動・健康増進の習慣化事業を対象に、AIで事例を分析し、地域の特性に合った事業デザインを支援するシステムを研究・開発しています。関連研究は情報処理学会DICOMO2025シンポジウムで優秀論文賞を受賞しました。", bodyEn: "A system, in research and development, that uses AI to analyze health-promotion habit programs nationwide and supports designing programs suited to each region. The related study won the Best Paper Award at the IPSJ DICOMO 2025 Symposium.", href: "/case-habit-business.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
     { tag: "リカレント教育 / 自治体連携", tagEn: "Recurrent edu / Gov", title: "DDX学習支援システム", body: "宮城大学（宮城県受託事業）による社会人向け DX 人材育成プログラム「Downstream から学ぶ DX」に、科目推薦チャットボットを含む学習支援システムを構築・提供。学びの習慣化を支援しています。", bodyEn: "For “Learning DX from Downstream,” a DX reskilling program for working adults run by Miyagi University (commissioned by Miyagi Prefecture), we built and provided a learning-support system including a course-recommendation chatbot, supporting study habits.", href: "https://myuddx.jp", link: "MYU DDX へ", linkEn: "Go to MYU DDX", ext: true },
     { tag: "地域・まちづくり", tagEn: "Community", title: "泉パークタウン共創", body: "三菱地所グループ（泉パークタウンサービス）と連携し、地域コミュニティの活性化や住民の行動・習慣づくりをデータとデジタルで支援。共創ミーティングや、デジタル回覧板アプリ「まちひろば」などに取り組んでいます。", bodyEn: "With Mitsubishi Estate Group (Izumi Park Town Service), supporting community vitality and residents' habits through data and digital tools — co-creation meetings and the “Machihiroba” digital bulletin app.", href: "/case-izumi.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
-    { tag: "実践 / 自治体連携", tagEn: "Practice / Gov", title: "#マイプラス10", body: "ウォーキングなど「プラス10」の小さな行動から始める習慣づくり。AIチャットボットが目標設定とプラン作りを支援します。福井県のウォーキング事業「はぴウォーク2024」でも活用されました。", bodyEn: "Habit-building from a small “plus 10” — walking and more, with an AI chatbot that helps set goals and plans. Used in Fukui Prefecture's “Happy Walk 2024” program.", href: "/myplus10.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
+    { tag: "実践 / 自治体連携", tagEn: "Practice / Gov", title: "#マイプラス10", body: "ウォーキングなど「プラス10」の小さな行動から始める習慣づくり。福井県のウォーキング事業「はぴウォーク2024」でも活用されました。", bodyEn: "Habit-building from a small “plus 10” — walking and more. Used in Fukui Prefecture's “Happy Walk 2024” program.", href: "/myplus10.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
     { tag: "共同研究", tagEn: "Joint research", title: "運動習慣化アプリの共同研究", body: "習慣化を専門とする習慣化コンサルティング株式会社と、運動習慣化を支援するアプリを共同研究。IF-THENプラン最適化の手法を開発し、情報処理学会論文誌（CDS, 2025）に査読付き論文として発表しました。", bodyEn: "Joint research with Shukanka Consulting (a habit-focused company) on an app supporting exercise habits. We developed an IF-THEN plan-optimization method, published as a peer-reviewed paper (IPSJ TCDS, 2025).", href: "/case-walking-app.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
     { tag: "地域・データ活用", tagEn: "Data / Community", title: "祭りデザインラボ", body: "地域のお祭りを人流ビッグデータ（モバイル空間統計）で分析し、課題解決と価値創造を考える取り組み。高校生向けの探究・アントレプレナーシップ教育の教材としても活用されています。", bodyEn: "Analyzing local festivals with population big data (Mobile Spatial Statistics) to explore problem-solving and value creation — also used as teaching material for high-school inquiry and entrepreneurship programs.", href: "/case-matsuri.html", link: "くわしく見る", linkEn: "Learn more", ext: false },
   ];
