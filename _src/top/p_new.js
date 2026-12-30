@@ -107,12 +107,12 @@ function route(m,R,S,P,sl=.86){let r=R[0];for(const q of R)if(S>=q[0]-.4)r=q;con
 const uturn=(u,T)=>PI*(sm(T/2-.4,T/2+.4,u)+sm(T-.4,T+.4,u)-(1-sm(-.4,.4,u)));
 function others(i,t){const S=SC[i],o=S.o,a=[],sn=Math.sin,add=(k,P,l,h=0)=>{const q=rot(l,S.yaw);a.push(place(MEN[k],P,o[0]+q[0],o[1]+q[1],o[2]+S.box,S.yaw+h))},walk=(k,p,l,h,v={})=>add(k,gait(MEN[k],p,0,v),l,h);
  const write=(k,d,u)=>{const m=MEN[k],w=.5+.5*sn(t*.9+u),P=sitP(m,.45,{px:-.03,pp:.12,cp:.32+.02*sn(t*1.4+u),hp:.50+.10*sn(t*.45+u*2),hy:.10*sn(t*.3+u),fl:.05*sn(u*3),fr:-.09*sn(u*5)});HD(P,24,[.39,.15,.735],[.18,.34,.70],[.75,-.62,-.12],[0,-.1,-1]);HD(P,36,[.37,-.14+.08*w,.75+.004*sn(t*17+u)],[.18,-.33,.71],[.85,.45,-.28+.03*sn(t*9+u)],[.05,.72,-.68]);add(k,P,d)};
- // 家: 器を持って台所に来て、電子レンジで温める。待っている間にスクワットをして、温め終わったら取り出す
+ // 家: 器を持って台所に来て、電子レンジで温める。待っている間にヨガのポーズをして、温め終わったら取り出す
  if(i==1){const m=MEN.homeF,S=scene(),q1=S>90?0:S,k=m.s,U=sm(4.2,4.9,q1)*(1-sm(13.5,14.2,q1)),re=sm(2.8,3.2,q1)*(1-sm(3.4,3.7,q1))+sm(14.2,14.6,q1)*(1-sm(14.9,15.2,q1)),ca=1-sm(3.1,3.5,q1)+sm(14.5,14.7,q1),pr=sm(3.5,3.75,q1)*(1-sm(3.95,4.25,q1)),I=standP(m,{hy:.10*sn(t*.8),hp:.04,dy:.012*sn(t*.7),cp:.02+.10*re,dx:.03*re}),G=tors(m,I);armA(m,I,'l',.04,.10,.22,.10,G);armA(m,I,'r',.04,.10,.22,.10,G);
   const C=I.slice(),r=re;for(const[b,g]of[[24,1],[36,-1]])HD(C,b,[mix(.30,.47,r),g*.085,mix(1.0,1.10,r)*k/.93],[mix(.04,.14,r),g*.27,.99*k/.93],[.85,-g*.35,.12],[.1,-g*.9,.35]);const B_=I.slice();HD(B_,36,[.44,-.20,1.13*k/.93],[.10,-.30,1.0*k/.93],[.9,.1,.2],[0,.3,-1]);
-  let P=I.map((v,j)=>mix(mix(v,C[j],clamp(ca,0,1)),B_[j],pr));if(q1>5.2&&q1<MW1)P=stretch(m,q1-5.2);else{const e=sm(4.7,5.2,q1)*(1-sm(MW1,MW1+.4,q1)),Q=stretch(m,0);P=P.map((v,j)=>mix(v,Q[j],e))}
+  let P=I.map((v,j)=>mix(mix(v,C[j],clamp(ca,0,1)),B_[j],pr));if(q1>5.2&&q1<MW1)P=yoga(m,q1-5.2);else{const e=sm(4.7,5.2,q1)*(1-sm(MW1,MW1+.4,q1)),Q=yoga(m,q1<9?0:8.2);P=P.map((v,j)=>mix(v,Q[j],e))}
   const st=.35*(Math.sin(PI*sm(4.2,4.9,q1))+Math.sin(PI*sm(13.5,14.2,q1)));if(st>.001){const Q=gait(m,q1*.95,0,{slow:.4});P=P.map((v,j)=>mix(v,Q[j],st))}
-  const[Z_,l,h]=route(m,[[.1,2.6,[.78,2.4],[.50,-.80],[1.50,-.40],-PI/2,PI/2-.42]],q1,P);{const w=1-sm(2.45,2.8,q1);if(w>0)for(let j=24;j<48;j++)Z_[j]=mix(Z_[j],C[j],w)}add('homeF',Z_,l,h-U*(PI/2+.38))}
+  const[Z_,l,h]=route(m,[[.1,2.6,[.78,2.4],[.50,-.80],[1.50,-.40],-PI/2,PI/2-.42]],q1,P);{const w=1-sm(2.45,2.8,q1);if(w>0)for(let j=24;j<48;j++)Z_[j]=mix(Z_[j],C[j],w)}add('homeF',Z_,[l[0]-.10*U,l[1]+.34*U],h-U*(PI/2+.38))}
  if(i==2){write('stuM1',[-2.26,-1.7],1);write('stuF2',[-.16,.3],2.2);write('stuM2',[-2.26,.3],3.1);write('stuM1',[-.16,2.3],4.7);
   // 先生: 板書して、席の近くまで歩いてきて話し、また板書に戻る
   const m=MEN.offF,q1=scene(),b=q1<90?Math.max(1-sm(2.7,3.2,q1),sm(11.7,12.1,q1)):0,yw=bw(q1)-(q1>9?.55:.9),D=standP(m,{hp:-.04,hy:-.12,cp:.02,dy:.02*sn(t*.7)}),E=standP(m,{hp:.10+.05*sn(t*1.3),hy:.32*sn(t*.55),cy:.12*sn(t*.55),dx:.012*sn(t*.9),dy:.022*sn(t*.7)}),G=tors(m,D),F=tors(m,E),g=.5+.5*sn(t*1.25),g2=.5+.5*sn(t*1.25+2.1);

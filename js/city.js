@@ -188,6 +188,16 @@ const DN=[0,0,-1];
 const HERO=[null,'homeM','stuF1','offF','jogM','offM','homeF','stuF2'],DZ=.695;
 function sitTV(m,t,k,u){const br=.012*Math.sin(t*1.5),P=sitP(m,.415,{px:-.02,pp:mix(-.30,-.10,u),cp:.10+br,cy:.05+.16*k,hp:mix(mix(.10,.34,k),.06,u),hy:mix(.26,.80,k)+.03*Math.sin(t*.6),fx:.44*m.s,fl:.05});HD(P,24,[.30,.15,.665+br*.3],[.02,.33,.76],[.92,-.22,-.22],[.05,-.12,-1]);return HD(P,36,[.31,-.13,.665+br*.3],[.02,-.33,.76],[.92,.22,-.22],[.05,.12,-1])}
 function rise(m){const P=sitP(m,.415,{px:.17,pp:.55,cp:.86,hp:.25,fx:.42*m.s});P[2]+=.15;HD(P,24,[.50,.15,.56],[.22,.33,.72],[.55,.05,-.7],[-.5,-.1,-.85]);return HD(P,36,[.50,-.15,.56],[.22,-.33,.72],[.55,-.05,-.7],[-.5,.1,-.85])}
+// 家の女性: 電子レンジを待つ間のヨガ。片足を軸足の内側にそえ、胸の前で手を合わせる。左右を1回ずつ
+const YB=[[.35,1.35,3.5,4.3],[4.5,5.5,7.3,8.1]];
+function yoga(m,u){const k=m.s,h=m.R.H[2]-.012,[a,b]=YB.map(q=>sm(q[0],q[1],u)*(1-sm(q[2],q[3],u))),pre=[sm(0,.5,u)*(1-sm(3.7,4.3,u)),sm(4.1,4.7,u)*(1-sm(7.6,8.2,u))],L=a+b,br=Math.sin(u*1.7);
+ const P=standP(m,{dy:.095*k*(pre[0]-pre[1])+.004*Math.sin(u*2.6)*L,pr:0,hp:-.03+.03*L,cp:-.05*L+.012*br,hy:.05*Math.sin(u*.9),hr:.03*(b-a)});P[2]=h+.004*L;
+ // 上げる足: 右、左の順
+ for(const[i,g,w]of[[18,-1,a],[12,1,b]]){const o=Math.sin(PI*w)*.06;P[i]=mix(P[i],.02,w)+o;P[i+1]=mix(P[i+1],g*-.005*k,w)+g*o;P[i+2]=mix(P[i+2],.47*k,sm(0,1,w));P[i+3]=1.15*sm(0,.8,w);P[i+4]=mix(P[i+4],g*1.75,w)}
+ const G=tors(m,P),A=P.slice(),pr=sm(.3,1.3,u)*(1-sm(7.4,8.2,u)),op=.22*sm(3.6,4.1,u)*(1-sm(4.6,5.3,u));
+ armA(m,A,'l',.04,.12+op,.22,.10,G);armA(m,A,'r',.04,.12+op,.22,.10,G);
+ const c=G.S2,B=P.slice(),dy=P[1];for(const[i,g]of[[24,1],[36,-1]])HD(B,i,[c[0]+.215*k,dy+g*.047,1.13*k+.006*br],[c[0]-.02,dy+g*.36,1.03*k],[.22,-g*.02,1],[-.05,-g,.05]);
+ const e=pr*(1-op*2.2);for(let j=24;j<48;j++)P[j]=mix(A[j],B[j],e);return P}
 function stretch(m,t,x=0){const k=m.s,c=.5-.5*Math.cos(t*2.3),d=c*c*(3-2*c),P=standP(m,{x,dx:-.21*k*d,pp:.50*d,cp:.36*d,hp:-.20*d}),h=m.R.H[2]-.012;P[2]=h-.27*k*d;for(const[i,g]of[[12,1],[18,-1]]){P[i]=x+.02;P[i+1]=g*.135*k;P[i+4]=g*.22}
  // 腕は、しゃがむのに合わせて体の前へ上げる
  const G=tors(m,P),q=mix(.10,1.50,sm(.0,.85,d));for(const g of['l','r'])armA(m,P,g,q,mix(.10,.03,d),mix(.22,.06,d),mix(.10,.04,d),G);const w=sm(.25,.8,d);for(const[b,n]of[[24,1],[36,-1]]){const H=[1,-n*.06,-.04],Q=[-.05,-n*.30,-1];for(let i=0;i<3;i++){P[b+6+i]=mix(P[b+6+i],H[i],w);P[b+9+i]=mix(P[b+9+i],Q[i],w)}}return P}
@@ -202,7 +212,7 @@ function chin(m,t){const P=sitP(m,.45,{px:-.04,pp:.02,cp:.26+.012*Math.sin(t*1.5
 function typing(m,t){const S=Math.sin,a=S(t*15),b=S(t*17+2.2),P=sitP(m,.45,{px:-.04,pp:.05,cp:.09+.012*S(t*1.5),hp:.18+.05*S(t*.5),hy:.05*S(t*.37),fl:.03,fr:-.09});HD(P,24,[.375,.125+.006*S(t*3),DZ+.075+.004*a],[.10,.29,.70],[.95,-.22,-.16+.05*a],[.05,-.15,-1]);return HD(P,36,[.375,-.125+.006*S(t*3.4),DZ+.075+.004*b],[.10,-.29,.70],[.95,.22,-.16+.05*b],[.05,.15,-1])}
 // つまずく、1回目の声かけ、手元での分析、eコーチが働きかける、また動き出す (秒)
 // 家: 番組の途中の声かけは届かない。CMに変わったら立ち、番組に戻るまでにスクワットを2回する
-const CM0=5.9,SQ0=8.3,CM1=SQ0+4*PI/2.3,MW0=3.9,MW1=5.2+6*PI/2.3;
+const CM0=5.9,SQ0=8.3,CM1=SQ0+4*PI/2.3,MW0=3.9,MW1=5.2+8.2;
 const VD0=1.5; // 仕事場: スマホの動画を見始める時刻
 const T0=2.6,T1=3.5,T2=4.5,T3=6.3,T4=7.7;
 function target(i,s,t){const m=MEN[HERO[i]],X=.50*m.s,up=s>6.9&&s<8.3;
@@ -363,12 +373,12 @@ function route(m,R,S,P,sl=.86){let r=R[0];for(const q of R)if(S>=q[0]-.4)r=q;con
 const uturn=(u,T)=>PI*(sm(T/2-.4,T/2+.4,u)+sm(T-.4,T+.4,u)-(1-sm(-.4,.4,u)));
 function others(i,t){const S=SC[i],o=S.o,a=[],sn=Math.sin,add=(k,P,l,h=0)=>{const q=rot(l,S.yaw);a.push(place(MEN[k],P,o[0]+q[0],o[1]+q[1],o[2]+S.box,S.yaw+h))},walk=(k,p,l,h,v={})=>add(k,gait(MEN[k],p,0,v),l,h);
  const write=(k,d,u)=>{const m=MEN[k],w=.5+.5*sn(t*.9+u),P=sitP(m,.45,{px:-.03,pp:.12,cp:.32+.02*sn(t*1.4+u),hp:.50+.10*sn(t*.45+u*2),hy:.10*sn(t*.3+u),fl:.05*sn(u*3),fr:-.09*sn(u*5)});HD(P,24,[.39,.15,.735],[.18,.34,.70],[.75,-.62,-.12],[0,-.1,-1]);HD(P,36,[.37,-.14+.08*w,.75+.004*sn(t*17+u)],[.18,-.33,.71],[.85,.45,-.28+.03*sn(t*9+u)],[.05,.72,-.68]);add(k,P,d)};
- // 家: 器を持って台所に来て、電子レンジで温める。待っている間にスクワットをして、温め終わったら取り出す
+ // 家: 器を持って台所に来て、電子レンジで温める。待っている間にヨガのポーズをして、温め終わったら取り出す
  if(i==1){const m=MEN.homeF,S=scene(),q1=S>90?0:S,k=m.s,U=sm(4.2,4.9,q1)*(1-sm(13.5,14.2,q1)),re=sm(2.8,3.2,q1)*(1-sm(3.4,3.7,q1))+sm(14.2,14.6,q1)*(1-sm(14.9,15.2,q1)),ca=1-sm(3.1,3.5,q1)+sm(14.5,14.7,q1),pr=sm(3.5,3.75,q1)*(1-sm(3.95,4.25,q1)),I=standP(m,{hy:.10*sn(t*.8),hp:.04,dy:.012*sn(t*.7),cp:.02+.10*re,dx:.03*re}),G=tors(m,I);armA(m,I,'l',.04,.10,.22,.10,G);armA(m,I,'r',.04,.10,.22,.10,G);
   const C=I.slice(),r=re;for(const[b,g]of[[24,1],[36,-1]])HD(C,b,[mix(.30,.47,r),g*.085,mix(1.0,1.10,r)*k/.93],[mix(.04,.14,r),g*.27,.99*k/.93],[.85,-g*.35,.12],[.1,-g*.9,.35]);const B_=I.slice();HD(B_,36,[.44,-.20,1.13*k/.93],[.10,-.30,1.0*k/.93],[.9,.1,.2],[0,.3,-1]);
-  let P=I.map((v,j)=>mix(mix(v,C[j],clamp(ca,0,1)),B_[j],pr));if(q1>5.2&&q1<MW1)P=stretch(m,q1-5.2);else{const e=sm(4.7,5.2,q1)*(1-sm(MW1,MW1+.4,q1)),Q=stretch(m,0);P=P.map((v,j)=>mix(v,Q[j],e))}
+  let P=I.map((v,j)=>mix(mix(v,C[j],clamp(ca,0,1)),B_[j],pr));if(q1>5.2&&q1<MW1)P=yoga(m,q1-5.2);else{const e=sm(4.7,5.2,q1)*(1-sm(MW1,MW1+.4,q1)),Q=yoga(m,q1<9?0:8.2);P=P.map((v,j)=>mix(v,Q[j],e))}
   const st=.35*(Math.sin(PI*sm(4.2,4.9,q1))+Math.sin(PI*sm(13.5,14.2,q1)));if(st>.001){const Q=gait(m,q1*.95,0,{slow:.4});P=P.map((v,j)=>mix(v,Q[j],st))}
-  const[Z_,l,h]=route(m,[[.1,2.6,[.78,2.4],[.50,-.80],[1.50,-.40],-PI/2,PI/2-.42]],q1,P);{const w=1-sm(2.45,2.8,q1);if(w>0)for(let j=24;j<48;j++)Z_[j]=mix(Z_[j],C[j],w)}add('homeF',Z_,l,h-U*(PI/2+.38))}
+  const[Z_,l,h]=route(m,[[.1,2.6,[.78,2.4],[.50,-.80],[1.50,-.40],-PI/2,PI/2-.42]],q1,P);{const w=1-sm(2.45,2.8,q1);if(w>0)for(let j=24;j<48;j++)Z_[j]=mix(Z_[j],C[j],w)}add('homeF',Z_,[l[0]-.10*U,l[1]+.34*U],h-U*(PI/2+.38))}
  if(i==2){write('stuM1',[-2.26,-1.7],1);write('stuF2',[-.16,.3],2.2);write('stuM2',[-2.26,.3],3.1);write('stuM1',[-.16,2.3],4.7);
   // 先生: 板書して、席の近くまで歩いてきて話し、また板書に戻る
   const m=MEN.offF,q1=scene(),b=q1<90?Math.max(1-sm(2.7,3.2,q1),sm(11.7,12.1,q1)):0,yw=bw(q1)-(q1>9?.55:.9),D=standP(m,{hp:-.04,hy:-.12,cp:.02,dy:.02*sn(t*.7)}),E=standP(m,{hp:.10+.05*sn(t*1.3),hy:.32*sn(t*.55),cy:.12*sn(t*.55),dx:.012*sn(t*.9),dy:.022*sn(t*.7)}),G=tors(m,D),F=tors(m,E),g=.5+.5*sn(t*1.25),g2=.5+.5*sn(t*1.25+2.1);
