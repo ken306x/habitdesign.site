@@ -1,9 +1,9 @@
 // ---- 人。MakeHuman の人体(CC0)を加工した10人。骨を動かして姿勢を作る。体は 前x 左y 上z、単位はm
 const BN=['H','S','S1','S2','N','D','lC','lU','lF','lW','lT','lK','lA','lB','rC','rU','rF','rW','rT','rK','rA','rB'],EX=['top','lf','li','lp','rf','ri','rp','eye','mou'],MEN={};
-const VM=COM+`attribute vec4 a,n,bi,bw;uniform mat4 V;uniform vec4 b[66];uniform vec3 L,o,tc[8],td[8];uniform vec2 yw;uniform vec3 E;uniform float fz,scl,rv,scan,pz,dq,ol;varying vec3 w,N,tint;varying float h;varying vec4 s1,s2,rp;varying vec3 tin2;
+const VM=COM+`attribute vec4 a,n,bi,bw;uniform mat4 V;uniform vec4 b[66];uniform vec3 L,o,tc[8],td[8];uniform vec2 yw;uniform float fz,scl,rv,scan,pz,dq;varying vec3 w,N,tint;varying float h;varying vec4 s1,s2,rp;varying vec3 tin2;
 vec3 qr(vec4 q,vec3 v){return v+2.*cross(q.xyz,cross(q.xyz,v)+q.w*v);}
 void main(){vec4 p=vec4(a.xyz*.00025,1.),x=vec4(0.),y=vec4(0.),z=vec4(0.);vec3 q=vec3(0.),m;for(int i=0;i<4;i++){int k=int(bi[i]+.5)*3;vec4 X=b[k],Y=b[k+1];x+=X*bw[i];y+=Y*bw[i];z+=b[k+2]*bw[i];if(dq>.5)q+=bw[i]*(qr(X,p.xyz)+2.*(X.w*Y.xyz-Y.w*X.xyz+cross(X.xyz,Y.xyz)));}if(dq>.5){float l=1./length(x);x*=l;y*=l;q=mix(q,qr(x,p.xyz)+2.*(x.w*y.xyz-y.w*x.xyz+cross(x.xyz,y.xyz)),.55);m=qr(x,n.xyz);}else{q=vec3(dot(x,p),dot(y,p),dot(z,p));m=vec3(dot(x.xyz,n.xyz),dot(y.xyz,n.xyz),dot(z.xyz,n.xyz));}
-float r=fract(sin(dot(a.xyz,vec3(.0129,.0782,.0377)))*437.58);h=1.;if(rv<1.){h=smoothstep(r*.7,r*.7+.3,rv);q+=(1.-h)*vec3((r-.5)*.5,(fract(r*7.3)-.5)*.5,.5+r*.9);}q*=scl;w=vec3(q.x*yw.x-q.y*yw.y,q.x*yw.y+q.y*yw.x,q.z)+o;if(scan>-90.){h=exp(-pow((q.z-scan)/.07,2.));if(abs(a.w-3.)<.5)h*=r<.72?0.:.8;}gl_PointSize=pz;N=normalize(vec3(m.x*yw.x-m.y*yw.y,m.x*yw.y+m.y*yw.x,m.z));w+=N*ol*(a.w>4.5&&a.w<5.5||a.w>6.5&&a.w<7.5?0.:abs(a.w-2.)<.5?.8:1.);if(ol>0.)w+=normalize(w-E)*(abs(a.w-2.)<.5?.045:.008);{int ci=int(min(a.w,7.)+.5);tint=tc[ci];tin2=td[ci];if(a.w>7.5)tint=td[6];}rp=vec4(p.xyz,a.w);s1=vec4(9.);s2=vec4(9.);if(fz>-900.){w.xy-=L.xy/L.z*(w.z-fz);w.z=fz+.012;}gl_Position=V*vec4(w,1.);}`;
+float r=fract(sin(dot(a.xyz,vec3(.0129,.0782,.0377)))*437.58);h=1.;if(rv<1.){h=smoothstep(r*.7,r*.7+.3,rv);q+=(1.-h)*vec3((r-.5)*.5,(fract(r*7.3)-.5)*.5,.5+r*.9);}q*=scl;w=vec3(q.x*yw.x-q.y*yw.y,q.x*yw.y+q.y*yw.x,q.z)+o;if(scan>-90.){h=exp(-pow((q.z-scan)/.07,2.));if(abs(a.w-3.)<.5)h*=r<.72?0.:.8;}gl_PointSize=pz;N=normalize(vec3(m.x*yw.x-m.y*yw.y,m.x*yw.y+m.y*yw.x,m.z));{int ci=int(min(a.w,7.)+.5);tint=tc[ci];tin2=td[ci];if(a.w>7.5)tint=td[6];}rp=vec4(p.xyz,a.w);s1=vec4(9.);s2=vec4(9.);if(fz>-900.){w.xy-=L.xy/L.z*(w.z-fz);w.z=fz+.012;}gl_Position=V*vec4(w,1.);}`;
 // 顔と服の描き込み。形は増やさず、立った姿の座標 rp をもとに面の上へ描く
 const PAINT=`varying vec3 tin2;varying vec4 rp;uniform vec3 eye,mou,aS,aW;uniform vec4 lz,pat;uniform float cs,wm;uniform vec4 fa;uniform vec3 e7,sk2;
 #define E7 e7
@@ -13,22 +13,22 @@ float bx(vec2 p,vec2 b,float w){vec2 q=abs(p)-b;float d=max(q.x,q.y);return li(d
 float hs(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
 float ga(float x,float s){return exp(-x*x/(s*s));}
 // 顔。fa: x 笑顔 y 目を閉じる z 口を開ける w 目の向き、wm: 女性1 男性0
-void face(inout vec3 c,inout float fl,vec3 p,float ay){vec3 sk=c;float u_=eye.y,q=pat.w/u_,sg=sign(p.y),J=fa.x,K=fa.y,O=fa.z;vec2 e=vec2((ay-u_*1.02)/u_,(p.z-eye.z)/u_+.13);float f=step(eye.x-.050,p.x)*step(eye.z-.14,p.z);if(f<.5)return;float a=.012+q;
+void face(inout vec3 c,inout float fl,vec3 p,float ay){vec3 sk=c;float u_=eye.y,q=pat.w/u_,sg=sign(p.y),J=fa.x,K=fa.y,O=fa.z;vec2 e=vec2((ay-u_)/u_,(p.z-eye.z)/u_);float f=step(eye.x-.050,p.x)*step(eye.z-.14,p.z);if(f<.5)return;float a=.012+q;
  // 肌の明るさをそろえる
  vec2 m=vec2(p.y,p.z-mou.z)/u_;fl=max(fl,.88*(1.-SS(1.7,3.1,length(vec2(p.y,p.z-mix(eye.z,mou.z,.45))/u_*vec2(1.,.80)))));
  // 頬
  c=mix(c,mix(c,vec3(1.,.50,.45),.55+.45*cs),ga(length((e-vec2(.30,-.72+.05*J))*vec2(.75,1.3)),.36)*(.05+.10*wm+.13*max(J,0.)));
  // まゆ
- float P_=max(J,0.),bx_=(e.x-.02)/.74,bt=mix(.082,.050,wm)*(1.-.60*SS(-.1,1.,bx_))*SS(-.98,-.5,bx_),by=mix(.95,1.08,wm)+.07*P_+.12*max(-J,0.)*(.35-bx_)+.12*bx_-.19*bx_*bx_;c=mix(c,mix(tin2,c,.10+.10*wm),(1.-SS(bt-a*.7,bt+a+.012,abs(e.y-by)))*SS(-.95,-.75,bx_)*(1.-SS(.92,1.02,bx_)));
+ float P_=max(J,0.),bx_=(e.x-.02)/.74,bt=mix(.080,.054,wm)*(1.-.60*SS(-.1,1.,bx_))*SS(-.98,-.5,bx_),by=mix(.80,.88,wm)+.07*P_+.12*max(-J,0.)*(.35-bx_)+.12*bx_-.19*bx_*bx_;c=mix(c,mix(tin2,c,.10+.10*wm),(1.-SS(bt-a*.7,bt+a+.012,abs(e.y-by)))*SS(-.95,-.75,bx_)*(1.-SS(.92,1.02,bx_)));
  // 目。黒目を大きく、縦に長くする
- float W=mix(.62,.70,wm),x=(e.x-.03)/W,x2=min(x*x,1.),ti=mix(.05,.045,wm)*x,oh=mix(.43,.53,wm)*(1.-K)*(1.-.10*P_),ar=(.20*K*P_+.02)*(1.-x2),up=oh*pow(1.-x2,.50)+ti+ar,lo=-mix(.38,.46,wm)*(1.-K)*(1.-.32*P_)*pow(1.-x2,.62)+ti*.6+ar,ins=SS(-a,a,up-e.y)*SS(-a,a,e.y-lo)*(1.-SS(1.-a*2.,1.,abs(x)));
- vec2 g=e-vec2(fa.w*sg*.10,.05+.03*P_);float R=mix(.41,.50,wm),r=length(g*vec2(1.,mix(.86,.80,wm)));vec3 ey=mix(vec3(1.),vec3(.80,.83,.92),SS(up-.05,up-.20,e.y)*0.+SS(up-.22,up-.10,e.y));vec3 ir=mix(E7*2.3+vec3(.10),E7*.75,SS(-.30,.14,g.y));ir=mix(ir,E7*.38,SS(R*.80,R*.92,r));ir=mix(ir,vec3(.06,.04,.05),1.-SS(.15,.18+q,length(g*vec2(1.,.75))));ir+=(E7*.8+.06)*(1.-SS(.02,.10+a,abs(length((g+vec2(0.,.02))*vec2(1.,.9))-R*.72)))*SS(-.05,-.20,g.y);ey=mix(ey,ir,1.-SS(R-a,R+a,r));
- ey=mix(ey,vec3(1.),1.-SS(.125,.125+a,length((g-vec2(-.16*sg,.20))*vec2(1.,.85))));ey=mix(ey,vec3(1.),.9*(1.-SS(.062,.062+a,length(g-vec2(.17*sg,-.20)))));c=mix(c,ey,ins);
- float lw=mix(.058,.078,wm)*(.45+.55*SS(-1.,.4,x)),ex=1.-SS(1.,1.05+.05*wm,abs(x)),wg=e.y-up;vec3 lc=mix(vec3(.12,.08,.09),tin2,.25);c=mix(c,lc,(1.-SS(lw,lw+a*1.3,abs(wg-lw*.4)))*ex*step(-1.03,x));
+ float W=mix(.55,.60,wm),x=(e.x-.03)/W,x2=min(x*x,1.),ti=mix(.05,.045,wm)*x,oh=mix(.36,.47,wm)*(1.-K)*(1.-.10*P_),ar=(.20*K*P_+.02)*(1.-x2),up=oh*pow(1.-x2,.50)+ti+ar,lo=-mix(.29,.35,wm)*(1.-K)*(1.-.32*P_)*pow(1.-x2,.62)+ti*.6+ar,ins=SS(-a,a,up-e.y)*SS(-a,a,e.y-lo)*(1.-SS(1.-a*2.,1.,abs(x)));
+ vec2 g=e-vec2(fa.w*sg*.10,.035+.03*P_);float R=mix(.33,.38,wm),r=length(g*vec2(1.,mix(.86,.80,wm)));vec3 ey=mix(vec3(1.),vec3(.80,.83,.92),SS(up-.05,up-.20,e.y)*0.+SS(up-.22,up-.10,e.y));vec3 ir=mix(E7*2.5+vec3(.16,.10,.06),E7*.75,SS(-.30,.14,g.y));ir=mix(ir,E7*.38,SS(R*.80,R*.92,r));ir=mix(ir,vec3(.06,.04,.05),1.-SS(.12,.15+q,length(g*vec2(1.,.8))));ir+=vec3(.22,.15,.10)*(1.-SS(.02,.10+a,abs(length((g+vec2(0.,.02))*vec2(1.,.9))-R*.72)))*SS(-.05,-.20,g.y);ey=mix(ey,ir,1.-SS(R-a,R+a,r));
+ ey=mix(ey,vec3(1.),1.-SS(.088,.088+a,length((g-vec2(-.13*sg,.17))*vec2(1.,.85))));ey=mix(ey,vec3(1.),.9*(1.-SS(.042,.042+a,length(g-vec2(.13*sg,-.15)))));c=mix(c,ey,ins);
+ float lw=mix(.040,.055,wm)*(.45+.55*SS(-1.,.4,x)),ex=1.-SS(1.,1.05+.05*wm,abs(x)),wg=e.y-up;vec3 lc=mix(vec3(.12,.08,.09),tin2,.25);c=mix(c,lc,(1.-SS(lw,lw+a*1.3,abs(wg-lw*.4)))*ex*step(-1.03,x));
  c=mix(c,lc,mix(.5,1.,wm)*(1.-SS(.026,.03+a,abs(e.y-ti-.05-(e.x-W)*.70)))*SS(W-.08,W-.02,e.x)*(1.-SS(W+.05+.05*wm,W+.09+.05*wm,e.x)));
- c=mix(c,sk*vec3(.72,.52,.48),.75*(1.-K)*(1.-SS(.010,.016+a,abs(e.y-up-mix(.13,.16,wm)+.03*x)))*(1.-SS(.60,.80,abs(x))));c=mix(c,mix(lc,sk,.35),.75*(1.-SS(.010,.014+a,abs(e.y-lo+.010)))*(1.-SS(.85,1.,abs(x)))*SS(-.35,.35,x)*(1.-K));
+ c=mix(c,sk*vec3(.72,.52,.48),.75*(1.-K)*(1.-SS(.010,.016+a,abs(e.y-up-mix(.105,.125,wm)+.03*x)))*(1.-SS(.60,.80,abs(x))));c=mix(c,mix(lc,sk,.35),.75*(1.-SS(.010,.014+a,abs(e.y-lo+.010)))*(1.-SS(.85,1.,abs(x)))*SS(-.35,.35,x)*(1.-K));
  // 鼻は小さな影だけ
- c=mix(c,sk*vec3(.80,.58,.53),.75*ga(length((m-vec2(.03,.66))*vec2(1.,1.7)),.050));
+ c=mix(c,sk*vec3(.80,.58,.53),.75*ga(length((m-vec2(.03,.66))*vec2(1.,1.7)),.062));
  // 口
  float mw=.41+.17*P_+.10*O,mx=m.x/mw,m2=min(mx*mx,1.),cy=(.20*J+.02)*(m2-.35)+.06,e1=1.-m2,op=O*.46*e1,tu=cy+.02*O*e1,tl=cy-op,in_=1.-SS(1.-a,1.,abs(mx)),cl=mix(.05,.10,wm);vec3 lip=mix(sk,vec3(.93,.52,.50),mix(.20,.60,wm)*(.35+.65*cs)*(1.-.45*O)*mix(1.-O,1.,wm));
  c=mix(c,lip,(SS(-a,a,m.y-tl+cl*pow(e1,.7))*SS(-a,a,tl-m.y)+wm*SS(-a,a,tu+.055*e1-m.y)*SS(-a,a,m.y-tu))*in_);
@@ -43,7 +43,7 @@ void paint(inout vec3 c,inout float b,inout float gl,inout float fl){vec3 p=rp.x
   float cuff=SS(.915,.93,t)*ar,hm=(1.-ar)*(1.-SS(hem+.045,hem+.052,p.z));
   if(ty>.5&&ty<1.5){float u=fract(z/.036);float m=SS(.5-px*20.-.02,.5+px*20.+.02,abs(u-.5)*2.);c=mix(c,mix(tin2,c,.42),px*60.>1.?1.:0.);vec3 c0=c;c=mix(tin2,c,m);c=mix(c,mix(tin2,c0,.5),.85*ga(length(vec2(ay-S.y+.012,p.z-S.z+.105)),.058));}
   if(ty>1.5&&ty<2.5){float x=mix(p.x>S.x?p.y:p.y+.03,q.x,ar);float u=fract(z/.066),v=fract(x/.066);float a=SS(.52,.58,u),d=SS(.52,.58,v);c=mix(c,tin2,(a+d)*.42);c=mix(c,vec3(.95,.94,.90),max(li(u-.27,.03),li(v-.27,.03))*.55);}
-  if(ty>2.5&&ty<3.5){float x=mix(p.y,atan(q.x,q.z)*.05,ar),r=sin(x*520.);b+=.0010*r*fd;float cb=ga(ay-.055,.020)*(1.-ar)*step(S.x-.02,p.x);b+=cb*.0045*sin(z*150.+sign(p.y-.055*sign(p.y))*1.57);}
+  if(ty>2.5&&ty<3.5){float x=mix(p.y,atan(q.x,q.z)*.05,ar),r=sin(x*520.);b+=.0010*r*fd;float cb=ga(ay-.055,.020)*(1.-ar)*step(S.x-.02,p.x);b+=cb*.0045*sin(z*150.+sign(p.y-.055*sign(p.y))*1.57);c*=1.-.10*cb*(.5+.5*sin(z*150.));}
   if(ty>3.5&&ty<4.5){float x=mix(p.y,atan(q.x,q.z)*.05,ar);b+=.0012*sin(x*420.)*fd;c*=1.-.35*(li(p.z-wa-.0,.002)*step(.06,ay)*step(ay,.135)+bx(vec2(ay-.098,p.z-wa+.055),vec2(.036,.055),.0016))*(1.-ar)*fr;}
   if(ty>4.5&&ty<5.5){float f=(1.-ar)*fr;c*=1.-.45*f*bx(vec2(ay-.095,p.z-hem-.095),vec2(.042,.011),.0016);c*=1.-.40*f*step(0.,p.y)*bx(vec2(p.y-.085,p.z-S.z+.115),vec2(.026,.006),.0016);c=mix(c,tin2,f*(1.-SS(.0065,.0065+px,length(vec2(p.y-.022,p.z-wa-.035)))));c=mix(c,tin2,ar*step(.0,-q.x)*(1.-SS(.004,.004+px,abs(fract(t*AL/.018)-.5)*.018))*step(.90,t)*step(t,.965)*li(q.x+.02,.004));}
   if(ty>5.5&&ty<6.5){float d=p.z-S.z+.115+ay*.35-(p.x<S.x?.02:0.);float m=max(SS(-.001,.001+px,d),ar);c=mix(c,tin2,m);c=mix(c,vec3(.97),li(d,.006)*(1.-ar));c=mix(c,vec3(.97),li(p.y-.075,.012)*0.+bx(vec2(p.y-.078,p.z-S.z+.150),vec2(.014,.003),.0022)*fr*(1.-ar));}
@@ -58,27 +58,27 @@ void paint(inout vec3 c,inout float b,inout float gl,inout float fl){vec3 p=rp.x
   if(ty>.5&&ty<1.5){float fa=ga(p.x-S.x-.06,.055)*(ga(z-cr+.17,.14)+.7*ga(z-kn,.05));c=mix(c,vec3(.80,.87,.94),fa*.32);c*=.95+.10*hs(floor(p.zy*420.))*fd;c=mix(c,tin2,(li(p.x-S.x-.013,.0011)+li(z-.105,.0014)+li(ay-.012,.0012)*step(cr,z)*fr)*.75);}
   if(ty>1.5&&ty<2.5){c=mix(c,tin2,li(p.x-S.x-.0,.014)*step(z,wa));c=mix(c,tin2,li(z-lz.x*0.-kn-.115,.004)*0.);}}
  else if(k<2.5)face(c,fl,p,ay);
- else if(k<3.5){float a=atan(p.y,p.x+.01);float st=sin(a*46.+sin(p.z*30.)*1.5)+.4*sin(a*97.+p.z*40.);c*=1.+.03*st*fd;float zg=abs(fract(a*4.2)-.5),zr=p.z-eye.z-.098-.014*zg;c=mix(c,c*1.45+vec3(.10,.09,.09),cs*.75*SS(.004+.010*zg,.002+.010*zg,abs(zr)));}
+ else if(k<3.5){float a=atan(p.y,p.x+.01);float st=sin(a*46.+sin(p.z*30.)*1.5)+.4*sin(a*97.+p.z*40.);b+=.0005*st*fd;c*=1.+.07*st*fd;c*=1.+.42*ga(p.z-eye.z-.092-.010*sin(a*23.),.020)*cs;gl=1.;}
  else if(k<4.5){float so=1.-SS(.020,.0215+px,p.z);c=mix(c,vec3(.97,.97,.96),so);c*=1.-.3*li(p.z-.021,.0012);float la=step(S.x+.055,p.x)*step(p.x,S.x+.125)*step(.055,p.z);c=mix(c,vec3(.98),la*li(fract((p.x)/.016)*.016-.008,.0022));c=mix(c,tin2,li(p.x-S.x-.045+(p.z-.05)*.5,.009)*step(.024,p.z)*.9);}
  else if(k>7.5){gl=.6;}
  else if(k>5.5&&k<6.5){gl=.35;}
  else if(k>6.5){c=sk2;face(c,fl,p,ay);}
 }
 `;
-const FM=FC.replace('uniform vec3 an,tint,bgc,lt,shc;','uniform vec3 an,bgc,lt,shc;uniform float olf;varying vec3 tint;\n'+PAINT).replace('void main(){','void main(){if(olf>0.){if(rp.w>4.5&&rp.w<5.5||rp.w>6.5&&rp.w<7.5)discard;gl_FragColor=vec4(mix(tint*tint*vec3(.34,.30,.38)+vec3(.03,.035,.07),bgc*.78,olf-.1),1.);return;}if(mode>4.5){vec2 d=gl_PointCoord-.5;if(mode<5.5&&dot(d,d)>.25)discard;float q=1.;if(mode>5.5){q=1.-abs(dot(normalize(N),normalize(E-w)));q=.10+.90*q*q;}gl_FragColor=vec4(tint,al*h*q);return;}')
- .replace(',3.)*.16;}',',3.)*.0;}').replace('c=tint*mix(vec3(.60,.66,.80),vec3(1.06),k);','vec3 tc_=tint;float bh=0.,gl=0.,fl=0.;if(mode<3.5&&pat.w<.02){paint(tc_,bh,gl,fl);vec3 X=dFdx(w),Y=dFdy(w),r1=cross(Y,nn),r2=cross(nn,X);float dt=dot(X,r1);vec3 gd=sign(dt)*(dFdx(bh)*r1+dFdy(bh)*r2);nn=normalize(abs(dt)*nn-gd*mix(.0,.22,step(rp.w,1.5))*(pat.x>2.5&&pat.x<3.5&&rp.w<.5?0.:1.)*clamp(1.5-pat.w*260.,0.,1.));}float kk=.5+.5*dot(nn,normalize(vec3(-.55,-.35,.75)));k=mix(k,kk,.9);k=mix(k,.72,fl);float isk=(abs(rp.w-2.)<.5||rp.w>6.5&&rp.w<7.5)?1.:0.;float hr=step(2.5,rp.w)*step(rp.w,3.5),ce=SS(-.012,.012,k-mix(mix(.385,.43,isk),.56,hr));c=tc_*mix(mix(vec3(.66,.72,.86),mix(mix(vec3(.74,.72,.86),vec3(.90,.76,.75),isk),vec3(.68,.62,.74),hr),cs),vec3(1.07),ce);if(gl>.5){vec3 H=normalize(normalize(E-w)+normalize(vec3(-.55,-.35,.75)));c+=tc_*.9*pow(max(dot(nn,H),0.),14.)+.05*pow(max(dot(nn,H),0.),30.);}');
+const FM=FC.replace('uniform vec3 an,tint,bgc,lt,shc;','uniform vec3 an,bgc,lt,shc;varying vec3 tint;\n'+PAINT).replace('void main(){','void main(){if(mode>4.5){vec2 d=gl_PointCoord-.5;if(mode<5.5&&dot(d,d)>.25)discard;float q=1.;if(mode>5.5){q=1.-abs(dot(normalize(N),normalize(E-w)));q=.10+.90*q*q;}gl_FragColor=vec4(tint,al*h*q);return;}')
+ .replace(',3.)*.16;}',',3.)*.16*(1.-fl);}').replace('c=tint*mix(vec3(.60,.66,.80),vec3(1.06),k);','vec3 tc_=tint;float bh=0.,gl=0.,fl=0.;if(mode<3.5&&pat.w<.02){paint(tc_,bh,gl,fl);vec3 X=dFdx(w),Y=dFdy(w),r1=cross(Y,nn),r2=cross(nn,X);float dt=dot(X,r1);vec3 gd=sign(dt)*(dFdx(bh)*r1+dFdy(bh)*r2);nn=normalize(abs(dt)*nn-gd*clamp(1.5-pat.w*260.,0.,1.));}float kk=.5+.5*dot(nn,normalize(vec3(-.55,-.35,.75)));k=mix(k,kk,.9);k=mix(k,.72,fl);float isk=(abs(rp.w-2.)<.5||rp.w>6.5&&rp.w<7.5)?1.:0.;c=tc_*mix(mix(mix(vec3(.60,.66,.80),vec3(.75,.70,.75),cs),vec3(.86,.74,.72),isk*cs),vec3(1.10-.03*isk),mix(SS(.05,.95-.15*isk,k),SS(.36,.50,k),isk*.75+step(2.5,rp.w)*step(rp.w,3.5)*.35));if(gl>.5){vec3 H=normalize(normalize(E-w)+normalize(vec3(-.55,-.35,.75)));c+=tc_*.9*pow(max(dot(nn,H),0.),14.)+.05*pow(max(dot(nn,H),0.),30.);}');
 // 服の色。t上 p下 s肌 h髪 k靴 i中 a小物 e目。2つ目は柄や縫い目の色
 const HX=v=>[1,3,5].map(i=>Math.pow(parseInt(v.slice(i,i+2),16)/255,1)),LOOK={
- homeM:[4,0,'#7f9488 #cdbd9d #ecc9ae #5a5a62 #8a5a3c #f8f7f3 #3b3634 #ffffff','#6d8276 #b8a684 #4a4240 #000000 #6d4329 #dddddd #222222 #3a4048'],
- homeF:[1,3,'#f4f1ea #4b5a72 #f0d0b8 #7a4c34 #f3f1ec #ffffff #d08a63 #ffffff','#33496b #3f4c61 #5a4035 #000000 #c9c2b4 #dddddd #a5613f #5a3826'],
- stuF1:[3,1,'#f1e6d2 #587aa3 #f3d6c0 #3a3148 #f5f4f1 #fbfbfa #262a33 #ffffff','#e2d3b8 #d9b27c #4a3532 #000000 #7fa3c8 #dddddd #ea6a4c #4a3350'],
- stuF2:[8,0,'#c79d6b #30394a #f2d3bc #8a5636 #f4f2ee #f7f6f2 #7c3f35 #ffffff','#a97f50 #242b38 #4a3330 #000000 #d8d2c6 #dddddd #5c2c25 #3c4a3c'],
- stuM1:[2,1,'#7fa0b8 #3b4f70 #eec9ae #33303c #efece6 #f9f8f5 #333333 #ffffff','#3d5f7f #c79a63 #3a2c28 #000000 #3b4f70 #dddddd #222222 #33455e'],
- stuM2:[3,0,'#6f8fa0 #b9ad98 #edc8ac #5c3f30 #3e4a5c #ffffff #333333 #ffffff','#5e7c8c #a39781 #382b27 #000000 #ffffff #dddddd #222222 #54391f'],
- offF:[5,3,'#8fa6c4 #39455b #f1d1ba #6a4434 #39455b #fbfaf7 #839bbb #ffffff','#33415c #2e394c #46322e #000000 #28324a #dddddd #5f7899 #30505a'],
- offM:[5,3,'#3f5677 #a79f92 #ebc6aa #30303c #6d4a35 #f5f2ea #384d6b #ffffff','#d6b27a #8f877a #3a2e2a #000000 #54372a #dddddd #22324a #3c3438'],
- jogM:[6,2,'#f2f5f7 #2c3a50 #e6bd9c #2e2c38 #e87354 #ffffff #2b2f36 #ffffff','#2f8fa6 #e87354 #372925 #000000 #ffffff #dddddd #111111 #4c3820'],
- jogF:[6,2,'#f5dfd8 #4c5870 #efcdb4 #8a5a40 #5aa6b5 #ffffff #dddddd #ffffff','#d97f74 #f5dfd8 #4a3430 #000000 #ffffff #dddddd #111111 #5a3426']};
+ homeM:[4,0,'#7f9488 #cdbd9d #ecc9ae #4a4644 #8a5a3c #f8f7f3 #3b3634 #ffffff','#6d8276 #b8a684 #4a4240 #000000 #6d4329 #dddddd #222222 #3a2a22'],
+ homeF:[1,3,'#f4f1ea #4b5a72 #f0d0b8 #4a352b #f3f1ec #ffffff #d08a63 #ffffff','#33496b #3f4c61 #5a4035 #000000 #c9c2b4 #dddddd #a5613f #3d2a20'],
+ stuF1:[3,1,'#f1e6d2 #587aa3 #f3d6c0 #33272a #f5f4f1 #fbfbfa #262a33 #ffffff','#e2d3b8 #d9b27c #4a3532 #000000 #7fa3c8 #dddddd #ea6a4c #35221c'],
+ stuF2:[8,0,'#c79d6b #30394a #f2d3bc #4a3129 #f4f2ee #f7f6f2 #7c3f35 #ffffff','#a97f50 #242b38 #4a3330 #000000 #d8d2c6 #dddddd #5c2c25 #35221c'],
+ stuM1:[2,1,'#7fa0b8 #3b4f70 #eec9ae #2e2624 #efece6 #f9f8f5 #333333 #ffffff','#3d5f7f #c79a63 #3a2c28 #000000 #3b4f70 #dddddd #222222 #2e1f1a'],
+ stuM2:[3,0,'#6f8fa0 #b9ad98 #edc8ac #3b2c26 #3e4a5c #ffffff #333333 #ffffff','#5e7c8c #a39781 #382b27 #000000 #ffffff #dddddd #222222 #2e1f1a'],
+ offF:[5,3,'#8fa6c4 #39455b #f1d1ba #4b352c #39455b #fbfaf7 #839bbb #ffffff','#33415c #2e394c #46322e #000000 #28324a #dddddd #5f7899 #35221c'],
+ offM:[5,3,'#3f5677 #a79f92 #ebc6aa #2d2726 #6d4a35 #f5f2ea #384d6b #ffffff','#d6b27a #8f877a #3a2e2a #000000 #54372a #dddddd #22324a #2e1f1a'],
+ jogM:[6,2,'#f2f5f7 #2c3a50 #e6bd9c #2a2321 #e87354 #ffffff #2b2f36 #ffffff','#2f8fa6 #e87354 #372925 #000000 #ffffff #dddddd #111111 #2e1f1a'],
+ jogF:[6,2,'#f5dfd8 #4c5870 #efcdb4 #573c30 #5aa6b5 #ffffff #dddddd #ffffff','#d97f74 #f5dfd8 #4a3430 #000000 #ffffff #dddddd #111111 #35221c']};
 const PALE={t:[.80,.85,.925],p:[.63,.70,.82],s:[.90,.92,.955],h:[.52,.59,.72],k:[.93,.95,.985],i:[.93,.95,.98],a:[.62,.70,.83],e:[.9,.92,.96]};
 for(const k in LOOK){const l=LOOK[k],a=l[2].split(' ').map(HX),b=l[3].split(' ').map(HX),K='tpshkiae'.split(''),mk=(f,g)=>new Float32Array(K.flatMap((q,i)=>{const c=(g?b:a)[i],y=.3*c[0]+.59*c[1]+.11*c[2],e=PALE[q];return c.map((v,j)=>mix(f?v:q=='h'||q=='e'?v:mix(mix(v,y,.10),1,.07),g?e[j]*(.55+.45*y):e[j]*(.86+.20*y),f))}));l.C=[mk(0,0),mk(0,1),mk(.80,0),mk(.80,1),mk(.42,0),mk(.42,1)]}
 const ad=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],len=a=>Math.hypot(a[0],a[1],a[2]),lp3=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
