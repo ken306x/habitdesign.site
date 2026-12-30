@@ -67,7 +67,7 @@ void paint(inout vec3 c,inout float b,inout float gl,inout float fl){vec3 p=rp.x
 }
 `;
 const FM=FC.replace('uniform vec3 an,tint,bgc,lt,shc;','uniform vec3 an,bgc,lt,shc;varying vec3 tint;\n'+PAINT).replace('void main(){','void main(){if(mode>4.5){vec2 d=gl_PointCoord-.5;if(mode<5.5&&dot(d,d)>.25)discard;float q=1.;if(mode>5.5){q=1.-abs(dot(normalize(N),normalize(E-w)));q=.10+.90*q*q;}gl_FragColor=vec4(tint,al*h*q);return;}')
- .replace(',3.)*.16;}',',3.)*.16*(1.-fl);}').replace('c=tint*mix(vec3(.60,.66,.80),vec3(1.06),k);','vec3 tc_=tint;float bh=0.,gl=0.,fl=0.;if(mode<3.5&&pat.w<.02){paint(tc_,bh,gl,fl);vec3 X=dFdx(w),Y=dFdy(w),r1=cross(Y,nn),r2=cross(nn,X);float dt=dot(X,r1);vec3 gd=sign(dt)*(dFdx(bh)*r1+dFdy(bh)*r2);nn=normalize(abs(dt)*nn-gd*clamp(1.5-pat.w*260.,0.,1.));}float kk=.5+.5*dot(nn,normalize(vec3(-.55,-.35,.75)));k=mix(k,kk,.9);k=mix(k,.72,fl);float isk=(abs(rp.w-2.)<.5||rp.w>6.5&&rp.w<7.5)?1.:0.;c=tc_*mix(mix(mix(vec3(.60,.66,.80),vec3(.75,.70,.75),cs),vec3(.86,.74,.72),isk*cs),vec3(1.10-.03*isk),mix(SS(.05,.95-.15*isk,k),SS(.36,.50,k),isk*.75+step(2.5,rp.w)*step(rp.w,3.5)*.35));if(gl>.5){vec3 H=normalize(normalize(E-w)+normalize(vec3(-.55,-.35,.75)));c+=tc_*.9*pow(max(dot(nn,H),0.),14.)+.05*pow(max(dot(nn,H),0.),30.);}');
+ .replace(',3.)*.16;}',',3.)*.16*(1.-fl);}').replace('c=tint*mix(vec3(.60,.66,.80),vec3(1.06),k);','vec3 tc_=tint;float bh=0.,gl=0.,fl=0.;if(mode<3.5&&pat.w<.02){paint(tc_,bh,gl,fl);vec3 X=dFdx(w),Y=dFdy(w),r1=cross(Y,nn),r2=cross(nn,X);float dt=dot(X,r1);vec3 gd=sign(dt)*(dFdx(bh)*r1+dFdy(bh)*r2);nn=normalize(abs(dt)*nn-gd*clamp(1.5-pat.w*260.,0.,1.));}float kk=.5+.5*dot(nn,normalize(vec3(-.55,-.35,.75)));k=mix(k,kk,.9);k=mix(k,.72,fl);float isk=(abs(rp.w-2.)<.5||rp.w>6.5&&rp.w<7.5)?1.:0.;c=tc_*mix(mix(mix(vec3(.60,.66,.80),vec3(.75,.70,.75),cs),vec3(.86,.74,.72),isk*cs),vec3(1.10-.03*isk),mix(SS(.05,.95-.15*isk,k),SS(.36,.50,k),isk*.75+step(2.5,rp.w)*step(rp.w,3.5)*.35));if(gl>.5){vec3 H=normalize(normalize(E-w)+normalize(vec3(-.55,-.35,.75)));c+=tc_*.9*pow(max(dot(nn,H),0.),14.)+.05*pow(max(dot(nn,H),0.),30.);}if(pat.z>.5){float L=clamp(dot(c,vec3(.299,.587,.114)),0.,1.);c=mix(mix(vec3(.455,.535,.670),vec3(.705,.768,.862),SS(.05,.50,L)),vec3(.972,.978,.988),SS(.42,.96,L));}');
 // 服の色。t上 p下 s肌 h髪 k靴 i中 a小物 e目。2つ目は柄や縫い目の色
 const HX=v=>[1,3,5].map(i=>Math.pow(parseInt(v.slice(i,i+2),16)/255,1)),LOOK={
  homeM:[4,0,'#7f9488 #cdbd9d #ecc9ae #4a4644 #8a5a3c #f8f7f3 #3b3634 #ffffff','#6d8276 #b8a684 #4a4240 #000000 #6d4329 #dddddd #222222 #3a2a22'],
@@ -139,7 +139,7 @@ function sitP(m,sz,o={}){const P=Z(),k=m.s,z=sz+.135;set(P,0,[o.px||0,0,z]);set(
 function standP(m,o={}){const P=Z(),k=m.s,x=o.x||0;set(P,0,[x+(o.dx||0),o.dy||0,m.R.H[2]-.012]);set(P,3,[o.py||0,.02+(o.pp||0),o.pr||0]);set(P,6,[o.cy||0,.03+(o.cp||0),o.cr||0]);set(P,9,[o.hy||0,.06+(o.hp||0),o.hr||0]);set(P,12,[x+.02+(o.fl||0),.10*k,m.h0,0,.12,0]);set(P,18,[x-.02+(o.fr||0),-.10*k,m.h0,0,-.14,0]);return P}
 const DN=[0,0,-1];
 // ---- 場面ごとの体の動き。pt 0 は「続けていたが、つまずく」、1 は「変えた働きかけで、また動き出す」
-const HERO=[null,'homeM','stuF1','offF','jogM','offM','homeF','stuF2'],DZ=.695;
+const HERO=[null,'homeM','stuF1','offF','jogM','offM','homeF','stuF2','stuM2','homeF'],DZ=.695;
 function sitTV(m,t,k,u){const br=.012*Math.sin(t*1.5),P=sitP(m,.415,{px:-.02,pp:mix(-.30,-.10,u),cp:.10+br,cy:.05+.16*k,hp:mix(mix(.10,.34,k),.06,u),hy:mix(.26,.80,k)+.03*Math.sin(t*.6),fx:.44*m.s,fl:.05});HD(P,24,[.30,.15,.665+br*.3],[.02,.33,.76],[.92,-.22,-.22],[.05,-.12,-1]);return HD(P,36,[.31,-.13,.665+br*.3],[.02,-.33,.76],[.92,.22,-.22],[.05,.12,-1])}
 function rise(m){const P=sitP(m,.415,{px:.17,pp:.55,cp:.86,hp:.25,fx:.42*m.s});P[2]+=.15;HD(P,24,[.50,.15,.56],[.22,.33,.72],[.55,.05,-.7],[-.5,-.1,-.85]);return HD(P,36,[.50,-.15,.56],[.22,-.33,.72],[.55,-.05,-.7],[-.5,.1,-.85])}
 // 家の女性: 電子レンジを待つ間のヨガ。片足を軸足の内側にそえ、胸の前で手を合わせる。左右を1回ずつ
@@ -167,14 +167,13 @@ function typing(m,t){const S=Math.sin,a=S(t*15),b=S(t*17+2.2),P=sitP(m,.45,{px:-
 // つまずく、1回目の声かけ、手元での分析、eコーチが働きかける、また動き出す (秒)
 // 家: 番組の途中の声かけは届かない。CMに変わったら立ち、番組に戻るまでにスクワットを2回する
 const CM0=5.9,SQ0=8.3,CM1=SQ0+4*PI/2.3,MW0=3.9,MW1=5.2+8.2;
-const VD0=1.5; // 仕事場: スマホの動画を見始める時刻
 const T0=2.6,T1=3.5,T2=4.5,T3=6.3,T4=7.7;
 function target(i,s,t){const m=MEN[HERO[i]],X=.50*m.s,up=s>6.9&&s<8.3;
  if(i==1)return s<T4?sitTV(m,t,sm(3.55,3.85,s)*(1-sm(4.35,4.7,s)),sm(6.5,7.0,s)):s<SQ0?rise(m):s<CM1?stretch(m,s-SQ0,X):s<CM1+.5?rise(m):sitTV(m,t,0,0);
  if(i==2)return up?lookup(m,t,1):s<1.7||s>=T4?writing(m,t):slump(m,t);
- if(i==3)return s<VD0||s>=T4-.3?typing(m,t):cafePhone(m,t);
+ if(i==3)return workAt(s,t)[0];
  if(i==5)return s<T0||s>=T4+.1?talkSit(m,t,0):cafePhone(m,t);
- if(i==6)return shopP(m,s,t);if(i==7)return tripP(m,s,t);
+ if(i==6)return shopP(m,s,t);if(i==7)return tripP(m,s,t);if(i==8)return stairAt(s,t)[0];if(i==9)return walkAt(s,t,m)[0];
  const Gt=gait(m,rp,rg,{lean:.10*(1-rg)});if(rq<=0)return Gt;const Q=pant(m,t,sm(6.9,7.5,s));return Gt.map((v,j)=>mix(v,Q[j],rq))}
 // カフェ: コーヒーを飲んでくつろぐ、スマホに見入る
 const sipK=s=>{const c=s<T0?s+.2:s-T4-.5;return sm(0,.7,c%3.4)*(1-sm(1.3,2.0,c%3.4))*(c>0?1:0)};
@@ -199,6 +198,36 @@ let TRC=[];function tripAt(S,t){S=S>90?0:S;if(TRC[0]===S&&TRC[1]===t)return TRC[
  const r=route(m,tripR(0,0),S,P),q=pull(S);if(q>0){const Q=r[0].slice();HD(Q,36,[-.20,-.24*m.s,.845*m.s],[-.10,-.34*m.s,1.06*m.s],[-.35,0,-.94],[.2,1,0]);for(let j=36;j<48;j++)r[0][j]=mix(r[0][j],Q[j],q)}
  if(S>TR0+.5&&S<TR1-.4)r[2]=mix(TA0,TB0,sm(6.9,7.6,S));TRC=[S,t,r];return r}
 function tripP(m,s,t){return tripAt(s,t)[0]}
+// 仕事場: 長く座って肩がこわばる。ネコの合図で立ち、同僚の立っているテーブルまで歩いて、一緒に話す
+const WU0=7.8,WU1=8.7,WK0=9.3,WK1=11.7,WKR=[[WK0,WK1,[-.14,-1.6],[-.46,-.2],[-.46,1.50],0,PI]];
+function talkP(m,t,u,o,z0=.955){const S=Math.sin,g=Math.pow(.5+.5*S(t*.55+u),2),e=.5+.5*S(t*2.1+u),P=standP(m,{pp:.05,cp:.07+.03*g,hp:.08+.10*(1-g)+.03*S(t*1.6+u)*(1-g),hy:.12*S(t*.5+u),dy:.02*S(t*.6+u),fr:-.06}),q=o?24:36,s=o?1:-1;HD(P,o?36:24,[.36,-s*.16,z0+.02],[.10,-s*.36,1.02],[.9,s*.3,-.12],[0,s*.2,-1]);HD(P,q,[mix(.34,.36,g),s*mix(.17,.20,g),mix(z0+.02,z0+.20+.07*e,g)],[.10,s*.35,1.0],[.85,-s*mix(.3,.05,g),mix(-.12,.45,g)],[0,-s*mix(.2,.7,g),mix(-1,.5,g)]);return P}
+// 肩に手を当てて、首をゆっくり回す
+function sore(m,t){const S=Math.sin,P=sitP(m,.45,{px:-.05,pp:.10,cp:.20+.012*S(t*1.5),cr:-.04,hp:.20+.08*S(t*1.6),hr:-.20-.07*S(t*1.6+1.2),hy:-.10,fl:.03,fr:-.09}),G=tors(m,P),U=G.lU,r=.018*S(t*5);HD(P,24,[.37,.17,DZ+.045],[.12,.32,.71],[.9,-.3,-.1],[0,-.2,-1]);return HD(P,36,[U[0]+.095,U[1]-.105+r*.4,U[2]+.045+r],[U[0]+.27,U[1]-.30,U[2]-.15],[-.62,.75,.12],[-.35,-.25,-.9])}
+let WKC=[];function workAt(S,t){S=S>90?0:S;if(WKC[0]===S&&WKC[1]===t)return WKC[2];const m=MEN.offF,sn=Math.sin,sh=P=>{P=P.slice();for(const j of[0,12,18,24,27,36,39])P[j]-=.12;return P},bl_=(a,b,w)=>w<=0?a:w>=1?b:a.map((v,j)=>mix(v,b[j],w));let P;
+ if(S<WU1){const ti=sm(.4,2.6,S),A=typing(m,t);A[4]+=.07*ti;A[7]+=.16*ti;A[10]+=.10*ti;P=bl_(A,sore(m,t),sm(2.5,3.1,S)*(1-sm(6.3,6.8,S)));P=sh(bl_(P,lookup(m,t,0),sm(6.3,6.8,S)));
+  if(S>WU0-.4){const r=sitP(m,.45,{px:.06,pp:.48,cp:.50,hp:.05});r[2]+=.10;HD(r,24,[.36,.18,DZ+.045],[.12,.33,.78],[.9,-.2,-.2],[0,-.1,-1]);HD(r,36,[.36,-.18,DZ+.045],[.12,-.33,.78],[.9,.2,-.2],[0,.1,-1]);P=bl_(P,sh(r),sm(WU0-.4,WU0+.25,S))}}
+ const o=sm(WU1-.1,WU1+.25,S)*(1-sm(WK0-.35,WK0,S)),I=standP(m,{pp:-.03*o,cp:.02-.16*o,hp:.02-.10*o}),G=tors(m,I);armA(m,I,'l',.05-.28*o,.10+.16*o,.25,.1,G);armA(m,I,'r',.05-.28*o,.10+.16*o,.25,.1,G);
+ P=P?bl_(P,I,sm(WU0+.15,WU1,S)):I;const r=route(m,WKR,S,S<WK0?P:bl_(I,talkP(m,t,.9,0),sm(WK1-.1,WK1+.6,S)));WKC=[S,t,r];return r}
+
+// 階段: エレベーターを待つ列に並ぶが、隣の階段に気づいて自分の足で上る。XS から RUN ずつ進み、RIS ずつ上がる
+const XS=-.35,RUN=.28,RIS=.17,NS=11,YS=.68,CL0=7.1,CL1=12.5,kx=n=>XS+RUN*(n-.5),kz=k=>RIS*clamp(k,0,NS),bz=n=>RIS*(clamp(n+.45,0,NS+.0)+clamp(n-.55,0,NS))/2;
+function climbP(m,n){const k0=m.s,P=standP(m,{pp:.06,cp:.10,hp:-.02,dy:.02*Math.cos(PI*n)}),X=[],b=bz(n),on_=sm(-1.6,-.6,n)*(1-sm(NS,NS+1,n));P[2]=m.R.H[2]-mix(.03,.085,on_)*k0+.014*Math.cos(2*PI*n);
+ for(const f of[0,1]){const u=(n-f+.6)/2,j=Math.floor(u),fr=u-j,k=2*j+f,w=fr<.6?0:(fr-.6)/.4,x=RUN*(k-n)+2*RUN*sm(.12,1,w),z=mix(kz(k),kz(k+2),sm(0,.62,w))-b+.075*Math.sin(PI*w),i=f?18:12,g=f?-1:1;X.push(x);P[i]=x;P[i+1]=g*.075*k0;P[i+2]=m.h0+z;P[i+3]=.60*sm(.46,.62,fr)*(1-sm(.72,.95,fr));P[i+4]=g*.05;P[i+5]=0}
+ const a=(X[0]-X[1])/.34,G=tors(m,P);armA(m,P,'l',-.02-.46*a,.10,.50+.18*Math.max(0,-a),.12,G,.1);armA(m,P,'r',-.02+.46*a,.10,.50+.18*Math.max(0,a),.12,G,.1);return P}
+const climbN=(S,a,b,n1)=>{const k=clamp((S-a)/(b-a),0,1),e=.12;return-1.6+(n1+1.6)*(k<e?k*k/(2*e*(1-e)):k>1-e?1-(1-k)*(1-k)/(2*e*(1-e)):(k-e/2)/(1-e))};
+// 待つ位置 A から階段の前へ歩き、上って n1 段の先まで行く。返す値は [姿勢, 位置, 向き, 高さ, 段]
+function upAt(m,S,R,P,a,b,n1,E){if(S<a){const r=route(m,R,S,P);return[...r,0,-1.6]}const n=climbN(S,a,b,n1),C=climbP(m,n),I=standP(m),k=sm(a,a+.3,S),e=sm(b-.35,b+.25,S),Q=C.map((v,j)=>mix(mix(I[j],v,k),E?E[j]:v,E?e:0));return[Q,[kx(n),YS],0,bz(n),n]}
+let STC=[];function stairAt(S,t){S=S>90?0:S;if(STC[0]===S&&STC[1]===t)return STC[2];const m=MEN.stuM2,sn=Math.sin,ch=sm(2.9,3.4,S)*(1-sm(4.3,4.8,S)),lk=sm(4.2,4.8,S),up=sm(2.4,2.8,S)*(1-lk),P=standP(m,{hp:-.24*up+.10*lk,hy:-.95*lk+.10*ch*sn(t*1.1),hr:.07*ch,cy:-.34*lk,dy:.02*sn(t*.8)}),G=tors(m,P);armA(m,P,'l',.05,.10,.28,.1,G);armA(m,P,'r',.06,.11,.32,.1,G);
+ if(ch>0){const H=P.slice(),D=G.D;HD(H,36,[D[0]+.10,D[1]-.05,D[2]-.075],[.22,-.26,D[2]-.36],[.10,.45,.75],[-.85,.35,.1]);HD(H,24,[.20,-.06,1.10*m.s],[.05,.33,1.10*m.s],[.2,-.95,.05],[-.9,-.1,-.2]);for(let j=24;j<48;j++)P[j]=mix(P[j],H[j],ch)}
+ const E=S>CL1-.5?talkP(m,t,1.4,0,1.0):null;if(E){const F=tors(m,E);const B=E.slice();armA(m,B,'l',.06,.10,.3,.1,F);const g=.5+.5*sn(t*1.6);armA(m,B,'r',mix(.10,.75,g),mix(.12,.30,g),mix(.6,.95,g),mix(.2,.0,g),F,.5);for(let j=24;j<48;j++)E[j]=B[j]}
+ const r=upAt(m,S,S<4.4?[[-.9,2.5,[-3.9,-1.15],[-2.3,-1.2],[-1.55,-.42],0,PI/2-.08]]:[[5.9,CL0,[-1.55,-.42],[-1.50,.60],[kx(-1.6),YS],PI/2-.08,0]],P,CL0,CL1,NS+2.1,E);STC=[S,t,r];return r}
+// 朝の散歩: 眠そうにうつむいて歩く。日が昇ると立ち止まり、朝日を浴びて深く息を吸い、軽い足取りで歩き出す
+const WV=S=>mix(.78,1.06,sm(6,9,S))*(1-sm(4.5,5.3,S)+sm(8.9,9.7,S)),WDT=[[0,0]];for(let i=1;i<420;i++){const v=WV(i*.05)*.05,p=WDT[i-1];WDT.push([p[0]+v,p[1]+v/(VW*TW*mix(.80,.95,sm(6,9,i*.05)))])}
+const wdt=S=>{if(S<0)return[S*.78,S*.78/(VW*TW*.8)];const u=Math.min(418,S/.05),i=Math.floor(u);return[0,1].map(j=>mix(WDT[i][j],WDT[i+1][j],u-i))};
+function walkAt(S,t,m){S=S>90?0:S;const sn=Math.sin,[d,ph]=wdt(S),v=clamp(WV(S)/.6,0,1),sl=1-sm(2.6,5.0,S),br=sm(5.2,6.0,S)*(1-sm(8.4,9.1,S)),c=.5-.5*Math.cos((S-5.4)*2*PI/1.75),fr=sm(9,10,S),I=standP(m,{dy:.012*sn(t*.7)}),G0=tors(m,I);armA(m,I,'l',.02,.12,.22,.1,G0);armA(m,I,'r',.02,.12,.22,.1,G0);
+ const A=gait(m,ph/m.s,0,{slow:mix(.80,.98,sm(6,9,S))}),P=I.map((q,j)=>mix(q,A[j],v));P[7]+=.17*sl-.05*fr;P[10]+=.30*sl-.09*fr+.03*sl*sn(t*1.3);P[9]+=.34*sm(3.2,4.4,S)*(1-sm(8.6,9.3,S))+.12*fr*sn(t*.8);
+ if(br>0){P[7]-=br*(.06+.13*c);P[10]-=br*(.10+.13*c);P[2]+=br*.010*c;const G=tors(m,P),Q=P.slice();for(const s of['l','r'])armA(m,Q,s,mix(.10,.55,c),mix(.20,1.02,c),mix(.22,.12,c),mix(.05,-.22,c),G,.9);for(let j=24;j<48;j++)P[j]=mix(P[j],Q[j],br)}
+ return[P,[.15,3.3-d],-PI/2+.95*br]}
 
 // ---- 表情と、うれしい動き
 // 姿勢 P に足す: 笑って体がゆれる、こぶしをにぎる、拍手、口に手をそえる、手をふる
@@ -213,27 +242,33 @@ const burst=(t,u=0)=>sm(.0,.55,Math.sin(t*1.25+u)),HSH={homeM:.1,homeF:1.3,stuF1
 function joyHero(i,m,P,S,t){if(S>90)return P;const e=(a,b=99,c=b+.4)=>sm(a,a+.4,S)*(1-sm(b,c,S));P=P.slice();
  if(i==1){clap(m,P,t,e(14.8));laugh(P,t,.5*e(14.9))}
  if(i==2){const w=e(11.1);P[9]-=.62*w;P[10]-=.18*w;P[7]-=.10*w;clap(m,P,t,w);laugh(P,t,.5*w)}
- if(i==3){const w=e(11.2);P[9]-=.45*w;P[10]-=.10*w;clap(m,P,t,w);laugh(P,t,.5*w)}
+ if(i==3){const v=e(11.9),w=e(13.9);P[9]+=v*(.10-.42*Math.pow(.5+.5*Math.sin(t*.8),2));P[10]-=.08*v;laugh(P,t,Math.max(v*burst(t*.7,.8)*.7,w*.6));clap(m,P,t,w)}
  if(i==4){const w=e(8.6);P[9]+=.34*w*(.6+.4*Math.sin(t*.9));P[10]-=.10*w;wave(m,P,t,e(10.4,11.9),'l')}
  if(i==5){const w=e(T4+.9),k=burst(t);P[9]-=.48*w;laugh(P,t,w*k);clap(m,P,t,w*k*sm(.2,.8,Math.sin(t*.63+2.4)))}
  if(i==6){const w=e(T4);P[1]+=.018*w*Math.sin(t*4.2);P[8]+=.045*w*Math.sin(t*4.2+.4);P[11]+=.08*w*Math.sin(t*4.2+.8);{const v=e(11.6);P[10]-=.30*v+.10*w;P[9]-=.55*v;P[7]-=.12*v}}
  if(i==7){const w=e(7.2,8.3),v=e(9.9);P[2]+=.014*w*Math.abs(Math.sin(t*7));P[10]-=.06*w;P[9]+=.55*v*(.6+.4*Math.sin(t*.8+.5));laugh(P,t,v*burst(t,1)*.8);yes(m,P,t,0)}
+ if(i==8){const w=e(12.7),k=burst(t,.4);laugh(P,t,w*k*.8);clap(m,P,t,e(14.2))}
+ if(i==9){mouthH(m,P,e(1.0,2.0));wave(m,P,t,e(10.4,11.7),'l');laugh(P,t,.4*e(10.6,12))}
  return P}
 // 顔: [笑顔 -1〜1, 目を閉じる, 口を開ける, 目の向き]
 function mood(i,k,hero,S,t){const h=HSH[k]||0,s=S>90?0:S,out=S>90,e=(a,b=99)=>sm(a,a+.5,s)*(1-sm(b,b+.5,s)),B=burst(t,h),b=(t*.83+h)%3.1<.12?1:0;let J=.45,O=0,K=0,g=.35*Math.sin(t*.5+h);
  const lol=(w,q=1)=>{J=mix(J,1,w);O=Math.max(O,w*(.45+.40*q));K=Math.max(K,q>.8?w*.95:0)},sad=(w,v=-.5)=>{J=mix(J,v,w)};
  if(hero&&!out){if(i==1){J=.6+.2*e(9);O=.25*e(8.5,13.4)*(.5+.5*Math.sin(t*2.3));lol(e(14.8),.4)}
   if(i==2){sad(e(1.7,6.3),-.7);J=mix(J,.75,e(7.9));lol(e(11.3),.7)}
-  if(i==3){sad(e(VD0,6.4),.0);J=mix(J,.7,e(7.9));lol(e(11.4),.6)}
+  if(i==3){sad(e(1.6,6.2),-.6);K=.75*e(3.0,4.2);J=mix(J,.8,e(6.7));O=.25*e(8.7,9.2);O=Math.max(O,.35*e(12)*sm(-.2,.4,Math.sin(t*6)));lol(e(13.9),.6)}
   if(i==4){sad(e(1.0,6.6),-.6);O=Math.max(.25,.55*e(2.4,7)*(.7+.3*Math.sin(t*8.2)));J=mix(J,.95,e(7.6));O=mix(O,.6,e(8))}
   if(i==5){J=.8;O=.35*(1-e(1.8))*sm(-.2,.4,Math.sin(t*3));sad(e(2.2,7.2),.0);J=mix(J,.85,e(7.8));lol(e(8.6)*B)}
   if(i==6){J=mix(.35,.15,e(1,4));sad(e(3.2,6),-.15);J=mix(J,.95,e(6.6));O=.45*e(11.9)}
-  if(i==7){J=.7;sad(e(2.8,6.6),-.45);O=.2*e(3,6);lol(e(7.0,8.5),.25);J=mix(J,.9,e(8.5));lol(e(9.9)*burst(t,1))}}
+  if(i==7){J=.7;sad(e(2.8,6.6),-.45);O=.2*e(3,6);lol(e(7.0,8.5),.25);J=mix(J,.9,e(8.5));lol(e(9.9)*burst(t,1))}
+  if(i==8){J=.2;sad(e(2.6,4.3),-.25);J=mix(J,.9,e(4.7));O=.3*e(7.5,12);lol(e(12.8)*(.4+.6*burst(t,.4)),.7)}
+  if(i==9){J=-.05;K=.55*(1-e(2.6));O=.85*e(1.0,2.0);K=Math.max(K,e(1.0,2.0));J=mix(J,.85,e(4.2));K=Math.max(K,.95*e(5.9,8.2));O=Math.max(O,.18*e(5.6,8.4));J=mix(J,.95,e(9));lol(e(10.3,12.2),.5)}}
  else{if(i==1){J=.6;const q=s-5.2,y=q>.6&&q<7.8?1:0;K=y*(1-Math.exp(-Math.min(q,7.8-q)*3));J=mix(J,.95,e(14));O=.45*e(14.5)}
   if(i==2){J=k=='offF'?.75:.4+.35*B;O=k=='offF'?.45*sm(-.3,.5,Math.sin(t*5.2))*sm(-.2,.2,Math.sin(t*.9)):0}
   if(i==3){if(k=='offM'||k=='stuF2'){J=.75;const n=burst(t,k=='offM'?0:PI);O=.35*(1-n)*sm(-.2,.4,Math.sin(t*6));lol(burst(t*.7)*(.6+.4*n),.9)}else J=.6}
   if(i==4){J=.85;O=.35;if(k=='homeF'||k=='homeM')lol(B)}
   if(i==5){J=.7;if(k=='offF'){sad(e(3,7.2),-.35);J=mix(J,.9,e(8.2));lol(e(8.6)*burst(t,-.5))}else if(k!='stuM2')lol(burst(t,k=='homeF'?2.6:3.1)*.9);else{J=.8;O=.3*B}}
   if(i==6){J=.65+.2*B}
+  if(i==8){J=k=='offF'?.85:.45;if(k=='homeF')J=mix(J,.9,e(6.8));if(k=='offF')lol(e(12.6)*(.5+.5*burst(t,2)),.7);O=k=='homeF'?.25*e(9):O}
+  if(i==9){J=.8;lol(e(10.2,12.2),.4)}
   if(i==7){if(k=='stuM2'){J=.7;sad(e(2.8,6.6),-.4);lol(e(7.0,8.5),.4);J=mix(J,.9,e(8.5));lol(e(9.9)*burst(t,.6))}else{J=.9;O=.4*B}}}
  return[J,Math.max(K,b),O,g]}
