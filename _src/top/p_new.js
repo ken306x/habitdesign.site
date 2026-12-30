@@ -133,16 +133,18 @@ const bw=S=>S>9?mix(.80,.30,clamp((S-12)/2,0,1)):mix(1.10,.52,S<3.2?((c)=>c<1.3?
 let TREES=[];
 function trees(){for(let s=4,i=0;s<PTL;s+=8.5,i++){const p=onPath(s),k=i%3==1?-3.6:3.4+(i%2)*.8,x=p.x-p.dy*k,y=p.y+p.dx*k,z=gz(x,y);if(k<0&&s>12&&s<70)continue;TREES.push([x,y,z,.9+((i*37)%10)*.035])}}
 // ---- カメラ
-const FOV=.31;let cur3=null;
+const FOV=.31;let cur3=null,VHT=780;
+// 顔が大きく映らないように、画面の高さに合わせて人物から離れる。CAP は顔の高さの上限(px)
+const CAP=[31,42],farD=(D,wide)=>Math.max(D,.387*VHT/CAP[wide?1:0]);
 function camAt(i,s,t,wide){const p=sm(5.8,8.2,s);const S=SC[i],sw=RM?0:1;if(!i)return{T:S.T,D:S.w[wide?0:1],ph:S.ph,th:S.th+sw*Math.sin(t*.05)*.05,fr:S.w[wide?0:1]*S.fr,sc:0};let q,z=1;
  if(i==4){const m=mainAt(4),f=onPath(rs+mix(.1,.85,p));q=[f.x,f.y,m.z+1.05];z=mix(.94,1.08,p)}else{const x=i==1?mix(wide?1.55:1.78,wide?1.65:1.86,p):i==2?.30:i==5?.44:i==6?.42:i==7?mix(.55,.40,p):.36,y=i==1?-2.0:i==2||i==5?-1.7:i==7?(wide?-.30:-.46)+(i==at||fl&&fl.a.i==i?clamp(tripAt(Math.min(scene(),13.6),t)[1][1]+.25,-3.3,0)*.72:0):-1.6;q=[...rot([x,y],S.yaw).map((v,j)=>v+S.o[j]),S.o[2]+1.12];z=i==1?(wide?1.06:1.25):i==7&&!wide?1.0:.90}
- {const[c0,c1]=window.JT||JC[i],k=i==7?sm(6.7,8.2,s>90?0:s):sm(7.6,10.4,s>90?0:s);return{T:q,D:S.D[wide?0:1]*z*(1-.05*sw*sm(0,12,s))*mix(1,c1,k),ph:S.ph,th:S.yaw*(i==4?0:1)+S.th+c0*k+sw*(sm(0,12,s)-.5)*.26,fr:S.fr[0],sc:1}}}
-const JC=[0,[-.55,.74],[-1.0,.72],[-.9,.72],[-.5,.72],[-.45,.70],[-.75,.74],[-.5,.86]];
+ {const[c0,c1]=window.JT||JC[i],k=i==7?sm(6.7,8.2,s>90?0:s):sm(7.6,10.4,s>90?0:s);return{T:q,D:farD(S.D[wide?0:1]*z*(1-.05*sw*sm(0,12,s))*mix(1,c1,k),wide)*(i==4&&wide?1.18:1),ph:S.ph+3*k,th:S.yaw*(i==4?0:1)+S.th+c0*k+sw*(sm(0,12,s)-.5)*.26,fr:S.fr[0],sc:1}}}
+const JC=[0,[-.30,.96],[-.50,.96],[-.45,.96],[-.28,.98],[-.20,.96],[-.38,.96],[-.28,1]];
 function cam(t,wide){if(intro!==null){const c=camAt(0,0,t,wide),k=ez(clamp((intro-.7)/4.3,0,1)),L0=Math.log(2.7e7*(wide?.92:1.12)),D=Math.exp(mix(L0,Math.log(c.D),k)),L=Math.log10(D),m=1-sm(Math.log10(c.D),3.9,L);return{T:c.T.map(v=>v*m),D,ph:L>5.1?mix(62,74,sm(5.1,7.4,L)):mix(c.ph,62,sm(Math.log10(c.D),5.1,L)),th:c.th*m,fr:D*2.15,sc:0}}
  if(!fl)return camAt(at,st,t,wide);const a=fl.from||camAt(fl.a.i,fl.s,t,wide),b=camAt(fl.b.i,0,t,wide),k=ez(fl.k),d=Math.hypot(a.T[0]-b.T[0],a.T[1]-b.T[1]),A=a.sc&&b.sc?Math.max(0,Math.log(Math.max(150,d*.85))-(Math.log(a.D)+Math.log(b.D))/2):0,h=Math.pow(Math.sin(PI*k),.55),D=Math.exp(mix(Math.log(a.D),Math.log(b.D),k)+A*h);let dt=b.th-a.th;dt=Math.atan2(Math.sin(dt),Math.cos(dt));
  const kt=a.sc&&!b.sc?k*k*k:!a.sc&&b.sc?1-Math.pow(1-k,4):sm(.12,.88,k);return{T:a.T.map((v,i)=>mix(v,b.T[i],kt)),D,ph:mix(a.ph,b.ph,k)+(a.sc&&b.sc?40:24)*Math.pow(Math.sin(PI*k),.7),th:a.th+dt*k,fr:Math.max(Math.exp(mix(Math.log(a.fr),Math.log(b.fr),k)),D*2.15),sc:mix(a.sc,b.sc,k)}}
 const ez=k=>clamp(k*k*k*(k*(k*6-15)+10),0,1);
-function setup(W,H,t){const asp=W/H,wide=asp>1.1,c=cam(t,wide),ty=FOV,tx=FOV*asp,low=H<560,p0=wide?(low?[.64,.50]:[.60,.56]):[.5,.60],p1=wide?[.60,low?.60:.60]:[.5,.575],px=mix(p0[0],p1[0],c.sc),py=mix(p0[1],p1[1],c.sc),ox=px*2-1,oy=1-py*2,D=c.D,ph=c.ph*RAD;const F=[Math.sin(c.th)*Math.cos(ph),Math.cos(c.th)*Math.cos(ph),-Math.sin(ph)],R=[Math.cos(c.th),-Math.sin(c.th),0],U=cross(R,F),globe=D>1.3e5,q=globe?1e-3:1,T=globe?[0,0,0]:c.T,E=F.map((v,i)=>T[i]-v*D*q),dd=D*q,n=Math.max(dd*.03,D<60?.9:0),f=globe?dd+14000:D<4500?Math.max(dd*9,4500):dd*9+1e5;
+function setup(W,H,t){VHT=H;const asp=W/H,wide=asp>1.1,c=cam(t,wide),ty=FOV,tx=FOV*asp,low=H<560,p0=wide?(low?[.64,.50]:[.60,.56]):[.5,.60],p1=wide?[.60,low?.60:.60]:[.5,.575],px=mix(p0[0],p1[0],c.sc),py=mix(p0[1],p1[1],c.sc),ox=px*2-1,oy=1-py*2,D=c.D,ph=c.ph*RAD;const F=[Math.sin(c.th)*Math.cos(ph),Math.cos(c.th)*Math.cos(ph),-Math.sin(ph)],R=[Math.cos(c.th),-Math.sin(c.th),0],U=cross(R,F),globe=D>1.3e5,q=globe?1e-3:1,T=globe?[0,0,0]:c.T,E=F.map((v,i)=>T[i]-v*D*q),dd=D*q,n=Math.max(dd*.03,D<60?.9:0),f=globe?dd+14000:D<4500?Math.max(dd*9,4500):dd*9+1e5;
  const Pj=new Float32Array([1/tx,0,0,0,0,1/ty,0,0,-ox,-oy,-(f+n)/(f-n),-1,0,0,-2*f*n/(f-n),0]);return cur3={c,D,V:mul(Pj,view(R,U,F,E)),E,F,R,U,q,tx,ty,ox,oy,globe,W,H,wide,sc:c.sc}}
 function pj(s,x,y,z){const V=s.V,w=V[3]*x+V[7]*y+V[11]*z+V[15];return[((V[0]*x+V[4]*y+V[8]*z+V[12])/w*.5+.5)*s.W,(.5-(V[1]*x+V[5]*y+V[9]*z+V[13])/w*.5)*s.H,w]}
 const attr=(b,sz,ty,st,off=0,i=0,nm=false)=>{g.bindBuffer(34962,b);g.enableVertexAttribArray(i);g.vertexAttribPointer(i,sz,ty,nm,st,off)};
