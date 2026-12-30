@@ -15,25 +15,25 @@ float ga(float x,float s){return exp(-x*x/(s*s));}
 // 顔。fa: x 笑顔 y 目を閉じる z 口を開ける w 目の向き、wm: 女性1 男性0
 void face(inout vec3 c,inout float fl,vec3 p,float ay){vec3 sk=c;float u_=eye.y,q=pat.w/u_,sg=sign(p.y),J=fa.x,K=fa.y,O=fa.z;vec2 e=vec2((ay-u_)/u_,(p.z-eye.z)/u_);float f=step(eye.x-.050,p.x)*step(eye.z-.14,p.z);if(f<.5)return;float a=.012+q;
  // 肌の明るさをそろえる
- vec2 m=vec2(p.y,p.z-mou.z)/u_;fl=max(fl,.88*(1.-SS(1.1,2.5,length(vec2(p.y,p.z-mix(eye.z,mou.z,.55))/u_*vec2(1.,.92)))));
+ vec2 m=vec2(p.y,p.z-mou.z)/u_;fl=max(fl,.88*(1.-SS(1.7,3.1,length(vec2(p.y,p.z-mix(eye.z,mou.z,.45))/u_*vec2(1.,.80)))));
  // 頬
- c=mix(c,mix(c,vec3(.97,.50,.44),.55+.45*cs),ga(length((e-vec2(.24,-.92+.07*J))*vec2(.85,1.25)),.46)*(.05+.10*wm+.13*max(J,0.)));
+ c=mix(c,mix(c,vec3(1.,.50,.45),.55+.45*cs),ga(length((e-vec2(.30,-.72+.05*J))*vec2(.75,1.3)),.36)*(.05+.10*wm+.13*max(J,0.)));
  // まゆ
- float bx_=(e.x+.02)/.66,bt=mix(.115,.080,wm)*(1.-.62*SS(-.1,1.,bx_))*SS(-1.05,-.72,bx_),by=.72+.05*wm+.07*max(J,0.)+.10*max(-J,0.)*(.35-bx_)+.11*bx_*(1.-.2*wm)-.17*bx_*bx_;c=mix(c,mix(tin2,c,.12+.12*wm),(1.-SS(bt-a*.7,bt+a+.02,abs(e.y-by)))*SS(-1.05,-.75,bx_)*(1.-SS(.9,1.02,bx_)));
- // 目
- float W=mix(.47,.52,wm),x=e.x/W-.02,x2=min(x*x,1.),ti=.045*x,oh=mix(.285,.345,wm)*(1.-K)*(1.-.22*max(J,0.)),ar=(.16*K*max(J,0.)+.02)*(1.-x2),up=oh*pow(1.-x2,.62)+ti+ar,lo=-mix(.185,.205,wm)*(1.-K)*(1.-.45*max(J,0.))*pow(1.-x2,.75)+ti*.6+ar,ins=SS(-a,a,up-e.y)*SS(-a,a,e.y-lo)*(1.-SS(1.-a*2.,1.,abs(x)));
- vec2 g=e-vec2(fa.w*sg*.12-.012,.045+.02*J);float r=length(g),R=mix(.255,.285,wm);vec3 ey=mix(vec3(.985,.985,.985),vec3(.80,.82,.88),SS(.12,.30,e.y));vec3 ir=mix(E7*1.55+.10,E7*.55,SS(-.16,.16,g.y));ir=mix(ir,E7*.35,SS(R*.72,R*.98,r));ir=mix(ir,vec3(.04,.03,.03),1.-SS(.10,.125+q,r));ey=mix(ey,ir,1.-SS(R-a,R+a,r));ey=mix(ey,vec3(1.),1.-SS(.062,.062+a,length(g-vec2(-.085*sg*sign(1.),.10))));ey=mix(ey,vec3(1.),.65*(1.-SS(.03,.03+a,length(g-vec2(.09*sg,-.10)))));c=mix(c,ey,ins);
- float lw=mix(.040,.058,wm)*(.55+.45*SS(-.9,.5,x))*(1.-.2*K),ex=1.-SS(1.,1.06+.07*wm,abs(x)),wg=e.y-up;c=mix(c,vec3(.13,.09,.09),(1.-SS(lw,lw+a*1.3,abs(wg-lw*.55)))*ex*step(-1.04,x));
- c=mix(c,vec3(.13,.09,.09),wm*(1.-SS(.026,.03+a,abs(e.y-ti-.02-(e.x-W)*.75)))*SS(W-.05,W,e.x)*(1.-SS(W+.07,W+.10,e.x)));
- c=mix(c,sk*vec3(.70,.55,.52),.65*(1.-SS(.012,.018+a,abs(e.y-up-mix(.085,.105,wm)+.03*x)))*(1.-SS(.75,.95,abs(x))));c=mix(c,sk*vec3(.62,.46,.44),.55*(1.-SS(.012,.016+a,abs(e.y-lo+.012)))*(1.-SS(.8,1.,abs(x)))*SS(-.9,-.1,x));
- // 鼻の下の影
- c=mix(c,sk*vec3(.80,.62,.58),.50*ga(length((vec2(abs(m.x)-.17,m.y-.60))*vec2(1.,2.1)),.085));
+ float P_=max(J,0.),bx_=(e.x-.02)/.74,bt=mix(.080,.054,wm)*(1.-.60*SS(-.1,1.,bx_))*SS(-.98,-.5,bx_),by=mix(.80,.88,wm)+.07*P_+.12*max(-J,0.)*(.35-bx_)+.12*bx_-.19*bx_*bx_;c=mix(c,mix(tin2,c,.10+.10*wm),(1.-SS(bt-a*.7,bt+a+.012,abs(e.y-by)))*SS(-.95,-.75,bx_)*(1.-SS(.92,1.02,bx_)));
+ // 目。黒目を大きく、縦に長くする
+ float W=mix(.55,.60,wm),x=(e.x-.03)/W,x2=min(x*x,1.),ti=mix(.05,.045,wm)*x,oh=mix(.36,.47,wm)*(1.-K)*(1.-.10*P_),ar=(.20*K*P_+.02)*(1.-x2),up=oh*pow(1.-x2,.50)+ti+ar,lo=-mix(.29,.35,wm)*(1.-K)*(1.-.32*P_)*pow(1.-x2,.62)+ti*.6+ar,ins=SS(-a,a,up-e.y)*SS(-a,a,e.y-lo)*(1.-SS(1.-a*2.,1.,abs(x)));
+ vec2 g=e-vec2(fa.w*sg*.10,.035+.03*P_);float R=mix(.33,.38,wm),r=length(g*vec2(1.,mix(.86,.80,wm)));vec3 ey=mix(vec3(1.),vec3(.80,.83,.92),SS(up-.05,up-.20,e.y)*0.+SS(up-.22,up-.10,e.y));vec3 ir=mix(E7*2.5+vec3(.16,.10,.06),E7*.75,SS(-.30,.14,g.y));ir=mix(ir,E7*.38,SS(R*.80,R*.92,r));ir=mix(ir,vec3(.06,.04,.05),1.-SS(.12,.15+q,length(g*vec2(1.,.8))));ir+=vec3(.22,.15,.10)*(1.-SS(.02,.10+a,abs(length((g+vec2(0.,.02))*vec2(1.,.9))-R*.72)))*SS(-.05,-.20,g.y);ey=mix(ey,ir,1.-SS(R-a,R+a,r));
+ ey=mix(ey,vec3(1.),1.-SS(.088,.088+a,length((g-vec2(-.13*sg,.17))*vec2(1.,.85))));ey=mix(ey,vec3(1.),.9*(1.-SS(.042,.042+a,length(g-vec2(.13*sg,-.15)))));c=mix(c,ey,ins);
+ float lw=mix(.040,.055,wm)*(.45+.55*SS(-1.,.4,x)),ex=1.-SS(1.,1.05+.05*wm,abs(x)),wg=e.y-up;vec3 lc=mix(vec3(.12,.08,.09),tin2,.25);c=mix(c,lc,(1.-SS(lw,lw+a*1.3,abs(wg-lw*.4)))*ex*step(-1.03,x));
+ c=mix(c,lc,mix(.5,1.,wm)*(1.-SS(.026,.03+a,abs(e.y-ti-.05-(e.x-W)*.70)))*SS(W-.08,W-.02,e.x)*(1.-SS(W+.05+.05*wm,W+.09+.05*wm,e.x)));
+ c=mix(c,sk*vec3(.72,.52,.48),.75*(1.-K)*(1.-SS(.010,.016+a,abs(e.y-up-mix(.105,.125,wm)+.03*x)))*(1.-SS(.60,.80,abs(x))));c=mix(c,mix(lc,sk,.35),.75*(1.-SS(.010,.014+a,abs(e.y-lo+.010)))*(1.-SS(.85,1.,abs(x)))*SS(-.35,.35,x)*(1.-K));
+ // 鼻は小さな影だけ
+ c=mix(c,sk*vec3(.80,.58,.53),.75*ga(length((m-vec2(.03,.66))*vec2(1.,1.7)),.062));
  // 口
- float mw=.52+.17*max(J,0.)+.03*wm,mx=m.x/mw,m2=min(mx*mx,1.),cy=(.24*J+.02)*(m2-.35),e1=1.-m2,op=O*.40*e1,tu=cy+.035*O*e1,tl=cy-op,cu=.15+.03*wm-.045*ga(m.x,.07)-.03*J,cl=mix(.17,.215,wm)*(1.-.2*J),in_=1.-SS(1.-a,1.,abs(mx));vec3 lip=mix(sk,mix(vec3(.80,.47,.42),vec3(.86,.38,.38),wm),mix(.50,.92,wm)*(.35+.65*cs));
- float lp=SS(-a,a,tu+cu*pow(e1,.8)-m.y)*SS(-a,a,m.y-tl+cl*pow(e1,.7))*in_;c=mix(c,lip,lp);c=mix(c,mix(lip,vec3(1.),.45),lp*.6*ga(length((m-vec2(0.,tl-cl*.42))*vec2(.7,2.6)),.12));
- float mo=SS(-a,a,tu-m.y)*SS(-a,a,m.y-tl)*in_*SS(.02,.10,O);vec3 im=mix(vec3(.45,.12,.13),vec3(.86,.42,.42),SS(.3,.0,(m.y-tl)/max(op,.01)));im=mix(im,vec3(.99,.985,.97),SS(-a,a,m.y-(tu-min(op*.62,.17))));c=mix(c,im,mo);
- c=mix(c,sk*vec3(.52,.25,.24),(1.-SS(.012,.016+a,abs(m.y-cy)))*(1.-SS(1.,1.05,abs(mx)))*.85*(1.-mo));
- c=mix(c,sk*vec3(.70,.50,.46),.6*max(J,0.)*ga(length(vec2(abs(m.x)-mw-.02,m.y-cy-.01)),.045));}
+ float mw=.41+.17*P_+.10*O,mx=m.x/mw,m2=min(mx*mx,1.),cy=(.20*J+.02)*(m2-.35)+.06,e1=1.-m2,op=O*.46*e1,tu=cy+.02*O*e1,tl=cy-op,in_=1.-SS(1.-a,1.,abs(mx)),cl=mix(.05,.10,wm);vec3 lip=mix(sk,vec3(.93,.52,.50),mix(.20,.60,wm)*(.35+.65*cs)*(1.-.45*O)*mix(1.-O,1.,wm));
+ c=mix(c,lip,(SS(-a,a,m.y-tl+cl*pow(e1,.7))*SS(-a,a,tl-m.y)+wm*SS(-a,a,tu+.055*e1-m.y)*SS(-a,a,m.y-tu))*in_);
+ float mo=SS(-a,a,tu-m.y)*SS(-a,a,m.y-tl)*in_*SS(.02,.10,O);vec3 im=mix(vec3(.70,.30,.28),vec3(.97,.62,.58),SS(.42,.10,(m.y-tl)/max(op,.01)));im=mix(im,vec3(1.,.99,.98),SS(-a,a,m.y-(tu-min(op*.34,.10))));c=mix(c,im,mo);
+ c=mix(c,sk*vec3(.50,.23,.21),(1.-SS(.013,.018+a,abs(m.y-tu)))*(1.-SS(1.,1.06,abs(mx)))*.9);}
 void paint(inout vec3 c,inout float b,inout float gl,inout float fl){vec3 p=rp.xyz;float k=rp.w,ay=abs(p.y),fr=step(eye.x-.17,p.x);float px=pat.w,hem=lz.x,wa=lz.y,cr=lz.z,kn=lz.w;
  vec3 S=vec3(aS.x,aS.y,aS.z),A=aW-aS;float AL=length(A);vec3 q=vec3(p.x,ay,p.z)-S;float t=dot(q,A)/(AL*AL),ar=SS(.125,.135,t)*SS(S.y+.018,S.y+.024,ay)*step(length(q-A*t),.165);float an=atan(p.y,p.x-S.x+.02),fd=1./(1.+px*260.);
  if(k>4.5&&k<5.5&&(ay>aS.y-.045||ay>.085&&p.z>aS.z-.13||p.x<aS.x-.055&&p.z<aS.z+.05))discard;
@@ -66,7 +66,7 @@ void paint(inout vec3 c,inout float b,inout float gl,inout float fl){vec3 p=rp.x
 }
 `;
 const FM=FC.replace('uniform vec3 an,tint,bgc,lt,shc;','uniform vec3 an,bgc,lt,shc;varying vec3 tint;\n'+PAINT).replace('void main(){','void main(){if(mode>4.5){vec2 d=gl_PointCoord-.5;if(mode<5.5&&dot(d,d)>.25)discard;float q=1.;if(mode>5.5){q=1.-abs(dot(normalize(N),normalize(E-w)));q=.10+.90*q*q;}gl_FragColor=vec4(tint,al*h*q);return;}')
- .replace('c=tint*mix(vec3(.60,.66,.80),vec3(1.06),k);','vec3 tc_=tint;float bh=0.,gl=0.,fl=0.;if(mode<3.5&&pat.w<.02){paint(tc_,bh,gl,fl);vec3 X=dFdx(w),Y=dFdy(w),r1=cross(Y,nn),r2=cross(nn,X);float dt=dot(X,r1);vec3 gd=sign(dt)*(dFdx(bh)*r1+dFdy(bh)*r2);nn=normalize(abs(dt)*nn-gd*clamp(1.5-pat.w*260.,0.,1.));}float kk=.5+.5*dot(nn,normalize(vec3(-.55,-.35,.75)));k=mix(k,kk,.9);k=mix(k,.72,fl);float isk=(abs(rp.w-2.)<.5||rp.w>6.5&&rp.w<7.5)?1.:0.;c=tc_*mix(mix(mix(vec3(.60,.66,.80),vec3(.75,.70,.75),cs),vec3(.86,.74,.72),isk*cs),vec3(1.10-.03*isk),SS(.05,.95-.15*isk,k));if(gl>.5){vec3 H=normalize(normalize(E-w)+normalize(vec3(-.55,-.35,.75)));c+=tc_*.9*pow(max(dot(nn,H),0.),14.)+.05*pow(max(dot(nn,H),0.),30.);}');
+ .replace(',3.)*.16;}',',3.)*.16*(1.-fl);}').replace('c=tint*mix(vec3(.60,.66,.80),vec3(1.06),k);','vec3 tc_=tint;float bh=0.,gl=0.,fl=0.;if(mode<3.5&&pat.w<.02){paint(tc_,bh,gl,fl);vec3 X=dFdx(w),Y=dFdy(w),r1=cross(Y,nn),r2=cross(nn,X);float dt=dot(X,r1);vec3 gd=sign(dt)*(dFdx(bh)*r1+dFdy(bh)*r2);nn=normalize(abs(dt)*nn-gd*clamp(1.5-pat.w*260.,0.,1.));}float kk=.5+.5*dot(nn,normalize(vec3(-.55,-.35,.75)));k=mix(k,kk,.9);k=mix(k,.72,fl);float isk=(abs(rp.w-2.)<.5||rp.w>6.5&&rp.w<7.5)?1.:0.;c=tc_*mix(mix(mix(vec3(.60,.66,.80),vec3(.75,.70,.75),cs),vec3(.86,.74,.72),isk*cs),vec3(1.10-.03*isk),mix(SS(.05,.95-.15*isk,k),SS(.36,.50,k),isk*.75+step(2.5,rp.w)*step(rp.w,3.5)*.35));if(gl>.5){vec3 H=normalize(normalize(E-w)+normalize(vec3(-.55,-.35,.75)));c+=tc_*.9*pow(max(dot(nn,H),0.),14.)+.05*pow(max(dot(nn,H),0.),30.);}');
 // 服の色。t上 p下 s肌 h髪 k靴 i中 a小物 e目。2つ目は柄や縫い目の色
 const HX=v=>[1,3,5].map(i=>Math.pow(parseInt(v.slice(i,i+2),16)/255,1)),LOOK={
  homeM:[4,0,'#7f9488 #cdbd9d #ecc9ae #4a4644 #8a5a3c #f8f7f3 #3b3634 #ffffff','#6d8276 #b8a684 #4a4240 #000000 #6d4329 #dddddd #222222 #3a2a22'],
@@ -209,16 +209,16 @@ const burst=(t,u=0)=>sm(.0,.55,Math.sin(t*1.25+u)),HSH={homeM:.1,homeF:1.3,stuF1
 // 主役の動き。場面の終わりに、うまくいった喜びが出る
 function joyHero(i,m,P,S,t){if(S>90)return P;const e=(a,b=99,c=b+.4)=>sm(a,a+.4,S)*(1-sm(b,c,S));P=P.slice();
  if(i==1){clap(m,P,t,e(14.8));laugh(P,t,.5*e(14.9))}
- if(i==2){const w=e(11.1);P[9]-=.42*w;P[10]-=.18*w;P[7]-=.10*w;clap(m,P,t,w);laugh(P,t,.5*w)}
+ if(i==2){const w=e(11.1);P[9]-=.62*w;P[10]-=.18*w;P[7]-=.10*w;clap(m,P,t,w);laugh(P,t,.5*w)}
  if(i==3){const w=e(11.2);P[9]-=.45*w;P[10]-=.10*w;clap(m,P,t,w);laugh(P,t,.5*w)}
  if(i==4){const w=e(8.6);P[9]+=.34*w*(.6+.4*Math.sin(t*.9));P[10]-=.10*w;wave(m,P,t,e(10.4,11.9),'l')}
- if(i==5){const w=e(T4+.9),k=burst(t);P[9]-=.30*w;laugh(P,t,w*k);clap(m,P,t,w*k*sm(.2,.8,Math.sin(t*.63+2.4)))}
+ if(i==5){const w=e(T4+.9),k=burst(t);P[9]-=.48*w;laugh(P,t,w*k);clap(m,P,t,w*k*sm(.2,.8,Math.sin(t*.63+2.4)))}
  if(i==6){const w=e(T4);P[1]+=.018*w*Math.sin(t*4.2);P[8]+=.045*w*Math.sin(t*4.2+.4);P[11]+=.08*w*Math.sin(t*4.2+.8);{const v=e(11.6);P[10]-=.30*v+.10*w;P[9]-=.55*v;P[7]-=.12*v}}
  if(i==7){const w=e(7.2,8.3),v=e(9.9);P[2]+=.014*w*Math.abs(Math.sin(t*7));P[10]-=.06*w;P[9]+=.55*v*(.6+.4*Math.sin(t*.8+.5));laugh(P,t,v*burst(t,1)*.8);yes(m,P,t,0)}
  return P}
 // 顔: [笑顔 -1〜1, 目を閉じる, 口を開ける, 目の向き]
 function mood(i,k,hero,S,t){const h=HSH[k]||0,s=S>90?0:S,out=S>90,e=(a,b=99)=>sm(a,a+.5,s)*(1-sm(b,b+.5,s)),B=burst(t,h),b=(t*.83+h)%3.1<.12?1:0;let J=.45,O=0,K=0,g=.35*Math.sin(t*.5+h);
- const lol=(w,q=1)=>{J=mix(J,1,w);O=Math.max(O,w*(.45+.40*q));K=Math.max(K,w*q*.9)},sad=(w,v=-.5)=>{J=mix(J,v,w)};
+ const lol=(w,q=1)=>{J=mix(J,1,w);O=Math.max(O,w*(.45+.40*q));K=Math.max(K,q>.8?w*.95:0)},sad=(w,v=-.5)=>{J=mix(J,v,w)};
  if(hero&&!out){if(i==1){J=.6+.2*e(9);O=.25*e(8.5,13.4)*(.5+.5*Math.sin(t*2.3));lol(e(14.8),.4)}
   if(i==2){sad(e(1.7,6.3),-.7);J=mix(J,.75,e(7.9));lol(e(11.3),.7)}
   if(i==3){sad(e(VD0,6.4),.0);J=mix(J,.7,e(7.9));lol(e(11.4),.6)}
