@@ -61,7 +61,7 @@ def english(p,s):
 R=[('lang="ja">','lang="en">'),('<title>習慣化デザインラボ | 宮城大学 太田賢研究室','<title>Habit Design Lab | Ken Ohta Lab, Miyagi University'),
 ('alt="習慣化デザインラボのロゴ"','alt="Habit Design Lab logo"'),('習慣化デザインラボ<br>宮城大学 太田賢研究室','Habit Design Lab<br>Ken Ohta Lab, Miyagi University'),
 ('デジタルとデータ、<br>デザインで<br class="m">人を動かす。','Moving people<br>with digital, data<br class="m"> and design.'),
-('次の様子を見る','See the next scene'),('場面を選ぶ','Choose a scene'),('家で体を動かす','Exercising at home'),('"仕事"','"Work"'),('カフェで休む','Relaxing in a cafe'),('"勉強"','"Study"'),('買い物"','Shopping"'),('ジョギング"','Jogging"'),('旅行"','Travel"'),
+('次の様子を見る','See the next scene'),('場面を選ぶ','Choose a scene'),('朝の散歩','A morning walk'),('階段を選ぶ','Taking the stairs'),('家で体を動かす','Exercising at home'),('"仕事"','"Work"'),('カフェで休む','Relaxing in a cafe'),('"勉強"','"Study"'),('買い物"','Shopping"'),('ジョギング"','Jogging"'),('旅行"','Travel"'),
 ('最近のニュース','Recent news'),('健康づくりのAI研究が論文誌に掲載','Journal paper on AI for health programs'),('LINE「1分習慣」の利用状況を公開','Usage data of a one-minute habit service'),('家電で運動を促す研究を学会で発表','Study on appliances that prompt exercise'),
 ('共同研究・連携','Collaborate'),('>研究室<','>Lab<'),('>プロフィール<','>Profile<'),('>アクセス<','>Access<'),('>読み物<','>Reading<'),
 ('地図 ©','Map ©'),('標高 Mapzen, USGS, NOAA　高さの一部は推定。人と部屋の場面はイメージ','Elevation Mapzen, USGS, NOAA. Some heights estimated. Scenes imagined')]
