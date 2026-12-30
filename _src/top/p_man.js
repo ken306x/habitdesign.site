@@ -51,6 +51,7 @@ void paint(inout vec3 c,inout float b,inout float gl,inout float fl){vec3 p=rp.x
   if(ty>7.5&&ty<8.5){float f=(1.-ar)*fr;c*=1.-.35*(f*bx(vec2(ay-.105,p.z-hem-.10),vec2(.012,.062),.0018)+li(p.z-S.z+.10-.02*step(p.x,S.x),.0018)*(1.-ar));c=mix(c,tin2,ar*li(t-.86,.03)*.7);}
   if(ty<4.5&&ty!=2.||ty>6.5&&ty<7.5){float rb=max(cuff,hm);b+=rb*.0012*sin((ar>.5?atan(q.x,q.z)*.05:p.y+p.x)*700.)*fd;c*=1.-.10*rb;}
   c*=1.-.20*(1.-ar)*(1.-SS(0.,.014,p.z-hem))*step(k,.5);}
+ else if(k<1.5&&pat.y>3.5){float a=atan(p.y,p.x-S.x+.02),dn=SS(wa,cr-.12,p.z);if(pat.y<4.5){b+=.0052*dn*sin(a*22.)*fd;c*=1.-.10*dn*(.5+.5*sin(a*22.+1.2));}else b+=.0034*dn*sin(a*7.+sin(p.z*9.)*.7)+.0014*sin(p.z*26.+a*3.);}
  else if(k<1.5){float ty=pat.y,sd=SS(cr+.05,cr-.02,p.z);float z=p.z;b+=.0040*sin(z*88.+p.x*46.+3.*sin(p.x*30.))*ga(z-kn,.075)+.0042*sin((z-ay*.9-abs(p.x)*.5)*80.)*ga(z-cr-.01,.065)+.0036*sin(z*115.+p.x*60.)*ga(z-.13,.055)+.0015*sin(z*30.+p.x*40.);
   float yc=ay-aS.y*.62;c*=1.-.30*li(p.x-S.x-.005,.0014)*step(p.z,wa);
   if(ty<.5||ty>2.5)b+=.0030*ga(ay-lz.w*0.-.105,.010)*step(S.x,p.x)*step(z,cr+.03);
@@ -70,12 +71,12 @@ const FM=FC.replace('uniform vec3 an,tint,bgc,lt,shc;','uniform vec3 an,bgc,lt,s
 // 服の色。t上 p下 s肌 h髪 k靴 i中 a小物 e目。2つ目は柄や縫い目の色
 const HX=v=>[1,3,5].map(i=>Math.pow(parseInt(v.slice(i,i+2),16)/255,1)),LOOK={
  homeM:[4,0,'#7f9488 #cdbd9d #ecc9ae #4a4644 #8a5a3c #f8f7f3 #3b3634 #ffffff','#6d8276 #b8a684 #4a4240 #000000 #6d4329 #dddddd #222222 #3a2a22'],
- homeF:[1,3,'#f4f1ea #4b5a72 #f0d0b8 #4a352b #f3f1ec #ffffff #d08a63 #ffffff','#33496b #3f4c61 #5a4035 #000000 #c9c2b4 #dddddd #a5613f #3d2a20'],
- stuF1:[3,1,'#f1e6d2 #587aa3 #f3d6c0 #33272a #f5f4f1 #fbfbfa #262a33 #ffffff','#e2d3b8 #d9b27c #4a3532 #000000 #7fa3c8 #dddddd #ea6a4c #35221c'],
- stuF2:[8,0,'#c79d6b #30394a #f2d3bc #4a3129 #f4f2ee #f7f6f2 #7c3f35 #ffffff','#a97f50 #242b38 #4a3330 #000000 #d8d2c6 #dddddd #5c2c25 #35221c'],
+ homeF:[3,3,'#ecd092 #4b5a72 #f0d0b8 #4a352b #f3f1ec #ffffff #7f9fc0 #ffffff','#d9b871 #3f4c61 #5a4035 #000000 #c9c2b4 #dddddd #5f7f9f #3d2a20'],
+ stuF1:[3,5,'#f1e6d2 #587aa3 #f3d6c0 #33272a #f5f4f1 #fbfbfa #262a33 #ffffff','#e2d3b8 #d9b27c #4a3532 #000000 #7fa3c8 #dddddd #ea6a4c #35221c'],
+ stuF2:[8,4,'#c79d6b #41536f #f2d3bc #4a3129 #f4f2ee #f7f6f2 #7c3f35 #ffffff','#a97f50 #242b38 #4a3330 #000000 #d8d2c6 #dddddd #5c2c25 #35221c'],
  stuM1:[2,1,'#7fa0b8 #3b4f70 #eec9ae #2e2624 #efece6 #f9f8f5 #333333 #ffffff','#3d5f7f #c79a63 #3a2c28 #000000 #3b4f70 #dddddd #222222 #2e1f1a'],
  stuM2:[3,0,'#6f8fa0 #b9ad98 #edc8ac #3b2c26 #3e4a5c #ffffff #333333 #ffffff','#5e7c8c #a39781 #382b27 #000000 #ffffff #dddddd #222222 #2e1f1a'],
- offF:[5,3,'#8fa6c4 #39455b #f1d1ba #4b352c #39455b #fbfaf7 #839bbb #ffffff','#33415c #2e394c #46322e #000000 #28324a #dddddd #5f7899 #35221c'],
+ offF:[5,5,'#8fa6c4 #39455b #f1d1ba #4b352c #39455b #fbfaf7 #839bbb #ffffff','#33415c #2e394c #46322e #000000 #28324a #dddddd #5f7899 #35221c'],
  offM:[5,3,'#3f5677 #a79f92 #ebc6aa #2d2726 #6d4a35 #f5f2ea #384d6b #ffffff','#d6b27a #8f877a #3a2e2a #000000 #54372a #dddddd #22324a #2e1f1a'],
  jogM:[6,2,'#f2f5f7 #2c3a50 #e6bd9c #2a2321 #e87354 #ffffff #2b2f36 #ffffff','#2f8fa6 #e87354 #372925 #000000 #ffffff #dddddd #111111 #2e1f1a'],
  jogF:[6,2,'#f5dfd8 #4c5870 #efcdb4 #573c30 #5aa6b5 #ffffff #dddddd #ffffff','#d97f74 #f5dfd8 #4a3430 #000000 #ffffff #dddddd #111111 #35221c']};
@@ -122,11 +123,13 @@ function armA(m,P,s,q,b,e,i,G,tw=0){const g=s=='l'?1:-1,y=P[6]*.8,D=v=>{const c=
 function footW(m,p,st){const S=.62,h0=m.h0,d=m.bx,bz=m.bz,k=m.s,x0=st*.255,at=p=>{let f=p<.09?-.36*(1-sm(0,.09,p)):p<.31?0:1.02*Math.pow((p-.31)/.31,1.9);const gx=x0-st*p;return f>=0?[gx+d-d*Math.cos(f)+(h0-bz)*Math.sin(f),bz+d*Math.sin(f)+(h0-bz)*Math.cos(f),f]:[gx-.055+.055*Math.cos(f)+h0*Math.sin(f)*.5,-.055*Math.sin(f)+h0*Math.cos(f),f]};
  if(p<S){const a=at(p);return[...a,a[2]>.05?.0:a[2]]}const u=(p-S)/(1-S),A=at(S),B=at(0),e=u*u*(3-2*u)*.8+u*.2,f=u<.18?mix(A[2],1.12,sm(0,.18,u)):mix(1.12,B[2],sm(.12,.9,u));return[mix(A[0],B[0]+.02*k*Math.sin(PI*u),e),mix(A[1],B[1],sm(0,.75,u))+.055*k*Math.sin(PI*Math.pow(u,.8)),f,f*sm(0,.25,u)]}
 const RK=[[0],[.19,-.53,.40,1.62,1.5],[.40,-.29,.53,1.72,1.6],[.60,.10,.47,.95,.9],[.78,.41,.33,.22,.2],[.91,.44,.205,-.12,-.1],[1]];
-function footR(m,p,st){const S=.34,h0=m.h0,d=m.bx,bz=m.bz,k=m.s,x0=.235*k,at=p=>{const f=p<.02?-.06:p<.13?-.06+.06*sm(.02,.07,p):1.12*Math.pow((p-.13)/.21,1.7),gx=x0-st*p;return f>0?[gx+d-d*Math.cos(f)+(h0-bz)*Math.sin(f),bz+d*Math.sin(f)+(h0-bz)*Math.cos(f),f]:[gx,h0+.004,f]};if(p<S){const a=at(p);return[...a,Math.min(0,a[2])]}
- const u=(p-S)/(1-S),A=at(S),B=at(0),K=RK.map((r,i)=>i==0?[0,A[0],A[1],A[2],.2]:i==6?[1,B[0],B[1],B[2],B[2]]:[r[0],r[1]*k,r[2]*k,r[3],r[4]]);let i=0;while(i<5&&u>K[i+1][0])i++;const a=K[Math.max(0,i-1)],b=K[i],c=K[i+1],e=K[Math.min(6,i+2)],t=(u-b[0])/(c[0]-b[0]),D=c[0]-b[0],o=[];for(let j=1;j<5;j++){let m0=i?(c[j]-a[j])/(c[0]-a[0])*D:(j==1?-st/(1-S)*.75*D:(c[j]-b[j])*1.1),m1=i<5?(e[j]-b[j])/(e[0]-b[0])*D:(j==1?-st/(1-S)*.55*D:(c[j]-b[j])*.8);const t2=t*t,t3=t2*t;o.push((2*t3-3*t2+1)*b[j]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*c[j]+(t3-t2)*m1)}return o}
+// ゆっくり走るとき。ももとかかとの上がりを低くする
+const RJ=[[0],[.19,-.45,.30,1.28,1.2],[.40,-.27,.385,1.32,1.2],[.60,.03,.325,.70,.65],[.78,.27,.225,.14,.12],[.91,.33,.160,-.10,-.08],[1]];
+function footR(m,p,st,j){const S=.34,h0=m.h0,d=m.bx,bz=m.bz,k=m.s,x0=(j?.20:.235)*k,at=p=>{const f=p<.02?-.06:p<.13?-.06+.06*sm(.02,.07,p):1.12*Math.pow((p-.13)/.21,1.7),gx=x0-st*p;return f>0?[gx+d-d*Math.cos(f)+(h0-bz)*Math.sin(f),bz+d*Math.sin(f)+(h0-bz)*Math.cos(f),f]:[gx,h0+.004,f]};if(p<S){const a=at(p);return[...a,Math.min(0,a[2])]}
+ const u=(p-S)/(1-S),A=at(S),B=at(0),K=(j?RJ:RK).map((r,i)=>i==0?[0,A[0],A[1],A[2],.2]:i==6?[1,B[0],B[1],B[2],B[2]]:[r[0],r[1]*k,r[2]*k,r[3],r[4]]);let i=0;while(i<5&&u>K[i+1][0])i++;const a=K[Math.max(0,i-1)],b=K[i],c=K[i+1],e=K[Math.min(6,i+2)],t=(u-b[0])/(c[0]-b[0]),D=c[0]-b[0],o=[];for(let j=1;j<5;j++){let m0=i?(c[j]-a[j])/(c[0]-a[0])*D:(j==1?-st/(1-S)*.75*D:(c[j]-b[j])*1.1),m1=i<5?(e[j]-b[j])/(e[0]-b[0])*D:(j==1?-st/(1-S)*.55*D:(c[j]-b[j])*.8);const t2=t*t,t3=t2*t;o.push((2*t3-3*t2+1)*b[j]+(t3-2*t2+t)*m0+(-2*t3+3*t2)*c[j]+(t3-t2)*m1)}return o}
 const VW=1.28,TW=1.05,VR_=2.75,TR=.71; // 歩きと走りの速さ(m/s)と1周期(秒)
-function gait(m,p,k,o={}){const w=o.slow||1,k0=m.s,F=2*PI,c=(a,s=0)=>Math.cos(F*(a*p-s)),mk=run=>{const P=Z(),st=(run?VR_*TR:VW*TW*w)*k0,ft=run?footR:footW,A=ft(m,p%1,st),B=ft(m,(p+.5)%1,st),yy=run?.045:.075,h=m.R.H[2];
-  set(P,0,run?[.0,.012*c(1,.17),h-.075*k0-.040*c(2,.34)]:[-.0,.020*c(1,.31),h-.028*k0+.017*c(2,.62)]);
+function gait(m,p,k,o={}){const w=o.slow||1,k0=m.s,F=2*PI,c=(a,s=0)=>Math.cos(F*(a*p-s)),mk=run=>{const P=Z(),st=(run?VR_*TR*(o.j?.8:1):VW*TW*w)*k0,ft=run?footR:footW,A=ft(m,p%1,st,o.j),B=ft(m,(p+.5)%1,st,o.j),yy=run?.045:.075,h=m.R.H[2];
+  set(P,0,run?[.0,.012*c(1,.17),h-.075*k0-(o.j?.028:.040)*c(2,.34)]:[-.0,.020*c(1,.31),h-.028*k0+.017*c(2,.62)]);
   set(P,3,run?[-.13*c(1,.02),.10,-.05*c(1,.17)]:[-.085*c(1),.03+(o.lean||0)*.4,-.045*c(1,.27)]);set(P,6,run?[.20*c(1,.02),.17+.02*c(2,.3),.02*c(1,.17)]:[.085*c(1,.03),.045+(o.lean||0),.012*c(1,.27)]);set(P,9,run?[.03*c(1),.06,0]:[.015*c(1),.05+(o.lean||0)*.3,0]);
   set(P,12,[A[0],yy*k0,A[1],A[2],.06,A[3]]);set(P,18,[B[0],-yy*k0,B[1],B[2],-.06,B[3]]);const G=tors(m,P);
   for(const[s,g]of[['l',1],['r',-1]]){const a=-g*c(1,.04);if(run)armA(m,P,s,-.34+.62*a,.16,1.50+.10*a-.22*Math.max(0,-a),.34+.22*a,G,.25);else armA(m,P,s,-.02+.36*a*w,.11,.22+.17*Math.max(0,a),.0,G,.1)}return P};
