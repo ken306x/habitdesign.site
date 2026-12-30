@@ -1,0 +1,19 @@
+// ---- 学校と仕事場のeコーチ。光でできたネコ。形は cat.py で作った
+const CAT=[];async function cats(){for(const c of DATA.cat){const[b,x]=await Promise.all(c.map(inf)),ix=new Uint16Array(x);CAT.push({b,ix,nf:ix.length})}}
+const CM=(R,p,P)=>{const t=sub(p,ap(R,p));return P?{R:mm(P.R,R),t:ad(ap(P.R,t),P.t)}:{R,t}};
+function catJ(k,L,x,y,z,hd){const M=new Float32Array(264),I={R:[[1,0,0],[0,1,0],[0,0,1]],t:[0,0,0]};for(let i=0;i<22;i++){const b=L[i]||I;for(let r=0;r<3;r++)M.set([b.R[0][r],b.R[1][r],b.R[2][r],b.t[r]],i*12+r*4)}return{m:CAT[k],M,x,y,z,c:Math.cos(hd),s:Math.sin(hd),L:L}}
+// 座るネコ。o: ny,np 首と頭の向き / pl,pr 前足を上げる量 / tp 前足のたたき / tl しっぽの勢い / ea 耳
+function catSit(o,t,...at){const S=Math.sin,L=[],br=.012*S(t*1.9);L[1]=CM(eul(0,-.02+br+(o.ln||0),0),[-.045,0,.145]);L[2]=CM(eul(o.ny*.4,o.np*.4,0),[.012,0,.232],L[1]);L[3]=CM(eul(o.ny*.6,o.np*.6,o.hr||0),[.036,0,.295],L[2]);
+ const tw=Math.pow(Math.max(0,S(t*1.3)),30);L[4]=CM(eul(.1*(o.ea||0),0,-.35*tw),[.046,.027,.346],L[3]);L[5]=CM(eul(-.1*(o.ea||0),0,.35*Math.pow(Math.max(0,S(t*1.1+2)),30)),[.046,-.027,.346],L[3]);
+ for(const[i,g,v]of[[6,-1,o.pr||0],[8,1,o.pl||0]]){L[i]=CM(eul(-.10*g*v,-.92*v,0),[.004,.030*g,.180],v?L[1]:null);L[i+1]=CM(eul(0,-.55*v+(o.tp||0)*v,0),[.010,.035*g,.108],L[i])}
+ const T=[[-.118,0,.030],[-.170,.004,.024],[-.212,.004,.050],[-.228,0,.100],[-.216,-.003,.150]],w=o.tl===undefined?1:o.tl;let P=null;T.forEach((p,i)=>{P=L[10+i]=CM(eul(w*(.10+.08*i)*S(t*1.7-i*.75),(i?-.05:0)+w*.05*S(t*1.7-i*.9+1),0),p,P)});return catJ(0,L,...at)}
+// 眠るネコ。体がゆっくりふくらみ、ときどき耳としっぽが動く
+function catNap(t,...at){const b=.030*Math.sin(t*1.7),I=[[1+b*.4,0,0],[0,1+b*.4,0],[0,0,1+b]],L=[];L[0]={R:I,t:[0,0,0]};L[1]={R:[[1,0,0],[0,1,0],[0,0,1]],t:[0,0,.0012*Math.sin(t*1.7)]};const e=.25*Math.pow(Math.max(0,Math.sin(t*1.2)),24);L[2]=CM(eul(e,0,e),[.108,.027,.112],L[1]);L[3]=CM(eul(-e,0,-e),[.108,-.027,.112],L[1]);L[4]=CM(eul(.05*Math.sin(t*1.1),0,0),[-.15,0,.02]);return catJ(1,L,...at)}
+// はじめは眠っている。手が止まると起きて声をかけ、分析を見上げ、前足で画面を直して、あとは見守る
+function catAt(i,S,t,d){const Y=SC[i].yaw,cf=i==5,up=T0+.35,D=ad(d,[0,0,1],-.004),me=Y+PI*.86,scr=i==6?Y+PI*.45:Y+PI*.10;if(cf&&S>T4+.75){const v=sm(T4+.75,T4+1.3,S);return{J:catNap(t,...D,Y-.35),rv:Math.min(1,.02+.98*v),scl:1.12,cat:1,a:1.5}}if(S<up+.28){const v=1-sm(up-.12,up+.28,S);return{J:catNap(t,...D,Y-.35),rv:Math.min(.999,.02+.98*v),scl:1.12,cat:1,a:1.5}}
+ const rv=sm(up+.1,up+.75,S)*(cf?1-sm(T4+.35,T4+.75,S):1),lk=(cf||i==6?.35:1)*sm(T2-.15,T2+.35,S)*(1-sm(T4-.1,T4+.6,S)),hd=mix(me,scr,lk),call=sm(T1,T1+.2,S)*(1-sm(T2-.25,T2,S)),sw=sm(T3+.1,T3+.4,S)*(1-sm(T4-.35,T4,S)),nod=S>T4?sm(T4+.8,T4+1.1,S)*(1-sm(T4+1.7,T4+2.0,S)):0;
+ return{J:catSit({ny:.10*Math.sin(t*.7)*(1-lk),np:.12*(1-lk)-.36*lk+.22*nod*Math.sin((S-T4)*9),hr:.16*call+.10*Math.sin(t*.5),pl:call*.85,pr:sw*1.35,tp:call*.28*Math.sin(t*13)+sw*.45*Math.sin((S-T3)*6.5),ln:-.10*sw,tl:S<T3?.7:1.25,ea:lk},t,...D,hd),rv:rv>.99?1:rv,scl:1.12,cat:1,a:1.5}}
+// 目とひげ。眠っているあいだは目を閉じ、起きているときはときどきまばたきする
+function catFace(c,al,t){const J=c.J,nap=J.m==CAT[1],b=J.L[nap?1:3],H=nap?[.112,0,.088]:[.052,0,.318],pit=nap?.22:.10,cp=Math.cos(pit),sp=Math.sin(pit),k=c.scl,W=(x,y,z)=>{const v=ad(ap(b.R,[H[0]+x*cp+z*sp,H[1]+y,H[2]-x*sp+z*cp]),b.t);return[J.x+(v[0]*J.c-v[1]*J.s)*k,J.y+(v[0]*J.s+v[1]*J.c)*k,J.z+v[2]*k]},a=al*sm(.8,1,c.rv);if(a<=0)return;const o=nap?0:Math.min(1,Math.abs(Math.sin(t*.83+.6))*14);
+ for(const g of[1,-1]){const E=[...Array(9)].map((_,i)=>{const u=i/8*2-1;return W(.0475-.006*u*u,.0230*g+.0095*u,.004+(o>.4?0:-.003+.004*u*u))});if(o<=.4)rib(E,1.6,CB,a);else{const e=W(.0490,.0230*g,.006);dotq(e,0,LH,a*.8,0,.020*k);dotq(e,0,[.05,.30,.50],a,0,.0105*k);dotq(ad(e,FS.F,-.004),0,WH,a,0,.0036*k)}for(const h of[-.004,.004])rib([W(.058,.013*g,-.013+h*.5),W(.048,.064*g,-.012+h*2.6)],.5,LC,a*.7)}
+ rib([W(.0645,-.004,-.007),W(.066,0,-.0105),W(.0645,.004,-.007)],1.6,CB,a)}
