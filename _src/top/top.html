@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="description" content="習慣化デザインラボ(宮城大学 太田賢研究室)のサイトです。運動、学習、生活の習慣が続く仕組みを、AIとデータ、デザインで研究しています。企業や自治体との共同研究の相談を受けています。">
+<title>習慣化デザインラボ | 宮城大学 太田賢研究室</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:ZR;src:url(data:font/woff2;base64,{{ZR}}) format('woff2')}
+@font-face{font-family:ZR;font-weight:700;src:url(data:font/woff2;base64,{{ZB}}) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#eef1f6;overscroll-behavior:none}
+body{font:15px/2 ZR,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit}
+main{--b:245,246,248;position:relative;height:100dvh;min-height:320px;overflow:hidden;color:#16202e;background:#eef1f6;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.v{position:absolute;left:0;right:0;pointer-events:none}.v.t{top:0;height:38%;background:linear-gradient(rgba(var(--b),.94) 30%,rgba(var(--b),0))}.v.b{bottom:0;height:31%;background:linear-gradient(rgba(var(--b),0),rgba(var(--b),.95) 52%)}
+header{position:absolute;top:max(18px,env(safe-area-inset-top));left:26px;font-size:12.5px;line-height:1.65;display:flex;align-items:center;gap:11px}header img{width:40px;height:40px;display:block}
+h1{position:absolute;left:26px;top:max(11.5%,74px);font-weight:400;font-size:23px;line-height:1.75;letter-spacing:.03em}
+.rail{position:absolute;right:0;top:50%;transform:translateY(-58%);width:44px}.rail button{display:block;width:44px;height:44px;position:relative;touch-action:manipulation}.rail button::after{content:"";position:absolute;right:16px;top:21px;width:9px;height:2px;background:rgba(22,32,46,.42);transition:width .5s,background .5s}.rail button[aria-pressed=true]::after{width:22px;background:#16202e}
+#next{position:absolute;left:0;right:0;top:27%;bottom:120px;touch-action:none}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bt{position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));display:flex;flex-direction:column;pointer-events:none}.bt>*{pointer-events:auto}.news{margin:0 22px 11px 26px;font-size:13px;line-height:1.4}.news a{display:flex;gap:12px;align-items:center;min-height:34px;text-decoration:none;white-space:nowrap;border-top:1px solid rgba(22,32,46,.14)}.news span{min-width:0;white-space:normal}.news time{flex:none;width:5.6em;color:#4d596b;font-size:12px;font-variant-numeric:tabular-nums}.news a+a+a{display:none}
+.go{margin:0 14px 8px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;font-size:13.5px;line-height:1}
+.go div,.go a.k{flex:1 0 auto}.go div{display:flex;justify-content:space-between}.go a{text-decoration:none;padding:16px 8px;white-space:nowrap}.go a.k{text-align:center;font-weight:700;color:#fff;background:#16202e;border-radius:3px;padding:16px 17px;font-size:14.5px}
+.src{margin:0 20px;font-size:10px;line-height:1.5;color:#4d596b;text-align:center}
+h1,.go div a,.src{text-shadow:0 0 3px #f3f6fa,0 0 6px #f3f6fa,0 0 12px #f3f6fa}
+:focus-visible{outline:2px solid #16202e;outline-offset:-3px}
+@media(min-width:800px){header,h1{left:6vw}h1{font-size:30px}h1 br.m{display:none}.go{justify-content:flex-start;margin-left:6vw;gap:18px}.go div,.go a.k{flex:none}.go div{gap:18px}.news{margin:0 0 30px 6vw;width:23em;font-size:14px}.news a,.news a+a+a{display:flex;height:42px}main::before{content:'';position:absolute;inset:0 48% 0 0;background:linear-gradient(90deg,rgba(var(--b),.9) 30%,rgba(var(--b),0));z-index:1;pointer-events:none}main>*:not(#c):not(.v){z-index:2}.src{text-align:left;margin:0 7vw 0 6vw}.v.t{height:46%}.rail{right:2vw}}
+@media(max-width:799px){.go a.y{display:none}}@media(min-width:800px) and (max-width:1020px){.go,.go div{gap:4px}}
+@media(max-height:700px){.news a+a{display:none}}@media(max-height:560px){.rail button{height:36px}.rail button::after{top:17px}.news{margin-bottom:2px}h1{font-size:19px;line-height:1.6;top:69px}}
+@media(max-width:379px){.src{margin:0 10px}.go{font-size:12.5px;margin:0 8px 8px 10px}.go a{padding:16px 5px}.go a.k{font-size:13.5px;padding:16px 12px}}
+@media(max-width:799px) and (max-height:480px){.go{justify-content:flex-start;gap:0}.go div,.go a.k{flex:none}.go div a{padding:16px 5px}h1 br.m{display:none}}
+</style></head><body>
+<main><canvas id="c"></canvas><div class="v t"></div><div class="v b"></div>
+<header><img src="{{LOGO}}" alt="習慣化デザインラボのロゴ"><span>習慣化デザインラボ<br>宮城大学 太田賢研究室</span></header>
+<h1>デジタルとデータ、<br>デザインで<br class="m">人を動かす。</h1>
+<button id="next" aria-label="次の様子を見る"></button>
+<div class="rail" role="group" aria-label="場面を選ぶ"><button aria-label="家で体を動かす"></button><button aria-label="仕事"></button><button aria-label="カフェで休む"></button><button aria-label="勉強"></button><button aria-label="買い物"></button><button aria-label="ジョギング"></button><button aria-label="旅行"></button></div>
+<p class="sr">町で暮らす人のスマホに、一人一人のeコーチがいます。運動や旅行のときは人の姿、勉強、仕事、カフェ、買い物のときはネコの姿です。eコーチは、その人の動きが止まったことに気づくと、手元で原因を考えて、照明やアプリの働きかけ方を変えます。その人はまた動き出したり、ゆっくり休んだりします。</p>
+<div class="bt"><nav class="news" aria-label="最近のニュース"><a href="news.html#n20261116"><time datetime="2026-11-16">2026.11.16</time><span>健康づくりのAI研究が論文誌に掲載</span></a><a href="news.html#n20260902"><time datetime="2026-09-02">2026.09.02</time><span>LINE「1分習慣」の利用状況を公開</span></a><a href="news.html#n20260625"><time datetime="2026-06-25">2026.06.25</time><span>家電で運動を促す研究を学会で発表</span></a></nav>
+<div class="go"><a class="k" href="collaborate.html">共同研究・連携</a><div><a href="lab.html">研究室</a><a href="profile.html">プロフィール</a><a href="access.html">アクセス</a><a class="y" href="read.html">読み物</a></div></div>
+<p class="src">地図 © OpenStreetMap contributors, Overture Maps Foundation<br>標高 Mapzen, USGS, NOAA　高さの一部は推定。人と部屋の場面はイメージ</p></div></main>
+<script>{{EARCUT}}</script>
+<script>const DATA={{DATA}};</script>
+<script>
+{{JS}}
+</script></body></html>
