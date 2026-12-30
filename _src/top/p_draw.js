@@ -20,7 +20,7 @@ function draw(s,t){const S_=scene(),dm=1-.07*(1-sm(20,90,s.D))*sm(T0,T0+1.2,S_)*
   if(act==4||fl&&fl.b.i==4)for(const[x,y,z,k]of TREES){const X=[1,0,0];lim([x,y,z-.2],[x,y,z+1.9*k],.08,.08,.06,.06,[.70,.76,.86],X,z+.03);lim([x,y,z+2.1*k],[x,y,z+3.3*k],1.15*k,1.15*k,.75*k,.75*k,[.86,.905,.965],X,z+.03)}
   const OT=JM?others(act,t):[];HF=act==1||act==5?OT[0]:null;OT7=act==7?OT[0]:null;
   // 手に持つ物: スマートフォンとペン
-  if(JM&&holdP(act,scene())){const J=JM,c=act==7&&scene()>9?ad(J.B[3],J.B[3].map((v,i)=>v-J.B[2][i]),.12):lp3(J.A[3],J.B[3],.5),u=nrm(ad(J.f.map(v=>-v*.55),[0,0,1],.8));lim(ad(c,u,-.03),ad(c,u,.09),.036,.006,.036,.006,CLA.h,J.l,null)}
+  if(JM&&holdP(act,scene())){const J=JM,c=act==7&&scene()>9?ad(J.B[3],J.B[3].map((v,i)=>v-J.B[2][i]),.12):lp3(J.A[3],J.B[3],.5),u=nrm(ad(J.f.map(v=>v*.72),[0,0,1],.62)),n=nrm(ad(J.f.map(v=>-v*.62),[0,0,1],.72)),q=ad(c,n,.0062);lim(ad(c,u,-.045),ad(c,u,.095),.037,.0055,.037,.0055,CLA.h,J.l,null);lim(ad(q,u,-.038),ad(q,u,.088),.032,.0014,.032,.0014,[.80,.92,1],J.l,null)}
   if(JM&&act==2&&scene()>1.9&&scene()<T4+.1){const p=loc(2);lim(p(.20,-1.36,.822),p(.33,-1.31,.822),.005,.005,.005,.005,CLA.h,[0,0,1],null)}else if(JM&&act==2&&!(scene()>11.05&&scene()<90)){const w=JM.B[3],k=ad(ad(w,JM.f,.02),JM.l,.01);lim(ad(k,[0,0,1],-.055),ad(ad(k,[0,0,1],.07),JM.f,-.06),.005,.005,.005,.005,CLA.h,JM.l,null)}
   if(JM)caps(act,scene(),t,lim);
   // 人
