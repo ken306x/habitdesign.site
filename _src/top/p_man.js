@@ -87,12 +87,10 @@ const ad=(a,b,k=1)=>[a[0]+b[0]*k,a[1]+b[1]*k,a[2]+b[2]*k],len=a=>Math.hypot(a[0]
 const ap=(R,v)=>[R[0][0]*v[0]+R[1][0]*v[1]+R[2][0]*v[2],R[0][1]*v[0]+R[1][1]*v[1]+R[2][1]*v[2],R[0][2]*v[0]+R[1][2]*v[1]+R[2][2]*v[2]],mm=(A,B)=>B.map(c=>ap(A,c)),tr=A=>[0,1,2].map(i=>[A[0][i],A[1][i],A[2][i]]);
 const eul=(y,p,r)=>{const cy=Math.cos(y),sy=Math.sin(y),cp=Math.cos(p),sp=Math.sin(p),cr=Math.cos(r),sr=Math.sin(r);return[[cy*cp,sy*cp,-sp],[cy*sp*sr-sy*cr,sy*sp*sr+cy*cr,cp*sr],[cy*sp*cr+sy*sr,sy*sp*cr-cy*sr,cp*cr]]};
 const frm=(d,r)=>{const x=nrm(d),z=nrm(cross(x,r));return[x,cross(z,x),z]},axr=(a,t)=>{const c=Math.cos(t),s=Math.sin(t),k=1-c,[x,y,z]=a;return[[c+x*x*k,y*x*k+z*s,z*x*k-y*s],[x*y*k-z*s,c+y*y*k,z*y*k+x*s],[x*z*k+y*s,y*z*k-x*s,c+z*z*k]]};
-async function men(){const D=DATA.men,[v,n,c,q,w,f]=await Promise.all(D.slice(1).map(inf));let o=0,fo=0;const A=new Int16Array(v),N=new Int8Array(n),C=new Uint8Array(c),Q=new Uint8Array(q),W=new Uint8Array(w),F=new Int16Array(f);
- for(const[k,nv,nf,J]of D[0]){const b=new ArrayBuffer(nv*20),s=new Int16Array(b),u=new Uint8Array(b),z=new Int8Array(b);for(let j=0;j<3;j++){let t=0;for(let i=0;i<nv;i++){t=(t+A[o*3+j*nv+i])<<16>>16;s[i*10+j]=t;z[i*20+8+j]=N[o*3+j*nv+i]}}for(let i=0;i<nv;i++){s[i*10+3]=C[o+i];for(let j=0;j<4;j++){u[i*20+12+j]=Q[o*4+j*nv+i];u[i*20+16+j]=W[o*4+j*nv+i]}}
-  const ix=new Uint16Array(nf);let t=0;for(let i=0;i<nf;i++){t+=F[fo+i];ix[i]=t}const R={};[...BN,...EX].forEach((b,i)=>R[b]=[J[i*3]/1000,J[i*3+1]/1000,J[i*3+2]/1000]);
-  let hem=9;for(let i=0;i<nv;i++)if(C[o+i]==0&&Math.abs(s[i*10+1])<520)hem=Math.min(hem,s[i*10+2]*.00025);const m={k,b,ix,nf,R,hem,tl:len(sub(R.lK,R.lT)),sl:len(sub(R.lA,R.lK)),ul:len(sub(R.lF,R.lU)),fl:len(sub(R.lW,R.lF)),h0:R.lA[2],bx:R.lB[0]-R.lA[0],bz:R.lB[2],F0:{}};m.L=m.tl+m.sl;m.s=m.L/.83;
+function men(D){for(const{k,b,ix,nf,J,hem}of D){const R={};[...BN,...EX].forEach((b,i)=>R[b]=[J[i*3]/1000,J[i*3+1]/1000,J[i*3+2]/1000]);
+  const m={k,b,ix,nf,R,hem,tl:len(sub(R.lK,R.lT)),sl:len(sub(R.lA,R.lK)),ul:len(sub(R.lF,R.lU)),fl:len(sub(R.lW,R.lF)),h0:R.lA[2],bx:R.lB[0]-R.lA[0],bz:R.lB[2],F0:{}};m.L=m.tl+m.sl;m.s=m.L/.83;
   const Y=[0,1,0];for(const s of'lr'){const g=s=='l'?1:-1,u=sub(R[s+'F'],R[s+'U']),e=sub(R[s+'W'],R[s+'F']),n=nrm(cross(u,e)),hd=sub(R[s+'f'],R[s+'W']),ac=sub(R[s+'i'],R[s+'p']);m.F0[s]={T:tr(frm(sub(R[s+'K'],R[s+'T']),Y)),K:tr(frm(sub(R[s+'A'],R[s+'K']),Y)),U:tr(frm(u,n)),F:tr(frm(e,n)),W:tr(frm(hd,ac)),ac,n}}
-  MEN[k]=m;o+=nv;fo+=nf}}
+  MEN[k]=m}}
 // 姿勢の数: 0腰xyz 3腰の向き(回,前,横) 6胸 9頭 12左足首xyz,かかと,向き,つま先 18右足 24左手首xyz,ひじxyz,手先xyz,てのひらxyz 36右手
 const NP=48;
 function pose(m,P){const R=m.R,Rh=eul(P[3],P[4],P[5]),Rc=eul(P[6],P[7],P[8]),Rd=eul(P[9],P[10],P[11]),im=(a,b,k)=>eul(mix(P[a],P[b],k),mix(P[a+1],P[b+1],k),mix(P[a+2],P[b+2],k)),G={},T={};let H=[P[0],P[1],P[2]];
