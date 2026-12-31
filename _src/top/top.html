@@ -1,9 +1,13 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="description" content="習慣化デザインラボ(宮城大学 太田賢研究室)のサイトです。運動、学習、生活の習慣が続く仕組みを、AIとデータ、デザインで研究しています。企業や自治体との共同研究の相談を受けています。">
 <title>習慣化デザインラボ | 宮城大学 太田賢研究室</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>
+// 街と人のデータは、画面と別の処理で読んで元に戻す。使えないときは普通のスクリプトとして読む
+const LOAD=(n,v)=>new Promise((ok,ng)=>{const u='{{REL}}js/'+n+'.js'+v,tag=()=>{window['on_'+n]=ok;const s=document.createElement('script');s.src=u;s.onerror=ng;document.head.append(s)};try{const w=new Worker(u);w.onmessage=e=>{ok(e.data);w.terminate()};w.onerror=e=>{e.preventDefault();w.terminate();tag()}}catch(e){tag()}}),CITY=LOAD('town','{{VT}}'),PEOPLE=CITY.then(()=>LOAD('people','{{VP}}'));
+</script>
 <style>
-@font-face{font-family:ZR;src:url(data:font/woff2;base64,{{ZR}}) format('woff2')}
-@font-face{font-family:ZR;font-weight:700;src:url(data:font/woff2;base64,{{ZB}}) format('woff2')}
+@font-face{font-family:ZR;font-display:swap;src:url({{REL}}fonts/top-regular.woff2) format('woff2')}@font-face{font-family:ZR;font-weight:700;font-display:swap;src:url({{REL}}fonts/top-bold.woff2) format('woff2')}
+
 *{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;overflow:hidden;background:#eef1f6;overscroll-behavior:none}
 body{font:15px/2 ZR,sans-serif;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit}
@@ -35,8 +39,4 @@ h1,.go div a,.src{text-shadow:0 0 3px #f3f6fa,0 0 6px #f3f6fa,0 0 12px #f3f6fa}
 <div class="bt"><nav class="news" aria-label="最近のニュース"><a href="news.html#n20261116"><time datetime="2026-11-16">2026.11.16</time><span>健康づくりのAI研究が論文誌に掲載</span></a><a href="news.html#n20260902"><time datetime="2026-09-02">2026.09.02</time><span>LINE「1分習慣」の利用状況を公開</span></a><a href="news.html#n20260625"><time datetime="2026-06-25">2026.06.25</time><span>家電で運動を促す研究を学会で発表</span></a></nav>
 <div class="go"><a class="k" href="collaborate.html">共同研究・連携</a><div><a href="lab.html">研究室</a><a href="profile.html">プロフィール</a><a href="access.html">アクセス</a><a class="y" href="read.html">読み物</a></div></div>
 <p class="src">地図 © OpenStreetMap contributors, Overture Maps Foundation<br>標高 Mapzen, USGS, NOAA　高さの一部は推定。人と部屋の場面はイメージ</p></div></main>
-<script>{{EARCUT}}</script>
-<script>const DATA={{DATA}};</script>
-<script>
-{{JS}}
-</script></body></html>
+<script src="{{REL}}js/city.js{{VC}}"></script></body></html>

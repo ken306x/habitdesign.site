@@ -1,5 +1,5 @@
 // ---- 学校と仕事場のeコーチ。光でできたネコ。形は cat.py で作った
-const CAT=[];async function cats(){for(const c of DATA.cat){const[b,x]=await Promise.all(c.map(inf)),ix=new Uint16Array(x);CAT.push({b,ix,nf:ix.length})}}
+const CAT=[];
 const CM=(R,p,P)=>{const t=sub(p,ap(R,p));return P?{R:mm(P.R,R),t:ad(ap(P.R,t),P.t)}:{R,t}};
 function catJ(k,L,x,y,z,hd){const M=new Float32Array(264),I={R:[[1,0,0],[0,1,0],[0,0,1]],t:[0,0,0]};for(let i=0;i<22;i++){const b=L[i]||I;for(let r=0;r<3;r++)M.set([b.R[0][r],b.R[1][r],b.R[2][r],b.t[r]],i*12+r*4)}return{m:CAT[k],M,x,y,z,c:Math.cos(hd),s:Math.sin(hd),L:L}}
 // 座るネコ。o: ny,np 首と頭の向き / pl,pr 前足を上げる量 / tp 前足のたたき / tl しっぽの勢い / ea 耳

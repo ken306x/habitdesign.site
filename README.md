@@ -40,6 +40,9 @@
 ## トップページの場面
 
 - WebGL で描いています。動きと描画は `_src/top/p_*.js`、街と人の形のデータは `data.json`、`men.json`、`cat.json` です。
+- サイトが読むのは、この3つを小さく詰めた `pack.json` です。3つのどれかを変えたときは `node _src/top/pack.js` を動かしてから `build.py` を動かします。詰めたあと元と同じ中身に戻るかも、このときに確かめます。
+- 街(`js/town.js`)を先に読み、人とネコ(`js/people.js`)はそのあとに読みます。どちらも画面とは別の処理(Worker)で元に戻します。
+- トップページの書体は、使う文字だけを入れた `fonts/top-*.woff2` です。`build.py` が作ります。
 - 街の形は OpenStreetMap contributors と Overture Maps Foundation(ODbL)、標高は Mapzen、USGS、NOAA のデータです。出典の表示は消さないでください。
 - 人の形は MakeHuman(CC0)から作りました。
 - 書体は Zen Kaku Gothic Antique(SIL Open Font License)です。ページで使う文字だけを `fonts/` に入れています。

@@ -5,13 +5,13 @@
 必要なもの: Python 3.9 以上、pip install fonttools brotli
 書き方は README.md を参照。
 """
-import html,json,os,re,shutil,sys
+import hashlib,html,json,os,re,shutil,sys
 from fontTools import subset
 S=os.path.dirname(os.path.abspath(__file__))+'/';sys.path.insert(0,S)
 from seg import J,parts
 PRE='--preview' in sys.argv
 O=os.path.abspath(sys.argv[sys.argv.index('--preview')+1] if PRE else S+'..')+'/'
-BASE='https://habitdesign.site/';GA='G-S73V4YS9JN';DATE='2026-12-30'  # DATE は sitemap の更新日。公開する日に直す
+BASE='https://habitdesign.site/';GA='G-S73V4YS9JN';DATE='2026-12-31'  # DATE は sitemap の更新日。公開する日に直す
 COL=['three-day-monk','design-your-environment','bounce-back','habit-is-a-system','start-small','if-then-planning']
 # 元のファイル名 -> 公開するときの場所(前のサイトと同じアドレスを使う)
 PATH={'index':'index.html','collaborate':'work-with-us.html','access':'access.html','lab':'ohtalab/index.html','members':'ohtalab/members.html','join':'ohtalab/admissions.html','news':'ohtalab/news.html','publications':'ohtalab/publications.html','profile':'profile.html','read':'column.html',**{'column-'+c:'column/'+c+'.html' for c in COL},**{n:n+'.html' for n in('science','books','apps','case-walking-app','case-izumi','case-matsuri','case-habit-business','myplus10','privacy')}}
@@ -85,7 +85,7 @@ def head(n,en,t,rel):
 <link rel="canonical" href="{url(n,en)}"><link rel="alternate" hreflang="ja" href="{url(n,0)}"><link rel="alternate" hreflang="en" href="{url(n,1)}"><link rel="alternate" hreflang="x-default" href="{url(n,0)}">
 <meta property="og:title" content="{full}"><meta property="og:description" content="{desc}"><meta property="og:type" content="website"><meta property="og:url" content="{url(n,en)}"><meta property="og:image" content="{BASE}assets/w/og.jpg"><meta property="og:locale" content="{'en_US' if en else 'ja_JP'}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="{rel}favicon.svg"><link rel="alternate icon" href="{rel}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{rel}apple-touch-icon.png">
-<link rel="preload" href="{rel}fonts/zkga-regular.woff2" as="font" type="font/woff2" crossorigin>'''
+<link rel="preload" href="{rel}fonts/{"top" if n=="index" else "zkga"}-regular.woff2" as="font" type="font/woff2" crossorigin>'''
     if n=='index':h+='\n<script type="application/ld+json">'+json.dumps(ORG,ensure_ascii=False)+'</script>'
     if not PRE:
         if n=='index' and not en:h+='\n<meta name="google-site-verification" content="FWq47sLbMTvmD9tqSY7UFsn8VSDOClo7nM-zlh6tIaE">'
@@ -98,6 +98,12 @@ def links(n,en,t,rel):
     return re.sub(r'href="([a-z0-9-]+)\.html',f,t)
 
 used=set()
+# トップの描画と、街、人のデータ。中身が変わると ?v= も変わり、古いファイルと混ざらない
+nocom=lambda s:re.sub(r'(?m)^\s*//.*\n','',s)
+PK=json.loads(rd('top/pack.json'));LIB=nocom(rd('top/p_codec.js')+rd('top/p_data.js'))
+TOP=dict(city=nocom(''.join(rd('top/'+f) for f in('p_head.js','p_man.js','p_cat.js','p_new.js','p_init.js','p_draw.js','p_fx.js','p_ui.js'))),
+    town=rd('top/earcut.min.js')+'\n;(()=>{'+LIB+"give('town',city(B64('"+PK['city']+"')))})();\n",
+    people='(()=>{'+LIB+"give('people',people(B64('"+PK['people']+"'),"+json.dumps(PK['head'],separators=(',',':'))+"))})();\n")
 def page(n,en):
     p=pub(n,en);rel='../'*p.count('/')
     other=lambda c:f'<a {c}href="@@{rel}{pub(n,not en)}" '+('lang="ja" hreflang="ja">日本語</a>' if en else 'lang="en" hreflang="en">English</a>')
@@ -105,8 +111,8 @@ def page(n,en):
         t=rd('top/top.html');t=english_top(t) if en else t
         t=t.replace('h1{position:absolute;left:26px','.lang{position:absolute;right:16px;top:max(18px,env(safe-area-inset-top));padding:9px 10px;font-size:12.5px;line-height:1.65;text-decoration:none}h1{position:absolute;left:26px',1).replace('.v.t{height:46%}','.v.t{height:46%}.lang{right:calc(6vw - 10px)}',1)
         t=t.replace('</header>','</header>'+other('class="lang" '),1)
-        t=re.sub(r"@font-face\{font-family:ZR.*\n",'',t).replace('<style>',f'<link rel="stylesheet" href="{rel}css/font.css">\n<style>',1)
-        t=re.sub(r'(?s)<script>\{\{EARCUT\}\}.*\{\{JS\}\}\s*</script>',lambda m:f'<script src="{rel}js/city-data.js"></script>\n<script src="{rel}js/city.js"></script>',t).replace('{{LOGO}}','{{logo}}')
+        t=t.replace('{{REL}}',rel).replace('{{LOGO}}','{{logo}}')
+        for k,f in(('VC','city'),('VT','town'),('VP','people')):t=t.replace('{{'+k+'}}','' if PRE else '?v='+hashlib.md5(TOP[f].encode()).hexdigest()[:8])
     else:
         t=rd('pages/'+n+'.html');t=english(n,t) if en else t
         t=re.sub(r'(<a href="index.html">[^<]*</a>)</header>',lambda m:'<span class="hr">'+m[1]+other('')+'</span></header>',t)
@@ -126,13 +132,14 @@ if __name__=='__main__':
     if miss:
         print('英訳かリンクが足りません。en_text.json に足してください:');[print(' ',*x) for x in miss];sys.exit(1)
     os.makedirs(O+'fonts',exist_ok=True);os.makedirs(O+'assets/w',exist_ok=True)
-    js=''.join(rd('top/'+f) for f in('p_head.js','p_man.js','p_cat.js','p_new.js','p_init.js','p_draw.js','p_fx.js','p_ui.js'))
-    wr('js/city.js',js);wr('js/city-data.js',rd('top/earcut.min.js')+'\n;const DATA='+rd('top/data.json').rstrip()[:-1]+',"men":'+rd('top/men.json')+',"cat":'+rd('top/cat.json')+'};\n')
+    for k in TOP:wr(f'js/{k}.js',TOP[k])
     wr('css/font.css',"@font-face{font-family:ZR;font-display:swap;src:url(../fonts/zkga-regular.woff2) format('woff2')}@font-face{font-family:ZR;font-weight:700;font-display:swap;src:url(../fonts/zkga-bold.woff2) format('woff2')}\n")
     for c in('base','base2'):wr(f'css/{c}.css',re.sub(r'@font-face\{[^}]*\{\{Z.\}\}[^}]*\}','',rd(f'css/{c}.css'))+'header .hr{display:flex;gap:16px}header .hr a{padding:10px 0;white-space:nowrap}\n')
-    ch=set(re.sub(r'(?s)<style>.*?</style>','',txt)+js)|{chr(i) for i in range(32,127)}
-    for a,b in(('Regular','regular'),('Bold','bold')):
-        o=subset.Options();o.flavor='woff2';f=subset.load_font(S+f'fonts/ZenKakuGothicAntique-{a}.ttf',o);s=subset.Subsetter(o);s.populate(unicodes=[ord(c) for c in ch]);s.subset(f);subset.save_font(f,O+f'fonts/zkga-{b}.woff2',o)
+    ch=set(re.sub(r'(?s)<style>.*?</style>','',txt)+TOP['city'])|{chr(i) for i in range(32,127)}
+    # トップは使う文字だけを入れた小さい書体を読む
+    vis=''.join(re.sub(r'(?s)<(style|script|title).*?</\1>|<[^>]*>','',open(O+pub('index',en),encoding='utf-8').read()) for en in(0,1));one=set(vis)|{chr(i) for i in range(32,127)}
+    for a,b,ch in(('Regular','zkga-regular',ch),('Bold','zkga-bold',ch),('Regular','top-regular',one),('Bold','top-bold',one)):
+        o=subset.Options();o.flavor='woff2';f=subset.load_font(S+f'fonts/ZenKakuGothicAntique-{a}.ttf',o);s=subset.Subsetter(o);s.populate(unicodes=[ord(c) for c in ch]);s.subset(f);subset.save_font(f,O+f'fonts/{b}.woff2',o)
     for k in sorted(used):shutil.copyfile(S+f'img/{k}.webp',O+f'assets/w/{k}.webp')
     if os.path.exists(S+'img/og.jpg'):shutil.copyfile(S+'img/og.jpg',O+'assets/w/og.jpg')
     if PRE:
